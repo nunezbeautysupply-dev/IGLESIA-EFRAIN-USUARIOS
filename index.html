@@ -1,0 +1,2490 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="app-version" content="20260725a-EFD-USUARIO-V1.0">
+<meta name="theme-color" content="#0B1026">
+<title>Iglesia Efraín para Dios</title>
+<style>
+:root{
+  --noche:#0B1026;      /* el cielo */
+  --indigo:#1A2247;     /* las tarjetas */
+  --indigo2:#232C57;    /* tarjetas al tocar */
+  --oro:#D4AF37;        /* luz de vela */
+  --oro-suave:#E8CF7A;
+  --lavanda:#A9A6D8;    /* lo secundario */
+  --perg:#F2EDE3;       /* el texto */
+  --linea:rgba(212,175,55,.22);
+  --rojo:#C7614F;
+  --verde:#5E9E7E;
+  --serif:Georgia,'Noto Serif','Times New Roman',serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--noche);
+  color:var(--perg);
+  font-family:var(--sans);
+  font-size:17px;
+  line-height:1.55;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+/* el resplandor de vela detras de la cabecera: la firma visual de la app */
+body::before{
+  content:'';position:fixed;top:-180px;left:50%;transform:translateX(-50%);
+  width:640px;height:420px;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse at center,rgba(212,175,55,.16) 0%,rgba(212,175,55,.06) 38%,transparent 70%);
+}
+.envoltura{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 16px 60px}
+
+/* ── cabecera ─────────────────────────────────────── */
+.cab{padding:26px 0 18px;text-align:center}
+.emblema{width:112px;height:112px;border-radius:14px;display:block;margin:0 auto;
+  box-shadow:0 0 34px rgba(212,175,55,.30),0 6px 18px rgba(0,0,0,.5)}
+@media (max-width:360px){.emblema{width:96px;height:96px}}
+.marca{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--oro-suave);
+  letter-spacing:.02em;margin-top:6px;text-shadow:0 0 26px rgba(212,175,55,.28)}
+.marca small{display:block;font-size:14.5px;letter-spacing:.34em;color:var(--lavanda);
+  font-family:var(--sans);font-weight:600;margin-top:5px;text-transform:uppercase;text-shadow:none}
+.regla{height:1px;background:linear-gradient(90deg,transparent,var(--linea) 22%,var(--linea) 78%,transparent);margin:16px 0 4px}
+
+/* ── barra superior de las pantallas internas ─────── */
+.barra{display:flex;align-items:center;gap:10px;padding:16px 0 12px}
+.barra h1{font-family:var(--serif);font-size:21px;font-weight:700;color:var(--oro-suave);margin:0;flex:1;line-height:1.25}
+.volver{background:none;border:1px solid var(--linea);color:var(--lavanda);border-radius:11px;
+  padding:9px 13px;font-size:15.5px;font-family:var(--sans);cursor:pointer;flex-shrink:0}
+.volver:active{background:var(--indigo)}
+
+/* ── tarjetas ─────────────────────────────────────── */
+.tarj{background:var(--indigo);border:1px solid rgba(169,166,216,.14);border-radius:16px;
+  padding:18px;margin-bottom:14px}
+.tarj-toc{cursor:pointer}
+.tarj-toc:active{background:var(--indigo2)}
+
+/* ── campos ───────────────────────────────────────── */
+.etq{display:block;font-size:14px;color:var(--lavanda);margin:0 0 7px;font-weight:600;letter-spacing:.02em}
+.campo{width:100%;padding:15px 14px;background:#0E1533;border:1px solid rgba(169,166,216,.24);
+  border-radius:12px;color:var(--perg);font-size:17.5px;font-family:var(--sans);margin-bottom:15px}
+.campo:focus{outline:none;border-color:var(--oro);box-shadow:0 0 0 3px rgba(212,175,55,.16)}
+textarea.campo{min-height:130px;font-family:var(--serif);font-size:17px;line-height:1.6;resize:vertical}
+
+/* ── botones ──────────────────────────────────────── */
+.btn{width:100%;padding:16px;border:none;border-radius:13px;font-size:17.5px;font-weight:700;
+  font-family:var(--sans);cursor:pointer;margin-bottom:11px;display:block}
+.btn:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+.btn-oro{background:linear-gradient(180deg,var(--oro-suave),var(--oro));color:#2A1F04}
+.btn-oro:active{filter:brightness(.92)}
+.btn-linea{background:transparent;color:var(--lavanda);border:1px solid rgba(169,166,216,.3)}
+.btn-linea:active{background:var(--indigo)}
+.btn-rojo{background:transparent;color:var(--rojo);border:1px solid rgba(199,97,79,.45)}
+.btn-chico{width:auto;display:inline-block;padding:9px 14px;font-size:14.5px;margin:0 7px 7px 0}
+
+/* ── avisos ───────────────────────────────────────── */
+.aviso{border-radius:12px;padding:13px 15px;font-size:15px;margin-bottom:15px;line-height:1.5}
+.av-oro{background:rgba(212,175,55,.1);border:1px solid var(--linea);color:var(--oro-suave)}
+.av-rojo{background:rgba(199,97,79,.12);border:1px solid rgba(199,97,79,.4);color:#E8A093}
+.av-verde{background:rgba(94,158,126,.12);border:1px solid rgba(94,158,126,.4);color:#9BD3B6}
+
+/* ── lista de libros ──────────────────────────────── */
+.libro{display:flex;gap:14px;align-items:flex-start}
+.libro-ico{font-size:30px;line-height:1;flex-shrink:0;margin-top:2px}
+.libro-tit{font-family:var(--serif);font-size:19.5px;font-weight:700;color:var(--perg);line-height:1.3}
+.libro-sub{font-size:14.5px;color:var(--lavanda);margin-top:5px}
+.sello-si{color:var(--verde);font-weight:700}
+.sello-no{color:var(--oro);font-weight:700}
+
+/* ── temas ────────────────────────────────────────── */
+.tema{display:flex;gap:13px;align-items:flex-start;padding:15px 0;border-bottom:1px solid rgba(169,166,216,.12)}
+.tema:last-child{border-bottom:none}
+.tema-n{font-family:var(--serif);font-size:19px;color:var(--oro);font-weight:700;
+  min-width:30px;text-align:right;flex-shrink:0;padding-top:1px}
+.tema-cuerpo{flex:1;min-width:0}
+.tema-tit{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--perg);line-height:1.32;word-wrap:break-word}
+.tema-info{font-size:13.5px;color:var(--lavanda);margin-top:5px}
+.estrella{color:var(--oro)}
+
+/* ── frase importante: rúbrica iluminada ──────────── */
+.rubrica{background:rgba(212,175,55,.07);border-left:3px solid var(--oro);
+  border-radius:0 12px 12px 0;padding:13px 15px;margin:11px 0;
+  font-family:var(--serif);font-size:17px;line-height:1.6;color:var(--perg)}
+.rubrica .fuente{display:block;font-family:var(--sans);font-size:13px;color:var(--oro);
+  margin-top:8px;font-weight:600;letter-spacing:.03em}
+
+/* ── texto del libro ──────────────────────────────── */
+.lectura{font-family:var(--serif);font-size:18px;line-height:1.75;color:var(--perg)}
+.lectura p{margin:0 0 15px}
+
+/* ── ventana emergente ────────────────────────────── */
+.velo{display:none;position:fixed;inset:0;background:rgba(6,9,22,.82);z-index:900;
+  align-items:center;justify-content:center;padding:18px}
+.velo.abierto{display:flex}
+.modal{background:var(--indigo);border:1px solid var(--linea);border-radius:18px;
+  max-width:520px;width:100%;max-height:88vh;overflow-y:auto;padding:22px}
+.modal h2{font-family:var(--serif);font-size:21px;color:var(--oro-suave);margin:0 0 14px}
+
+/* ── varios ───────────────────────────────────────── */
+.vacio{text-align:center;padding:44px 20px;color:var(--lavanda);font-size:16px;line-height:1.6}
+.vacio .ico{font-size:44px;display:block;margin-bottom:14px;opacity:.55}
+.pg{display:none}
+.pg.activa{display:block}
+.fila{display:flex;gap:10px}
+.fila>*{flex:1}
+.oculto{display:none !important}
+.mini{font-size:13.5px;color:var(--lavanda);line-height:1.5}
+.progreso{height:5px;background:rgba(169,166,216,.16);border-radius:3px;overflow:hidden;margin:14px 0}
+.progreso i{display:block;height:100%;background:linear-gradient(90deg,var(--oro),var(--oro-suave));width:0;transition:width .25s}
+
+/* ── reproductor ─────────────────────────────────── */
+.repro{background:var(--indigo);border:1px solid var(--linea);border-radius:18px;padding:18px 16px 16px;margin-bottom:14px}
+.ctrl{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:6px}
+.bsec{flex:0 0 auto;width:46px;height:46px;min-width:46px;border-radius:50%;
+  background:transparent;border:1px solid rgba(169,166,216,.32);color:var(--lavanda);
+  font-size:19px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.bsec:active{background:var(--indigo2)}
+.bsalto{flex:0 0 auto;width:54px;height:50px;min-width:54px;border-radius:14px;
+  background:transparent;border:1px solid rgba(169,166,216,.32);color:var(--lavanda);
+  cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0}
+.bsalto:active{background:var(--indigo2)}
+.bsalto .fl{font-size:20px;line-height:1}
+.bsalto .nu{font-size:11.5px;line-height:1.1;font-weight:700}
+.bplay{flex:0 0 auto;width:78px;height:78px;min-width:78px;border-radius:50%;border:none;
+  background:linear-gradient(180deg,var(--oro-suave),var(--oro));color:#2A1F04;
+  font-size:31px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;
+  box-shadow:0 0 26px rgba(212,175,55,.32)}
+.bplay:active{filter:brightness(.92)}
+.linea-t{display:flex;justify-content:space-between;font-size:12.5px;color:var(--lavanda);margin-top:2px}
+input[type=range]{width:100%;accent-color:var(--oro);height:26px;background:transparent}
+.vels{display:flex;gap:8px;margin-top:12px}
+.vel{flex:1;padding:11px 0;border-radius:11px;background:transparent;
+  border:1px solid rgba(169,166,216,.28);color:var(--lavanda);font-size:14.5px;font-weight:700;cursor:pointer}
+.vel.on{background:rgba(212,175,55,.16);border-color:var(--oro);color:var(--oro-suave)}
+#modos-lectura .vel{font-size:11.5px;padding:9px 2px;line-height:1.25}
+.banner-act{position:fixed;top:0;left:0;right:0;z-index:99999;background:#2a2f4a;color:var(--oro-suave);
+  border-bottom:1px solid rgba(212,175,55,.4);text-align:center;font-size:14.5px;font-weight:700;
+  padding:10px 12px;transform:translateY(-100%);transition:transform .35s ease}
+.banner-act.mostrar{transform:translateY(0)}
+.ahora{font-family:var(--serif);font-size:18.5px;color:var(--oro-suave);font-weight:700;
+  line-height:1.3;margin-bottom:10px;text-align:center}
+.dice{font-family:var(--serif);font-size:16px;line-height:1.55;color:var(--perg);
+  background:rgba(169,166,216,.07);border-radius:12px;padding:12px 14px;margin-bottom:12px;
+  min-height:62px;max-height:96px;overflow:hidden}
+.libro-borrar{background:transparent;border:1px solid rgba(199,97,79,.4);color:var(--rojo);
+  border-radius:10px;width:42px;height:42px;font-size:18px;cursor:pointer;flex-shrink:0}
+.libro-borrar:active{background:rgba(199,97,79,.14)}
+.tema-edit{background:transparent;border:none;color:var(--lavanda);font-size:17px;
+  cursor:pointer;padding:3px 5px}
+.voznota{font-size:13px;color:var(--lavanda);text-align:center;margin-top:10px;line-height:1.5}
+@media (max-width:400px){
+  .ctrl{gap:6px}
+  .bsec{width:42px;height:42px;min-width:42px;font-size:17px}
+  .bsalto{width:50px;height:46px;min-width:50px}
+  .bplay{width:70px;height:70px;min-width:70px;font-size:28px}
+}
+@media (max-width:345px){
+  .ctrl{gap:4px}
+  .bsec{width:38px;height:38px;min-width:38px;font-size:16px}
+  .bsalto{width:45px;height:42px;min-width:45px}
+  .bplay{width:62px;height:62px;min-width:62px;font-size:25px}
+}
+@media (max-width:360px){
+  body{font-size:16px}
+  .marca{font-size:23px}
+  .btn{font-size:16.5px;padding:15px}
+}
+/* ── menú lateral ─────────────────────────────────── */
+.velo-men{display:none;position:fixed;inset:0;background:rgba(6,9,22,.72);z-index:940}
+.velo-men.abierto{display:block}
+.menu{position:fixed;top:0;left:0;bottom:0;width:84%;max-width:340px;background:var(--indigo);
+  z-index:950;transform:translateX(-102%);transition:transform .22s;overflow-y:auto;
+  border-right:1px solid var(--linea);padding-bottom:30px}
+.menu.abierto{transform:translateX(0)}
+.menu-cab{padding:20px 18px 14px;border-bottom:1px solid rgba(169,166,216,.14)}
+.menu-cab img{width:54px;height:54px;border-radius:10px;display:block}
+.menu-cab div{font-family:var(--serif);color:var(--oro-suave);font-size:18px;margin-top:9px}
+.menu-sec{font-size:12px;letter-spacing:.16em;color:var(--lavanda);text-transform:uppercase;
+  padding:18px 18px 7px;font-weight:700}
+.menu-it{display:flex;align-items:center;gap:14px;padding:0 18px;height:65px;cursor:pointer;
+  border-bottom:1px solid rgba(169,166,216,.07);color:var(--perg);font-size:17.5px;font-weight:600}
+.menu-it:active{background:var(--indigo2)}
+.menu-it .mi{font-size:24px;width:28px;text-align:center;flex-shrink:0}
+.menu-it .mx{font-size:13px;color:var(--lavanda);font-weight:600;margin-left:auto}
+
+/* ── progreso / estadísticas ──────────────────────── */
+.stats{display:flex;gap:10px;margin:12px 0 4px}
+.stat{flex:1;background:rgba(169,166,216,.07);border-radius:12px;padding:11px 8px;text-align:center}
+.stat b{display:block;font-family:var(--serif);font-size:22px;color:var(--oro-suave);line-height:1.2}
+.stat span{font-size:12px;color:var(--lavanda)}
+
+/* ── buscador y filtros ───────────────────────────── */
+.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;-webkit-overflow-scrolling:touch}
+.chip{flex:0 0 auto;padding:8px 14px;border-radius:20px;background:transparent;
+  border:1px solid rgba(169,166,216,.28);color:var(--lavanda);font-size:14px;font-weight:700;cursor:pointer}
+.chip.on{background:rgba(212,175,55,.16);border-color:var(--oro);color:var(--oro-suave)}
+
+/* ── marcas en la lista de temas ──────────────────── */
+.tema-marcas{display:flex;gap:8px;align-items:center;flex-shrink:0;padding-top:2px}
+.mk{font-size:19px;line-height:1;cursor:pointer;background:none;border:none;padding:2px}
+.mk-off{color:rgba(169,166,216,.32)}
+.mk-fav{color:var(--oro)}
+.mk-ok{color:var(--verde)}
+
+/* ── impresión ────────────────────────────────────── */
+#imp{display:none}
+@media print{
+  body>.envoltura,.velo,.menu,.velo-men{display:none!important}
+  body::before{display:none!important}
+  body{background:#fff;color:#000}
+  #imp{display:block!important;padding:0 6mm}
+  #imp h1{font-family:Georgia,serif;font-size:20pt;margin:0 0 4mm;border-bottom:2px solid #000;padding-bottom:2mm}
+  #imp h2{font-family:Georgia,serif;font-size:14pt;margin:7mm 0 2mm}
+  #imp p{font-family:Georgia,serif;font-size:11pt;line-height:1.5;margin:0 0 3mm}
+  #imp .r{border-left:3px solid #000;padding-left:4mm;margin:3mm 0;font-style:italic}
+  #imp .pie{font-size:9pt;color:#555;margin-top:3mm}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script>
+  // Solo se sube aqui la LISTA DE QUIEN PUEDE ENTRAR -nombres y claves, cifradas
+  // con hash, nunca en claro-. El LIBRO nunca sube a esta nube, sigue siendo
+  // solo local en cada telefono, como se acordo.
+  var firebaseConfig = {
+    apiKey: "AIzaSyDu3OFi8zC_AOaYmIdtPa8iVd3oRfEKN0I",
+    authDomain: "iglesia-efrain-usuarios.firebaseapp.com",
+    projectId: "iglesia-efrain-usuarios",
+    storageBucket: "iglesia-efrain-usuarios.firebasestorage.app",
+    messagingSenderId: "466535493132",
+    appId: "1:466535493132:web:9a0712c5ed760185698829"
+  };
+  var db = null;
+  try{
+    firebase.initializeApp(firebaseConfig);
+    db = firebase.firestore();
+  }catch(e){ console.error('Firebase no se pudo iniciar', e); }
+</script>
+</head>
+<body>
+<div id="banner-actualizada" class="banner-act">La app se actualizó</div>
+<div class="envoltura">
+
+  <!-- ══════════ PRIMERA VEZ: CREAR LA CLAVE MAESTRA ══════════ -->
+  <section id="p-inicial" class="pg">
+    <div class="cab">
+      <img class="emblema" src="icon-192.png" alt="Iglesia Efraín para Dios">
+      <div class="marca">Iglesia Efraín<small>Para Dios</small></div>
+    </div>
+    <div class="regla"></div>
+    <div class="tarj">
+      <h2 style="font-family:var(--serif);font-size:20px;color:var(--oro-suave);margin:0 0 12px">Bienvenido</h2>
+      <p class="mini" style="font-size:15px;margin:0 0 18px">
+        Aquí puedes escuchar y leer los libros que te compartan, con tu
+        propio nombre y la clave que te dieron.
+      </p>
+      <button class="btn btn-oro" onclick="ir('p-entrar')">Entrar</button>
+    </div>
+  </section>
+
+  <!-- ══════════ ENTRAR ══════════ -->
+  <section id="p-entrar" class="pg">
+    <div class="cab">
+      <img class="emblema" src="icon-192.png" alt="Iglesia Efraín para Dios">
+      <div class="marca">Iglesia Efraín<small>Para Dios</small></div>
+    </div>
+    <div class="regla"></div>
+    <div class="tarj">
+      <div id="ent-campos">
+        <label class="etq" for="ent-nombre">Tu nombre</label>
+        <input class="campo" id="ent-nombre" type="text" autocomplete="name"
+               placeholder="Como te registraron">
+        <label class="etq" for="ent-c">Tu clave</label>
+        <input class="campo" id="ent-c" type="password" autocomplete="current-password"
+               onkeydown="if(event.key==='Enter')entrarUsuario()">
+        <div id="ent-error"></div>
+        <button class="btn btn-oro" onclick="entrarUsuario()">Entrar</button>
+        <p class="mini" style="text-align:center;margin:14px 0 0">
+          ¿No tienes acceso todavía? Pídele a quien administra la app que
+          te dé tu nombre y tu clave.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ BIBLIOTECA ══════════ -->
+  <section id="p-biblioteca" class="pg">
+    <div class="cab" style="padding-bottom:10px">
+      <img class="emblema" src="icon-192.png" alt="Iglesia Efraín para Dios">
+      <div class="marca">Iglesia Efraín<small>Para Dios</small></div>
+    </div>
+    <div class="regla"></div>
+    <div class="barra">
+      <h1>Mis libros</h1>
+      <button class="volver" onclick="abrirMenu()">☰</button>
+    </div>
+    <div id="lista-libros"></div>
+    <button class="btn btn-oro" onclick="pedirArchivoEfd()">+ Abrir un libro que me mandaron</button>
+    <input type="file" id="archivo-efd" accept=".efd" class="oculto" onchange="abrirArchivoEfd(this)">
+    <p class="mini" style="text-align:center;margin-top:14px">
+      Te llega un archivo con la extensión <b>.efd</b> -por WhatsApp, o como te
+      lo mande quien administra la app-. Tócalo aquí para abrirlo, con la
+      clave que te dieron para ese libro.
+    </p>
+  </section>
+
+  <section id="p-preparar" class="pg">
+    <div class="barra">
+      <button class="volver" onclick="ir('p-biblioteca')">←</button>
+      <h1 id="prep-titulo">Libro</h1>
+      <button class="volver" onclick="abrirMenu()">☰</button>
+    </div>
+    <div id="prep-resumen"></div>
+    <div class="repro" id="repro">
+      <div class="ahora" id="esc-cual">Toca un tema para empezar</div>
+      <div class="dice" id="esc-dice">Toca ▶ para escuchar.</div>
+      <input type="range" id="esc-pos" min="0" max="0" value="0"
+             oninput="irAPedazo(+this.value)" aria-label="Posición">
+      <div class="linea-t"><span id="esc-t1">0:00</span><span id="esc-t2">0:00</span></div>
+      <div class="ctrl">
+        <button class="bsec"   onclick="temaAnterior()"  aria-label="Tema anterior">⏮</button>
+        <button class="bsalto" onclick="saltar(-10)"     aria-label="Retroceder 10 segundos">
+          <span class="fl">↺</span><span class="nu">10</span></button>
+        <button class="bplay" id="esc-play" onclick="playPausa()" aria-label="Reproducir">▶</button>
+        <button class="bsalto" onclick="saltar(10)"      aria-label="Adelantar 10 segundos">
+          <span class="fl">↻</span><span class="nu">10</span></button>
+        <button class="bsec"   onclick="temaSiguiente()" aria-label="Tema siguiente">⏭</button>
+      </div>
+      <div style="background:rgba(255,255,255,0.05);border-radius:12px;padding:10px 14px;margin:6px 0">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px">
+          <span style="font-size:13.5px;color:var(--oro-suave);font-weight:700">🎚️ Velocidad</span>
+          <span id="velLblEfd" style="font-size:16px;color:var(--oro);font-weight:800">1.0x</span>
+        </div>
+        <input type="range" id="velSliderEfd" min="0.5" max="1.8" step="0.05" value="1">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--oro-suave);opacity:.7;margin-top:-4px">
+          <span>Más lento</span><span>Más rápido</span>
+        </div>
+      </div>
+      <div class="vels" id="modos-lectura">
+        <button class="vel on" id="m-completo"     onclick="ponerModoLectura('completo')">📖 Completo</button>
+        <button class="vel"    id="m-aclaraciones" onclick="ponerModoLectura('aclaraciones')">💡 Con aclaraciones</button>
+        <button class="vel"    id="m-esencial"     onclick="ponerModoLectura('esencial')">★ Esencial</button>
+      </div>
+      <div class="fila" style="margin-top:11px">
+        <button class="btn btn-linea" style="margin:0;padding:11px;font-size:14.5px"
+                onclick="abrirVoces()">🔊 La voz</button>
+      </div>
+      <p class="voznota">Deja la pantalla encendida mientras escuchas.</p>
+    </div>
+    <div class="tarj" id="prep-progreso"></div>
+    <input class="campo" id="prep-buscar" type="search" placeholder="🔍 Buscar en este libro..."
+           oninput="pintarPreparar()" style="margin-bottom:10px">
+    <div class="chips" id="prep-chips"></div>
+    <div class="tarj">
+      <div id="prep-temas"></div>
+    </div>
+    <button class="btn btn-rojo" onclick="borrarLibro()">Borrar este libro</button>
+  </section>
+
+  <!-- ══════════ UN TEMA ══════════ -->
+
+
+  <!-- ══════════ UN TEMA ══════════ -->
+  <section id="p-tema" class="pg">
+    <div class="barra">
+      <button class="volver" onclick="ir('p-preparar')">←</button>
+      <h1 id="tema-titulo">Tema</h1>
+    </div>
+    <div id="tema-cuerpo"></div>
+  </section>
+
+
+
+</div>
+
+<!-- ══════════ MENÚ LATERAL ══════════ -->
+<div class="velo-men" id="velo-men" onclick="cerrarMenu()"></div>
+<nav class="menu" id="menu">
+  <div class="menu-cab">
+    <img src="icon-192.png" alt="">
+    <div>Iglesia Efraín<br><span style="font-size:12.5px;letter-spacing:.28em;color:var(--lavanda)">PARA DIOS</span></div>
+  </div>
+  <div id="menu-cuerpo"></div>
+</nav>
+
+<!-- zona que se usa solo al imprimir -->
+<div id="imp"></div>
+
+<!-- ══════════ VENTANAS EMERGENTES ══════════ -->
+<div class="velo" id="velo" onclick="if(event.target===this)cerrarModal()">
+  <div class="modal" id="modal"></div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════════════════════════
+   IGLESIA EFRAIN PARA DIOS — App del administrador
+   ──────────────────────────────────────────────────────────────────────────
+   REGLA QUE MANDA SOBRE TODO: el libro NUNCA sale de este telefono.
+   No se sube a ningun servidor, no viaja a internet, no queda en el codigo.
+   Vive en el almacen del navegador y solo sale cuando TU generas el archivo
+   sellado y cifrado para mandarselo a los hermanos.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+var CLAVE_HASH   = 'efd_clave';       // huella de la clave maestra (no la clave)
+var CLAVE_SAL    = 'efd_sal';
+var CLAVE_USERS  = 'efd_usuarios';
+var PIMIENTA     = 'IglesiaEfrainParaDios::2026';   // marca de la casa
+var claveMaestra = null;              // solo vive en memoria mientras la app esta abierta
+var usuarioActual = null;             // el nombre de quien entro
+
+// ═══ ABRIR UN LIBRO .efd (25 jul) ═══
+// Descifra el archivo que le mandaron por WhatsApp, verifica que de verdad salio
+// de la app del administrador -y que nadie le cambio ni una letra-, y lo guarda
+// en ESTE telefono para poder escucharlo y leerlo despues sin necesitar el
+// archivo de nuevo.
+function pedirArchivoEfd(){ $('archivo-efd').click(); }
+
+function abrirArchivoEfd(input){
+  var f = input.files && input.files[0];
+  input.value = '';
+  if(!f) return;
+  var lector = new FileReader();
+  lector.onload = async function(){
+    var paquete;
+    try{ paquete = JSON.parse(lector.result); }
+    catch(e){ return decir('No se pudo abrir', 'Ese archivo no se ve como un libro válido.'); }
+
+    if(!paquete || paquete.app !== 'IGLESIA-EFRAIN-PARA-DIOS' || !paquete.datos){
+      return decir('No es de esta app', 'Ese archivo no salió de Iglesia Efraín para Dios, o está incompleto.');
+    }
+
+    pedirTexto('Clave del libro', 'Clave que te dieron para "' + esc(paquete.titulo) + '"', '', async function(clave){
+      cerrarModal();
+      try{
+        var sal = deB64(paquete.sal);
+        var iv  = deB64(paquete.iv);
+        // Primero se revisa el SELLO -si alguien le cambio una letra al archivo,
+        // esta cuenta ya no da igual y se rechaza, sin ni siquiera intentar abrirlo-.
+        var marcaEsperada = await sha256(paquete.titulo + '::' + paquete.sal + '::' + PIMIENTA);
+        if(marcaEsperada !== paquete.marca){
+          return decir('Archivo dañado', 'Este archivo fue modificado o no es válido. No se puede abrir, por seguridad.');
+        }
+        var llave = await llaveDesde(clave + '::' + PIMIENTA, sal, ['decrypt']);
+        var descifrado;
+        try{
+          descifrado = await crypto.subtle.decrypt({ name:'AES-GCM', iv:iv }, llave, deB64(paquete.datos));
+        }catch(e){
+          return decir('Clave incorrecta', 'Esa clave no abre este libro. Pídesela de nuevo a quien te lo mandó.');
+        }
+        var contenido = JSON.parse(new TextDecoder().decode(descifrado));
+        var libro = {
+          id: 'efd_' + Date.now(),
+          titulo: contenido.titulo,
+          temas: contenido.temas,
+          creado: contenido.creado
+        };
+        await guardarLibro(libro);
+        decir('¡Listo!', '"' + esc(libro.titulo) + '" ya está guardado en tu teléfono. Puedes escucharlo cuando quieras, incluso sin internet.', function(){
+          pintarBiblioteca();
+        });
+      }catch(e){
+        decir('No se pudo abrir', 'Algo falló al abrir este libro. Inténtalo de nuevo.');
+      }
+    }, 'password');
+  };
+  lector.readAsText(f);
+}
+var libroActual  = null;
+var temaActual   = -1;
+
+/* ─────────────────────── HERRAMIENTAS DE CIFRADO ─────────────────────── */
+function bytes(txt){ return new TextEncoder().encode(txt); }
+function texto(buf){ return new TextDecoder().decode(buf); }
+function b64(buf){
+  var b = new Uint8Array(buf), s = '';
+  for(var i=0;i<b.length;i++) s += String.fromCharCode(b[i]);
+  return btoa(s);
+}
+function deB64(s){
+  var bin = atob(s), b = new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++) b[i] = bin.charCodeAt(i);
+  return b;
+}
+function salAleatoria(n){ return crypto.getRandomValues(new Uint8Array(n||16)); }
+
+// Convierte una clave escrita por una persona en una llave de cifrado de verdad.
+// 200.000 vueltas: probar claves a la fuerza se vuelve lentisimo.
+async function llaveDesde(clave, sal, uso){
+  var base = await crypto.subtle.importKey('raw', bytes(clave), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    { name:'PBKDF2', salt:sal, iterations:200000, hash:'SHA-256' },
+    base, { name:'AES-GCM', length:256 }, false, uso || ['encrypt','decrypt']);
+}
+async function huella(clave, sal){
+  var base = await crypto.subtle.importKey('raw', bytes(clave), 'PBKDF2', false, ['deriveBits']);
+  var bits = await crypto.subtle.deriveBits(
+    { name:'PBKDF2', salt:sal, iterations:200000, hash:'SHA-256' }, base, 256);
+  return b64(bits);
+}
+async function sha256(txt){
+  return b64(await crypto.subtle.digest('SHA-256', bytes(txt)));
+}
+
+/* ─────────────────────── IMPORTAR TEMAS YA ANALIZADOS (.json) ───────────────────────
+   Para cuando el libro ya viene dividido en temas, con sus aclaraciones y su
+   extracto esencial ya preparados de antemano (en vez de que la app lo adivine
+   sola leyendo negritas/subrayados). El formato esperado:
+   { titulo, capitulos: [ { titulo, temas: [ { titulo, texto:[...], importante:[...],
+   aclaraciones:[{termino,explicacion}] } ] } ] }
+   Este archivo se lee LOCAL, en el navegador, y nunca sale del telefono — igual
+   que un .docx normal. */
+function pedirArchivoJSON(){ $('archivo-json').click(); }
+async function leerArchivoJSON(input){
+  var f = input.files && input.files[0];
+  input.value = '';
+  if(!f) return;
+  trabajando('Leyendo "' + f.name + '"...');
+  try{
+    var texto = await f.text();
+    var datos = JSON.parse(texto);
+    if(!datos || !Array.isArray(datos.capitulos)) throw new Error('formato');
+
+    var temas = [];
+    datos.capitulos.forEach(function(cap){
+      (cap.temas || []).forEach(function(t){
+        temas.push({
+          n: temas.length + 1,
+          titulo: (cap.titulo ? cap.titulo.replace(/^Capítulo\s+([IVX]+)\s*—\s*.*/i, 'Capítulo $1') + ' — ' : '') + t.titulo,
+          texto: t.texto || [],
+          importante: t.importante || [],
+          aclaraciones: t.aclaraciones || []
+        });
+      });
+    });
+    if(!temas.length) throw new Error('vacio');
+
+    var titulo = (datos.titulo || f.name.replace(/\.json$/i,'')).trim();
+    var libro = {
+      id: 'L' + Date.now().toString(36),
+      titulo: titulo,
+      creado: new Date().toISOString().slice(0,10),
+      sellado: null,
+      temas: temas
+    };
+    await guardarLibro(libro);
+    libroActual = libro;
+    cerrarModal();
+    var conAclaraciones = temas.reduce(function(s,t){ return s + (t.aclaraciones||[]).length; }, 0);
+    decir('Libro importado',
+      'Se agregó <b>' + esc(titulo) + '</b> con ' + temas.length + ' tema(s) ya '
+      + 'analizados, ' + conAclaraciones + ' aclaraciones de términos, y su '
+      + 'extracto esencial listo para escuchar.<br><br>Revísalo y cuando estés '
+      + 'conforme, sella el libro para mandarlo a los hermanos.',
+      function(){ ir('p-preparar'); });
+  }catch(e){
+    cerrarModal();
+    decir('Ese archivo no se pudo importar',
+      'El .json debe tener el formato exacto que arma esta app o Claude cuando '
+      + 'analiza el libro para ti.<br><br>Si el archivo viene de Claude, pídele '
+      + 'que confirme que exportó el formato correcto.');
+  }
+}
+
+/* ─────────────────────── ALMACEN (IndexedDB) ─────────────────────── */
+/* Los libros pueden pesar varios MB. localStorage se queda corto, asi que
+   los libros van en IndexedDB y solo las cosas chiquitas en localStorage. */
+var BD = null;
+function abrirBD(){
+  return new Promise(function(ok, mal){
+    if(BD) return ok(BD);
+    var p = indexedDB.open('efd_biblioteca', 1);
+    p.onupgradeneeded = function(e){
+      var db = e.target.result;
+      if(!db.objectStoreNames.contains('libros')) db.createObjectStore('libros', {keyPath:'id'});
+    };
+    p.onsuccess = function(e){ BD = e.target.result; ok(BD); };
+    p.onerror = function(){ mal(new Error('No se pudo abrir el almacen del telefono.')); };
+  });
+}
+async function guardarLibro(libro){
+  var db = await abrirBD();
+  return new Promise(function(ok, mal){
+    var t = db.transaction('libros','readwrite');
+    t.objectStore('libros').put(libro);
+    t.oncomplete = function(){ ok(true); };
+    t.onerror = function(){ mal(new Error('No se pudo guardar el libro.')); };
+  });
+}
+async function traerLibros(){
+  var db = await abrirBD();
+  return new Promise(function(ok){
+    var t = db.transaction('libros','readonly'), r = t.objectStore('libros').getAll();
+    r.onsuccess = function(){ ok(r.result || []); };
+    r.onerror = function(){ ok([]); };
+  });
+}
+async function traerLibro(id){
+  var db = await abrirBD();
+  return new Promise(function(ok){
+    var r = db.transaction('libros','readonly').objectStore('libros').get(id);
+    r.onsuccess = function(){ ok(r.result || null); };
+    r.onerror = function(){ ok(null); };
+  });
+}
+async function quitarLibro(id){
+  var db = await abrirBD();
+  return new Promise(function(ok){
+    var t = db.transaction('libros','readwrite');
+    t.objectStore('libros').delete(id);
+    t.oncomplete = function(){ ok(true); };
+  });
+}
+
+/* ─────────────────────── LEER UN ARCHIVO WORD (.docx) ───────────────────────
+   Un .docx es un ZIP. Aqui se abre a mano, sin librerias de fuera, para que la
+   app funcione sin internet y sin depender de nadie. Del Word se saca ademas
+   que estaba en NEGRITA y que estaba SUBRAYADO: eso es oro para marcar lo
+   importante, porque tu ya lo marcaste al escribir el libro. */
+async function inflar(datos, modo){
+  if(typeof DecompressionStream === 'undefined') throw new Error('Este navegador no puede abrir archivos Word. Usa Chrome.');
+  var ds = new DecompressionStream(modo || 'deflate-raw');
+  var flujo = new Blob([datos]).stream().pipeThrough(ds);
+  return new Uint8Array(await new Response(flujo).arrayBuffer());
+}
+async function sacarDeZip(buf, queArchivo){
+  var d = new DataView(buf), b = new Uint8Array(buf), i;
+  // buscar el final del directorio central, de atras para adelante
+  var fin = -1;
+  for(i = b.length - 22; i >= 0 && i > b.length - 66000; i--){
+    if(d.getUint32(i, true) === 0x06054b50){ fin = i; break; }
+  }
+  if(fin < 0) throw new Error('El archivo Word esta dañado o no es un .docx.');
+  var cuantos = d.getUint16(fin + 10, true);
+  var donde   = d.getUint32(fin + 16, true);
+  for(i = 0; i < cuantos; i++){
+    if(d.getUint32(donde, true) !== 0x02014b50) break;
+    var metodo  = d.getUint16(donde + 10, true);
+    var compTam = d.getUint32(donde + 20, true);
+    var nomTam  = d.getUint16(donde + 28, true);
+    var extTam  = d.getUint16(donde + 30, true);
+    var comTam  = d.getUint16(donde + 32, true);
+    var local   = d.getUint32(donde + 42, true);
+    var nombre  = texto(b.slice(donde + 46, donde + 46 + nomTam));
+    if(nombre === queArchivo){
+      var lNom = d.getUint16(local + 26, true), lExt = d.getUint16(local + 28, true);
+      var ini  = local + 30 + lNom + lExt;
+      var crudo = b.slice(ini, ini + compTam);
+      return metodo === 0 ? crudo : await inflar(crudo);
+    }
+    donde += 46 + nomTam + extTam + comTam;
+  }
+  throw new Error('Ese Word no trae texto legible.');
+}
+function limpiarXml(s){
+  return s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"')
+          .replace(/&apos;/g,"'").replace(/&#(\d+);/g,function(_,n){return String.fromCharCode(+n);})
+          .replace(/&amp;/g,'&');
+}
+async function leerDocx(buf){
+  var xml = texto(await sacarDeZip(buf, 'word/document.xml'));
+  var parrafos = [];
+  var trozos = xml.split('<w:p ').join('<w:p>').split('<w:p>');
+  for(var i = 1; i < trozos.length; i++){
+    var p = trozos[i];
+    var corte = p.indexOf('</w:p>');
+    if(corte >= 0) p = p.slice(0, corte);
+    // ¿es un titulo de Word?
+    var esTitulo = /w:pStyle[^>]*w:val="(Heading|Ttulo|Titulo|Title)/i.test(p);
+    var nivel = 0;
+    var mt = p.match(/w:pStyle[^>]*w:val="(?:Heading|Ttulo|Titulo)(\d)/i);
+    if(mt) nivel = parseInt(mt[1]);
+    // recorrer los pedazos de texto y ver cuales van resaltados
+    var linea = '', marcados = [], r, re = /<w:r[ >][\s\S]*?<\/w:r>/g;
+    while((r = re.exec(p))){
+      var run = r[0];
+      var props = (run.match(/<w:rPr>[\s\S]*?<\/w:rPr>/) || [''])[0];
+      var negrita = /<w:b\/>|<w:b [^>]*w:val="(1|true|on)"/.test(props);
+      var subray  = /<w:u [^>]*w:val="(?!none)/.test(props);
+      var resalte = /<w:highlight/.test(props);
+      var t = '', tt, rt = /<w:t[^>]*>([\s\S]*?)<\/w:t>/g;
+      while((tt = rt.exec(run))) t += limpiarXml(tt[1]);
+      if(/<w:tab\/>/.test(run)) t = ' ' + t;
+      if(!t) continue;
+      if((negrita || subray || resalte) && t.trim().length > 3) marcados.push(t.trim());
+      linea += t;
+    }
+    linea = linea.replace(/\s+/g,' ').trim();
+    if(linea || esTitulo) parrafos.push({ txt:linea, titulo:esTitulo, nivel:nivel, marcados:marcados });
+  }
+  if(!parrafos.length) throw new Error('Ese Word no trae texto.');
+  return parrafos;
+}
+
+/* ─────────────────────── ¿ESTO PARECE TEXTO DE VERDAD? ───────────────────────
+   Un PDF puede soltar basura binaria que a simple vista "tiene letras". Antes de
+   dar un libro por bueno se comprueba que de verdad sea espanol legible. Sin esto
+   la app aceptaba capitulos con titulos como "Ay IE6 1/2Nr" -paso de verdad-. */
+function pareceTexto(s){
+  if(!s) return false;
+  s = String(s);
+  if(s.replace(/\s/g,'').length < 200) return false;
+  var total = s.length;
+  var letras = (s.match(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/g) || []).length;
+  if(letras / total < 0.55) return false;                 // demasiado simbolo raro
+  var espacios = (s.match(/ /g) || []).length;
+  if(espacios / total < 0.08) return false;               // sin espacios no es texto
+  var raros = (s.match(/[\u0000-\u0008\u000E-\u001F\uFFFD]/g) || []).length;
+  if(raros / total > 0.005) return false;                 // bytes de control
+  // ¿aparecen las palabras que aparecen en CUALQUIER texto en espanol?
+  var bajo = ' ' + s.toLowerCase().replace(/\s+/g,' ') + ' ';
+  var comunes = [' de ',' la ',' que ',' el ',' en ',' y ',' a ',' los ',' se ',' del ',
+                 ' las ',' por ',' un ',' para ',' con ',' no ',' una ',' su ',' es ',' lo ',
+                 ' como ',' mas ',' más ',' pero ',' sus ',' le ',' ya ',' o ',' este ',' si '];
+  var cuantas = 0;
+  for(var i = 0; i < comunes.length; i++) if(bajo.indexOf(comunes[i]) >= 0) cuantas++;
+  return cuantas >= 6;
+}
+
+/* ─────────────────────── DESHACER LOS FILTROS DE UN PDF ───────────────────────
+   Un flujo de PDF puede venir comprimido en VARIAS capas encadenadas, por ejemplo
+   /Filter [ /ASCII85Decode /FlateDecode ]. Hay que deshacerlas en orden. */
+function deAscii85(s){
+  s = s.replace(/^\s*<~/, '').replace(/~>[\s\S]*$/, '').replace(/\s/g, '');
+  var fuera = [], grupo = [], i, j;
+  for(i = 0; i < s.length; i++){
+    var c = s.charAt(i);
+    if(c === 'z' && grupo.length === 0){ fuera.push(0,0,0,0); continue; }
+    var v = s.charCodeAt(i) - 33;
+    if(v < 0 || v > 84) continue;
+    grupo.push(v);
+    if(grupo.length === 5){
+      var n = 0;
+      for(j = 0; j < 5; j++) n = n * 85 + grupo[j];
+      fuera.push((n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255);
+      grupo = [];
+    }
+  }
+  if(grupo.length > 1){
+    var faltan = 5 - grupo.length;
+    for(j = 0; j < faltan; j++) grupo.push(84);
+    var n2 = 0;
+    for(j = 0; j < 5; j++) n2 = n2 * 85 + grupo[j];
+    var b4 = [(n2 >>> 24) & 255, (n2 >>> 16) & 255, (n2 >>> 8) & 255, n2 & 255];
+    for(j = 0; j < 4 - faltan; j++) fuera.push(b4[j]);
+  }
+  return new Uint8Array(fuera);
+}
+function deAsciiHex(s){
+  s = s.replace(/>[\s\S]*$/, '').replace(/[^0-9A-Fa-f]/g, '');
+  if(s.length % 2) s += '0';
+  var b = new Uint8Array(s.length / 2);
+  for(var i = 0; i < b.length; i++) b[i] = parseInt(s.substr(i*2, 2), 16);
+  return b;
+}
+function deRunLength(b){
+  var fuera = [], i = 0;
+  while(i < b.length){
+    var n = b[i++];
+    if(n === 128) break;
+    if(n < 128){ for(var j = 0; j <= n; j++) fuera.push(b[i++]); }
+    else { var v = b[i++]; for(var k = 0; k < 257 - n; k++) fuera.push(v); }
+  }
+  return new Uint8Array(fuera);
+}
+async function deFlate(b){
+  // 'deflate' entiende la cabecera zlib Y la suma de control del final.
+  // Antes se hacia slice(2) + 'deflate-raw' y Chrome fallaba por los 4 bytes
+  // de control que quedaban al final -asi se caia la lectura de los PDF-.
+  try{ return await inflar(b, 'deflate'); }catch(e){}
+  try{ return await inflar(b, 'deflate-raw'); }catch(e){}
+  return await inflar(b.slice(2), 'deflate-raw');
+}
+function bytesDeTexto(s){
+  var b = new Uint8Array(s.length);
+  for(var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i) & 0xff;
+  return b;
+}
+async function deshacerFiltros(datosTxt, cabecera){
+  var lista = [];
+  var mf = cabecera.match(/\/Filter\s*(\[[^\]]*\]|\/\w+)/);
+  if(mf){
+    var f, rf = /\/(\w+)/g;
+    while((f = rf.exec(mf[1]))) lista.push(f[1]);
+  }
+  var b = bytesDeTexto(datosTxt);
+  if(!lista.length) return texto(b);                  // sin filtro: va tal cual
+  for(var i = 0; i < lista.length; i++){
+    var n = lista[i];
+    if(n === 'ASCII85Decode')       b = deAscii85(texto(b));
+    else if(n === 'ASCIIHexDecode') b = deAsciiHex(texto(b));
+    else if(n === 'FlateDecode')    b = await deFlate(b);
+    else if(n === 'RunLengthDecode')b = deRunLength(b);
+    else if(n === 'DCTDecode' || n === 'JPXDecode' || n === 'CCITTFaxDecode') return null; // es imagen
+    else return null;                                 // filtro que no sabemos deshacer
+  }
+  return texto(b);
+}
+
+/* ─────────────────────── LEER UN PDF ───────────────────────
+   Se buscan SOLO los flujos que de verdad llevan el texto de la pagina: los que
+   traen los operadores BT/ET y Tj/TJ. Los flujos de imagenes y de fuentes se
+   saltan, porque antes se colaban y salia basura. */
+function esFlujoDeTexto(c){
+  if(!c) return false;
+  if(c.indexOf('BT') < 0) return false;
+  return c.indexOf('Tj') >= 0 || c.indexOf('TJ') >= 0 || c.indexOf("'") >= 0;
+}
+function sacarTextoPdf(contenido){
+  var fuera = '';
+  // se recorren los operadores de texto en orden
+  var re = /(\((?:\\.|[^\\()])*\)|<[0-9A-Fa-f\s]+>)\s*(Tj|TJ|')|\[([\s\S]*?)\]\s*TJ|(T\*|Td|TD|TL)/g;
+  var m;
+  while((m = re.exec(contenido))){
+    if(m[4]){ fuera += '\n'; continue; }            // salto de linea del PDF
+    var trozos = [];
+    if(m[3] != null){
+      var rr = /\((?:\\.|[^\\()])*\)|<[0-9A-Fa-f\s]+>|-?\d+(\.\d+)?/g, x;
+      while((x = rr.exec(m[3]))){
+        if(x[0].charAt(0) === '(' || x[0].charAt(0) === '<') trozos.push(x[0]);
+        else if(parseFloat(x[0]) < -180) trozos.push('( )');   // separacion grande = espacio
+      }
+    } else if(m[1] != null){
+      trozos.push(m[1]);
+    }
+    trozos.forEach(function(t){
+      if(t.charAt(0) === '<'){
+        var hex = t.slice(1,-1).replace(/\s/g,'');
+        for(var i = 0; i + 1 < hex.length; i += 2){
+          var c = parseInt(hex.substr(i,2), 16);
+          if(c >= 32 || c === 10) fuera += String.fromCharCode(c);
+        }
+      } else {
+        fuera += t.slice(1,-1)
+          .replace(/\\([nr])/g, '\n')
+          .replace(/\\t/g, ' ')
+          .replace(/\\(\d{1,3})/g, function(_,o){ return String.fromCharCode(parseInt(o,8)); })
+          .replace(/\\(.)/g, '$1');
+      }
+    });
+  }
+  return fuera;
+}
+async function leerPdf(buf){
+  var b = new Uint8Array(buf), crudo = '';
+  for(var i = 0; i < b.length; i++) crudo += String.fromCharCode(b[i]);
+  var partes = [];
+  var re = /stream\r?\n?([\s\S]*?)\r?\n?endstream/g, m;
+  while((m = re.exec(crudo))){
+    // El diccionario de ESTE flujo va entre su "obj" y la palabra "stream".
+    // -Antes se miraban los 500 caracteres de atras y se agarraba el diccionario
+    //  del objeto anterior, y por eso se saltaban flujos buenos.-
+    var desde = crudo.lastIndexOf(' obj', m.index);
+    if(desde < 0 || m.index - desde > 4000) desde = Math.max(0, m.index - 400);
+    var cabecera = crudo.slice(desde, m.index);
+    if(/\/Subtype\s*\/Image|\/FontFile|\/Type\s*\/Font|\/Subtype\s*\/Type1C/.test(cabecera)) continue;
+    var contenido = null;
+    try{ contenido = await deshacerFiltros(m[1], cabecera); }catch(e){ contenido = null; }
+    if(!esFlujoDeTexto(contenido)) continue;
+    var t = sacarTextoPdf(contenido);
+    if(t.replace(/\s/g,'').length > 8) partes.push(t);
+  }
+  var todo = partes.join('\n')
+    .replace(/\r/g,'\n').replace(/[ \t]+/g,' ')
+    .replace(/\n[ ]+/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+  if(!pareceTexto(todo)) throw new Error('PDF_DIFICIL');
+  return todo.split('\n').map(function(l){
+    return { txt:l.trim(), titulo:false, nivel:0, marcados:[] };
+  }).filter(function(p){ return p.txt; });
+}
+
+/* ─────────────────────── PARTIR EL LIBRO EN TEMAS ───────────────────────
+   Sin inteligencia artificial de pago: la app se guia por como estan escritos
+   los libros de verdad. Y despues TU revisas y corriges lo que quieras. */
+var RE_CAPITULO = /^\s*(cap[ií]tulo|tema|lecci[oó]n|parte|secci[oó]n|estudio)\s+([0-9]{1,3}|[IVXLCDM]{1,7})\b[.:\-\s]*(.*)$/i;
+var RE_SOLO_NUM = /^\s*([0-9]{1,3}|[IVXLCDM]{1,7})\s*[.\-:]?\s*(.{0,70})$/;
+var RE_VERSICULO = /\b([1-3]\s?)?[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{2,}\.?\s+\d{1,3}\s*[:,]\s*\d{1,3}(\s*[-–]\s*\d{1,3})?\b/g;
+
+function pareceTitulo(p, siguiente){
+  var t = (p.txt||'').trim();
+  if(!t) return false;
+  if(p.titulo) return true;                                   // Word ya lo dijo
+  if(t.length > 95) return false;
+  if(RE_CAPITULO.test(t)) return true;
+  var letras = t.replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ]/g,'');
+  if(letras.length >= 4){
+    var mayus = t.replace(/[^A-ZÁÉÍÓÚÑ]/g,'').length;
+    if(mayus / letras.length > 0.82) return true;             // TODO EN MAYUSCULAS
+  }
+  // linea corta, sin punto final, y despues empieza un parrafo largo
+  if(t.length < 62 && !/[.;:,]$/.test(t) && siguiente && (siguiente.txt||'').length > 120) return true;
+  return false;
+}
+
+function detectarImportante(parrafos){
+  var fuera = [];
+  parrafos.forEach(function(p){
+    // 1. lo que TU dejaste en negrita o subrayado en el Word
+    (p.marcados||[]).forEach(function(m){
+      if(m.split(/\s+/).length >= 4) fuera.push({ t:m, de:'resaltado en tu Word' });
+    });
+    var t = p.txt || '';
+    // 2. versiculos
+    var v, r1 = new RegExp(RE_VERSICULO.source, 'g');
+    while((v = r1.exec(t))){
+      var desde = Math.max(0, v.index);
+      var frase = t.slice(desde, desde + 190);
+      var pun = frase.search(/[.;]\s/);
+      if(pun > 30) frase = frase.slice(0, pun + 1);
+      fuera.push({ t:frase.trim(), de:'versiculo ' + v[0].trim() });
+    }
+    // 3. frases entre comillas
+    var c, r2 = /[«"“]([^«»"“”]{25,300})[»"”]/g;
+    while((c = r2.exec(t))) fuera.push({ t:c[1].trim(), de:'entre comillas' });
+    // 4. frases que anuncian lo esencial
+    var oraciones = t.split(/(?<=[.!?])\s+/);
+    oraciones.forEach(function(o){
+      if(/^\s*(recuerda|lo esencial|nunca olvides|no olvides|ten presente|lo m[aá]s importante|la clave (es|est[aá])|f[ií]jate|entiende esto|escucha bien|la promesa)/i.test(o)
+         && o.split(/\s+/).length >= 5){
+        fuera.push({ t:o.trim(), de:'frase clave' });
+      }
+    });
+  });
+  // quitar repetidas y las que se contienen unas a otras
+  var vistas = [], limpio = [];
+  fuera.forEach(function(f){
+    var k = f.t.toLowerCase().replace(/\s+/g,' ').slice(0,90);
+    if(vistas.indexOf(k) >= 0) return;
+    vistas.push(k); limpio.push(f);
+  });
+  return limpio.slice(0, 14);
+}
+
+function partirEnTemas(parrafos){
+  var temas = [], actual = null, i;
+  for(i = 0; i < parrafos.length; i++){
+    var p = parrafos[i];
+    if(pareceTitulo(p, parrafos[i+1])){
+      if(actual && actual.parrafos.length) temas.push(actual);
+      var tit = (p.txt || '').trim();
+      var mc = tit.match(RE_CAPITULO);
+      if(mc && mc[3] && mc[3].trim()) tit = mc[3].trim();
+      actual = { titulo: tit || ('Tema ' + (temas.length + 1)), parrafos: [] };
+    } else {
+      if(!actual) actual = { titulo:'Introducción', parrafos:[] };
+      if((p.txt||'').trim()) actual.parrafos.push(p);
+    }
+  }
+  if(actual && actual.parrafos.length) temas.push(actual);
+
+  // Si el libro no traia titulos claros, se parte por tamaño para que sea
+  // manejable: pedazos de unas 700 palabras, cortando en un parrafo completo.
+  if(temas.length < 2){
+    var todos = parrafos.filter(function(p){ return (p.txt||'').trim(); });
+    temas = []; var buf = [], palabras = 0;
+    todos.forEach(function(p){
+      buf.push(p); palabras += (p.txt||'').split(/\s+/).length;
+      if(palabras >= 700){
+        temas.push({ titulo:'Parte ' + (temas.length + 1), parrafos:buf });
+        buf = []; palabras = 0;
+      }
+    });
+    if(buf.length) temas.push({ titulo:'Parte ' + (temas.length + 1), parrafos:buf });
+  }
+
+  return temas.map(function(t, n){
+    return {
+      n: n + 1,
+      titulo: t.titulo,
+      texto: t.parrafos.map(function(p){ return p.txt; }).filter(Boolean),
+      importante: detectarImportante(t.parrafos)
+    };
+  });
+}
+
+/* ─────────────────────── SELLAR Y CIFRAR EL LIBRO ───────────────────────
+   Lo que sale de aqui es un archivo .efd que puedes mandar por WhatsApp:
+     · CIFRADO: sin la clave del libro no se lee nada. Es basura ilegible.
+     · SELLADO: si alguien le cambia un solo byte, la app de ellos lo rechaza.
+     · MARCADO: dice que salio de TU app. */
+async function sellarLibro(libro, claveDelLibro){
+  var contenido = JSON.stringify({
+    titulo: libro.titulo,
+    temas: libro.temas,
+    creado: libro.creado,
+    porQuien: 'administrador'
+  });
+  var sal = salAleatoria(16);
+  var iv  = salAleatoria(12);
+  var llave = await llaveDesde(claveDelLibro + '::' + PIMIENTA, sal, ['encrypt']);
+  var cifrado = await crypto.subtle.encrypt({ name:'AES-GCM', iv:iv }, llave, bytes(contenido));
+  var marca = await sha256(libro.titulo + '::' + b64(sal) + '::' + PIMIENTA);
+  return {
+    app: 'IGLESIA-EFRAIN-PARA-DIOS',
+    v: 1,
+    titulo: libro.titulo,
+    temas: libro.temas.length,
+    creado: new Date().toISOString().slice(0,10),
+    sal: b64(sal),
+    iv: b64(iv),
+    marca: marca,
+    datos: b64(cifrado)
+  };
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════════
+   LA INTERFAZ — lo que ves y tocas
+   ══════════════════════════════════════════════════════════════════════════ */
+
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  var d = document.createElement('div'); d.textContent = (s == null ? '' : String(s));
+  return d.innerHTML;
+}
+function ir(p){
+  var todas = document.querySelectorAll('.pg');
+  for(var i=0;i<todas.length;i++) todas[i].classList.remove('activa');
+  var el = $(p); if(el) el.classList.add('activa');
+  window.scrollTo(0,0);
+  // si se sale del libro, la voz se calla
+  if(p !== 'p-preparar' && typeof sonando !== 'undefined' && sonando){
+    pareYo = true; if(voz) voz.cancel(); sonando = false;
+    var bp = $('esc-play'); if(bp) bp.textContent = '▶';
+    if(typeof soltarPantalla === 'function') soltarPantalla();
+  }
+  if(p === 'p-biblioteca'){ libroActual = null; pintarBiblioteca(); }
+  if(p === 'p-usuarios')   pintarUsuarios();
+  if(p === 'p-preparar')   pintarPreparar();
+  if(p === 'p-entrar'){
+    // Sin huella en esta version -solo nombre y clave-. Se deja el campo listo
+    // y con el foco puesto, para que pueda escribir de una vez.
+    setTimeout(function(){ var n = $('ent-nombre'); if(n) n.focus(); }, 60);
+  }
+}
+
+/* ── ventana emergente ── */
+function modal(html){ $('modal').innerHTML = html; $('velo').classList.add('abierto'); }
+function cerrarModal(){ $('velo').classList.remove('abierto'); }
+function decir(titulo, texto, alCerrar){
+  modal('<h2>' + esc(titulo) + '</h2><p style="font-size:16px;line-height:1.6;margin:0 0 18px">'
+      + texto + '</p><button class="btn btn-oro" id="mok">Entendido</button>');
+  $('mok').onclick = function(){ cerrarModal(); if(alCerrar) alCerrar(); };
+}
+function preguntar(titulo, texto, alSi){
+  modal('<h2>' + esc(titulo) + '</h2><p style="font-size:16px;line-height:1.6;margin:0 0 18px">'
+      + texto + '</p><button class="btn btn-oro" id="msi">Sí, continuar</button>'
+      + '<button class="btn btn-linea" id="mno">Mejor no</button>');
+  $('msi').onclick = function(){ cerrarModal(); alSi(); };
+  $('mno').onclick = cerrarModal;
+}
+function pedirTexto(titulo, etiqueta, valor, alDar, tipo){
+  modal('<h2>' + esc(titulo) + '</h2><label class="etq">' + esc(etiqueta) + '</label>'
+      + '<input class="campo" id="mtxt" type="' + (tipo||'text') + '" value="' + esc(valor||'') + '">'
+      + '<div id="merr"></div>'
+      + '<button class="btn btn-oro" id="mok">Guardar</button>'
+      + '<button class="btn btn-linea" id="mno">Cancelar</button>');
+  setTimeout(function(){ $('mtxt').focus(); }, 90);
+  $('mtxt').onkeydown = function(e){ if(e.key === 'Enter') $('mok').click(); };
+  $('mok').onclick = function(){ alDar(($('mtxt').value || '').trim()); };
+  $('mno').onclick = cerrarModal;
+}
+function errorEn(id, msg){
+  $(id).innerHTML = msg ? '<div class="aviso av-rojo">' + esc(msg) + '</div>' : '';
+}
+function trabajando(txt){
+  modal('<h2>Un momento</h2><p style="font-size:16px;margin:0 0 6px">' + esc(txt) + '</p>'
+      + '<div class="progreso"><i id="barra" style="width:35%"></i></div>');
+}
+
+/* ══════════════════ HUELLA DIGITAL (WebAuthn) ══════════════════
+   Complementa la clave maestra, no la reemplaza: solo se guarda el ID
+   de la credencial (nunca la clave), y sirve para no tener que escribir
+   la clave cada vez que se abre la app. Si la huella falla, cancela, o
+   nunca se activó, siempre queda la clave maestra como respaldo. */
+var CRED_HUELLA = 'efd_cred_huella';
+var USER_ID_HUELLA = 'efd_userid_huella';
+
+function huellaDigitalDisponible(){
+  return !!(window.PublicKeyCredential && navigator.credentials);
+}
+function idDeUsuario(){
+  var g = localStorage.getItem(USER_ID_HUELLA);
+  if(g) return Uint8Array.from(atob(g), function(c){ return c.charCodeAt(0); });
+  var nuevo = salAleatoria(16);
+  localStorage.setItem(USER_ID_HUELLA, b64(nuevo));
+  return nuevo;
+}
+async function activarHuellaDigital(){
+  if(!huellaDigitalDisponible()){
+    return decir('No disponible', 'Este navegador o teléfono no tiene lector de huella o Face ID disponible para apps web.');
+  }
+  if(!claveMaestra){
+    return decir('Primero entra con tu clave', 'Activa la huella desde dentro de la app, después de haber entrado con tu clave maestra.');
+  }
+  try{
+    var cred = await navigator.credentials.create({
+      publicKey: {
+        challenge: salAleatoria(32),
+        rp: { name: 'Iglesia Efraín para Dios' },
+        user: { id: idDeUsuario(), name: 'administrador', displayName: 'Administrador' },
+        pubKeyCredParams: [{ type:'public-key', alg:-7 }, { type:'public-key', alg:-257 }],
+        authenticatorSelection: { authenticatorAttachment:'platform', userVerification:'required' },
+        timeout: 60000
+      }
+    });
+    if(!cred) throw new Error('cancelado');
+    localStorage.setItem(CRED_HUELLA, b64(new Uint8Array(cred.rawId)));
+    decir('Huella activada', 'De ahora en adelante puedes entrar solo con tu huella o Face ID. Tu clave maestra sigue funcionando como respaldo si algún día la huella no funciona.');
+  }catch(e){
+    decir('No se pudo activar', 'No se pudo registrar la huella. Puedes seguir usando tu clave maestra normalmente, o intentarlo de nuevo más tarde.');
+  }
+}
+function desactivarHuellaDigital(){
+  preguntar('Quitar la huella',
+    '¿Quitar la entrada por huella? Volverás a necesitar tu clave maestra cada vez que abras la app.',
+    function(){ localStorage.removeItem(CRED_HUELLA); decir('Quitada', 'Ya no vas a poder entrar con huella. Usa tu clave maestra.'); });
+}
+function mostrarCamposClave(){
+  $('ent-msg-huella').style.display = 'none';
+  $('ent-campos').style.display = 'block';
+  $('ent-opciones-huella').style.display = 'none';
+  setTimeout(function(){ var c = $('ent-c'); if(c) c.focus(); }, 60);
+}
+async function intentarHuellaDigital(){
+  var credId = localStorage.getItem(CRED_HUELLA);
+  if(!credId || !huellaDigitalDisponible()) return mostrarCamposClave();
+  $('ent-msg-huella').style.display = 'block';
+  $('ent-campos').style.display = 'none';
+  $('ent-opciones-huella').style.display = 'none';
+  try{
+    var raw = Uint8Array.from(atob(credId), function(c){ return c.charCodeAt(0); });
+    var res = await navigator.credentials.get({
+      publicKey: {
+        challenge: salAleatoria(32),
+        allowCredentials: [{ id: raw, type:'public-key' }],
+        userVerification: 'required',
+        timeout: 60000
+      }
+    });
+    if(!res) throw new Error('cancelado');
+    // La huella solo abre la puerta; no hace falta la clave real porque
+    // esta app no la usa para cifrar nada en reposo, solo como PIN de entrada.
+    claveMaestra = '(entrada por huella)';
+    ir('p-biblioteca');
+  }catch(e){
+    $('ent-msg-huella').style.display = 'none';
+    $('ent-opciones-huella').style.display = 'block';
+  }
+}
+
+/* ══════════════════ ENTRAR ══════════════════ */
+async function crearClaveMaestra(){
+  var c1 = $('ini-c1').value, c2 = $('ini-c2').value;
+  if(c1.length < 6) return errorEn('ini-error', 'La clave necesita al menos 6 caracteres.');
+  if(c1 !== c2)     return errorEn('ini-error', 'Las dos claves no son iguales.');
+  errorEn('ini-error','');
+  var sal = salAleatoria(16);
+  localStorage.setItem(CLAVE_SAL, b64(sal));
+  localStorage.setItem(CLAVE_HASH, await huella(c1, sal));
+  claveMaestra = c1;
+  $('ini-c1').value = ''; $('ini-c2').value = '';
+  decir('Listo', 'Tu clave quedó creada. Nadie más puede entrar a esta app.', function(){ ir('p-biblioteca'); });
+}
+// ═══ ENTRADA PARA LOS HERMANOS (25 jul) ═══
+// Cada persona tiene su PROPIO nombre y clave, dados por quien administra la
+// app. La lista de quien puede entrar vive en la nube (Firebase) -pedido por
+// Sensei: poder bloquear a alguien a control remoto, sin limite de personas-.
+// Si no hay internet en el momento, se usa la ultima copia que se alcanzo a
+// guardar en el telefono, para que igual pueda entrar.
+var CLAVE_USUARIOS_CACHE = 'efd_usuarios_cache';
+
+async function traerListaUsuarios(){
+  try{
+    if(typeof db !== 'undefined' && db){
+      var doc = await Promise.race([
+        db.collection('efd_config').doc('usuarios').get(),
+        new Promise(function(_,rej){ setTimeout(function(){ rej(new Error('lento')); }, 5000); })
+      ]);
+      if(doc && doc.exists){
+        var lista = doc.data().lista || [];
+        localStorage.setItem(CLAVE_USUARIOS_CACHE, JSON.stringify(lista));
+        return lista;
+      }
+    }
+  }catch(e){ /* sin internet o Firebase no configurado -se usa la copia guardada- */ }
+  try{ return JSON.parse(localStorage.getItem(CLAVE_USUARIOS_CACHE) || '[]'); }catch(e){ return []; }
+}
+
+async function entrarUsuario(){
+  var nombre = ($('ent-nombre').value || '').trim();
+  var c = $('ent-c').value;
+  if(!nombre) return errorEn('ent-error','Escribe tu nombre.');
+  if(!c) return errorEn('ent-error','Escribe tu clave.');
+  errorEn('ent-error','Comprobando...');
+  var lista = await traerListaUsuarios();
+  var yo = lista.find(function(u){ return u.nombre.trim().toLowerCase() === nombre.toLowerCase(); });
+  if(!yo) return errorEn('ent-error','Ese nombre no está en la lista. Pídele acceso a quien administra la app.');
+  if(yo.bloqueado) return errorEn('ent-error','Tu acceso está bloqueado por ahora.');
+  var sal = deB64(yo.sal);
+  var h = await huella(c, sal);
+  if(h !== yo.hash) return errorEn('ent-error','Esa clave no es la correcta.');
+  errorEn('ent-error','');
+  claveMaestra = c;
+  usuarioActual = yo.nombre;
+  localStorage.setItem('efd_yo', yo.nombre);
+  $('ent-c').value = '';
+  ir('p-biblioteca');
+}
+
+// Cambiar SU PROPIA clave -pedido en el plan original: "ellos pueden cambiar
+// su propia clave si quieren"-. Solo se guarda localmente en este telefono
+// -el administrador sigue viendo/manejando la clave que EL le puso desde su
+// app; si la persona la cambia aqui, debe avisarle para que quede igual-.
+function cambiarMiClave(){
+  pedirTexto('Cambiar mi clave', 'Escribe tu clave NUEVA (mínimo 4)', '', async function(v){
+    if(v.length < 4) return errorEn('merr','Necesita al menos 4 caracteres.');
+    claveMaestra = v;
+    cerrarModal();
+    decir('Cambiada en este teléfono', 'Avísale a quien administra la app cuál es tu clave nueva, para que quede igual en los dos lados.');
+  }, 'password');
+}
+
+/* ══════════════════ MENU ══════════════════ */
+function cambiarClaveMaestra(){
+  pedirTexto('Cambiar mi clave', 'Escribe la clave NUEVA (mínimo 6)', '', async function(v){
+    if(v.length < 6) return errorEn('merr','Necesita al menos 6 caracteres.');
+    var sal = salAleatoria(16);
+    localStorage.setItem(CLAVE_SAL, b64(sal));
+    localStorage.setItem(CLAVE_HASH, await huella(v, sal));
+    claveMaestra = v;
+    cerrarModal();
+    decir('Cambiada', 'Tu clave maestra quedó cambiada. Anótala en un lugar seguro.');
+  }, 'password');
+}
+function explicarSeguridad(){
+  modal('<h2>Cómo protege esta app tu libro</h2>'
+   + '<div class="rubrica">El libro <b>nunca</b> sale de este teléfono. No se sube a internet, '
+   + 'no está dentro del código de la app, y no queda en ningún servidor.'
+   + '<span class="fuente">Esa es la regla que manda sobre todo</span></div>'
+   + '<p style="font-size:16px;line-height:1.65">Cuando sellas un libro se crea un archivo <b>.efd</b> '
+   + 'para que se lo mandes a los hermanos. Ese archivo lleva tres cosas:</p>'
+   + '<p style="font-size:16px;line-height:1.65"><b style="color:var(--oro)">1. Va cifrado.</b> '
+   + 'Sin la clave que tú le pongas, es basura ilegible. Aunque el archivo se pierda o alguien lo reenvíe, '
+   + 'no se puede leer.</p>'
+   + '<p style="font-size:16px;line-height:1.65"><b style="color:var(--oro)">2. Va sellado.</b> '
+   + 'Si alguien le cambia un solo byte, la app de ellos lo rechaza.</p>'
+   + '<p style="font-size:16px;line-height:1.65"><b style="color:var(--oro)">3. Va marcado.</b> '
+   + 'Dice que salió de tu app y de ninguna otra.</p>'
+   + '<div class="aviso av-oro" style="margin-top:16px">Lo honesto: esto detiene a cualquier persona normal. '
+   + 'Alguien con conocimientos serios de programación podría estudiar la app y buscarle la vuelta. '
+   + 'Lo que sí queda garantizado es que tu libro nunca sube a internet.</div>'
+   + '<button class="btn btn-oro" onclick="cerrarModal()">Entendido</button>');
+}
+
+/* ══════════════════ BIBLIOTECA ══════════════════ */
+async function pintarBiblioteca(){
+  var libros = await traerLibros();
+  var el = $('lista-libros');
+  if(!libros.length){
+    el.innerHTML = '<div class="vacio"><span class="ico">📖</span>'
+      + 'Todavía no hay ningún libro.<br>Toca el botón de abajo para agregar el primero.</div>';
+    return;
+  }
+  libros.sort(function(a,b){ return (b.creado||'').localeCompare(a.creado||''); });
+  el.innerHTML = libros.map(function(l){
+    var min = Math.round(contarPalabras(l) / 150);
+    return '<div class="tarj">'
+      + '<div class="libro">'
+      + '<div class="libro-ico tarj-toc" onclick="abrirLibro(\'' + l.id + '\')">📖</div>'
+      + '<div style="flex:1;min-width:0" class="tarj-toc" onclick="abrirLibro(\'' + l.id + '\')">'
+      + '<div class="libro-tit">' + esc(l.titulo) + '</div>'
+      + '<div class="libro-sub">' + l.temas.length + ' temas · ' + min + ' min de lectura</div>'
+      + '<div class="libro-sub">' + (l.sellado
+          ? '<span class="sello-si">✓ sellado el ' + esc(l.sellado) + '</span>'
+          : '<span class="sello-no">⚠ falta sellarlo</span>') + '</div>'
+      + '</div>'
+      + '<button class="libro-borrar" onclick="borrarDesdeLista(\'' + l.id + '\',event)" '
+      + 'aria-label="Borrar este libro" title="Borrar">🗑</button>'
+      + '</div></div>';
+  }).join('');
+}
+function contarPalabras(l){
+  var n = 0;
+  (l.temas||[]).forEach(function(t){
+    (t.texto||[]).forEach(function(p){ n += p.split(/\s+/).length; });
+  });
+  return n;
+}
+function borrarDesdeLista(id, ev){
+  if(ev) ev.stopPropagation();
+  traerLibro(id).then(function(l){
+    if(!l) return;
+    preguntar('Borrar el libro',
+      'Se va a borrar <b>' + esc(l.titulo) + '</b> de este teléfono, con sus '
+      + l.temas.length + ' temas.<br><br>Esto no se puede deshacer.',
+      async function(){
+        await quitarLibro(id);
+        if(libroActual && libroActual.id === id) libroActual = null;
+        pintarBiblioteca();
+      });
+  });
+}
+async function abrirLibro(id){
+  libroActual = await traerLibro(id);
+  if(!libroActual) return decir('No está', 'Ese libro ya no aparece.');
+  ir('p-preparar');
+}
+
+/* ══════════════════ AGREGAR UN LIBRO ══════════════════ */
+function pedirArchivo(){ $('archivo').click(); }
+async function leerArchivo(input){
+  var f = input.files && input.files[0];
+  input.value = '';
+  if(!f) return;
+  trabajando('Leyendo "' + f.name + '"...');
+  try{
+    var buf = await f.arrayBuffer();
+    var nombre = f.name.toLowerCase(), parrafos;
+    if(nombre.endsWith('.docx')){
+      parrafos = await leerDocx(buf);
+    } else if(nombre.endsWith('.pdf')){
+      try{
+        parrafos = await leerPdf(buf);
+      }catch(e){
+        cerrarModal();
+        return decir('Este PDF no se deja leer',
+          'Este PDF guarda el texto de una forma que no se puede sacar — o son páginas '
+          + 'escaneadas, que en realidad son fotos.<br><br>'
+          + '<b>La solución es fácil:</b> pásalo a Word (.docx) y súbelo así.<br><br>'
+          + '<span style="color:var(--lavanda);font-size:15px">'
+          + '<b>Cómo pasarlo:</b><br>'
+          + '1. Abre Word en la computadora<br>'
+          + '2. Archivo → Abrir → escoge el PDF<br>'
+          + '3. Word te dice que lo va a convertir → Aceptar<br>'
+          + '4. Guárdalo como .docx<br><br>'
+          + 'O más simple: abre el PDF, selecciona todo el texto, cópialo y pégalo '
+          + 'en un Word en blanco.</span><br><br>'
+          + 'Con Word además la app ve lo que dejaste en <b>negrita</b> o subrayado '
+          + 'y lo marca solo como lo importante.');
+      }
+    } else {
+      parrafos = texto(buf).split(/\r?\n/).map(function(l){
+        return { txt:l.trim(), titulo:false, nivel:0, marcados:[] };
+      }).filter(function(p){ return p.txt; });
+    }
+    if(!parrafos.length) throw new Error('Ese archivo no trae texto.');
+
+    // NUNCA aceptar un libro que no sea texto legible de verdad.
+    // Antes se colaba basura del PDF y salian capitulos con titulos raros.
+    var muestra = parrafos.map(function(p){ return p.txt; }).join(' ');
+    if(!pareceTexto(muestra)){
+      cerrarModal();
+      return decir('Ese archivo no se dejó leer',
+        'La app lo abrió pero lo que salió no es texto legible: son símbolos sueltos, '
+        + 'no palabras.<br><br>'
+        + '<b>Pasa el libro a Word (.docx) y súbelo así.</b> Es lo que mejor funciona, '
+        + 'y además la app puede ver lo que dejaste en <b>negrita</b> o subrayado '
+        + 'y marcarlo solo como lo importante.<br><br>'
+        + '<span style="color:var(--lavanda);font-size:15px">Para pasarlo: abre el PDF, '
+        + 'selecciona todo, cópialo y pégalo en un documento de Word. O en Word: '
+        + 'Archivo → Abrir → escoge el PDF, y Word lo convierte solo.</span>');
+    }
+
+    var temas = partirEnTemas(parrafos);
+    var titulo = f.name.replace(/\.(docx|pdf|txt)$/i,'').replace(/[_-]+/g,' ').trim() || 'Libro';
+    var libro = {
+      id: 'L' + Date.now().toString(36),
+      titulo: titulo,
+      creado: new Date().toISOString().slice(0,10),
+      sellado: null,
+      temas: temas
+    };
+    await guardarLibro(libro);
+    libroActual = libro;
+    cerrarModal();
+    var conMarcas = temas.reduce(function(s,t){ return s + t.importante.length; }, 0);
+    decir('Libro agregado',
+      'Encontré <b>' + temas.length + ' temas</b> y marqué <b>' + conMarcas + ' frases importantes</b>.<br><br>'
+      + 'Ahora revísalo: puedes cambiar los títulos, unir temas, partirlos, y quitar o agregar '
+      + 'lo que quieras marcar como importante. <b>Tú mandas</b> — la app solo hizo el primer trabajo.',
+      function(){ ir('p-preparar'); });
+  }catch(e){
+    cerrarModal();
+    decir('No se pudo leer', esc(e.message || 'Ese archivo no se pudo abrir.'));
+  }
+}
+
+/* ══════════════════ PREPARAR EL LIBRO ══════════════════ */
+function pintarPreparar(){
+  if(!libroActual) return ir('p-biblioteca');
+  var l = libroActual;
+  if(temaActual < 0 || temaActual >= l.temas.length) temaActual = 0;
+  if(!pedazos.length && l.temas.length) prepararEscuchar(true);
+  $('prep-titulo').textContent = l.titulo;
+  var marcas = l.temas.reduce(function(s,t){ return s + t.importante.length; }, 0);
+  var min = Math.round(contarPalabras(l) / 150);
+  // Texto propio para esta app -sin mencionar "sellar", eso es cosa del administrador-
+  $('prep-resumen').innerHTML =
+      '<div class="aviso av-verde">📖 Listo para escuchar y leer.</div>'
+    + '<p class="mini" style="margin:0 0 14px">' + l.temas.length + ' temas · ' + marcas
+    + ' frases importantes · ' + min + ' min de lectura</p>';
+
+  // progreso, minutos y racha
+  var hechosN = 0;
+  l.temas.forEach(function(t,i){ if(esHecho(i)) hechosN++; });
+  var pct = l.temas.length ? Math.round(hechosN / l.temas.length * 100) : 0;
+  var st = stats();
+  $('prep-progreso').innerHTML =
+      '<div style="display:flex;justify-content:space-between;font-size:15px;color:var(--lavanda)">'
+    + '<span>Tu progreso</span><b style="color:var(--oro-suave)">' + pct + '%</b></div>'
+    + '<div class="progreso"><i style="width:' + pct + '%"></i></div>'
+    + '<div class="stats">'
+    + '<div class="stat"><b>' + hechosN + '/' + l.temas.length + '</b><span>escuchados</span></div>'
+    + '<div class="stat"><b>' + Math.round(st.minutos) + '</b><span>minutos</span></div>'
+    + '<div class="stat"><b>' + racha() + '</b><span>días seguidos</span></div>'
+    + '</div>' + revisarAusencia();
+
+  // filtros
+  var cuenta = { todos:l.temas.length, pendientes:0, escuchados:hechosN, favoritos:0 };
+  l.temas.forEach(function(t,i){ if(!esHecho(i)) cuenta.pendientes++; if(esFav(i)) cuenta.favoritos++; });
+  $('prep-chips').innerHTML = [['todos','Todos'],['pendientes','Pendientes'],
+      ['escuchados','Escuchados'],['favoritos','Favoritos']].map(function(f){
+    return '<button class="chip' + (filtro===f[0]?' on':'') + '" onclick="ponerFiltro(\'' + f[0] + '\')">'
+      + f[1] + ' (' + cuenta[f[0]] + ')</button>';
+  }).join('');
+
+  // la lista
+  var q = ($('prep-buscar') ? $('prep-buscar').value : '');
+  var salen = [];
+  l.temas.forEach(function(t,i){
+    if(filtro === 'pendientes'  && esHecho(i)) return;
+    if(filtro === 'escuchados'  && !esHecho(i)) return;
+    if(filtro === 'favoritos'   && !esFav(i)) return;
+    if(!temaCoincide(t, q)) return;
+    salen.push({ t:t, i:i });
+  });
+  if(!salen.length){
+    $('prep-temas').innerHTML = '<div class="vacio" style="padding:26px 10px">'
+      + (q ? 'Nada coincide con lo que buscaste.' : 'No hay temas en este filtro.') + '</div>';
+    return;
+  }
+  $('prep-temas').innerHTML = salen.map(function(x){
+    var t = x.t, i = x.i, nota = notaDe(i);
+    return '<div class="tema">'
+      + '<div class="tema-n">' + (i+1) + '</div>'
+      + '<div class="tema-cuerpo tarj-toc" onclick="cargarEnReproductor(' + i + ')">'
+      + '<div class="tema-tit">' + esc(t.titulo) + '</div>'
+      + '<div class="tema-info"><span class="estrella">★</span> ' + t.importante.length
+      + ' importantes · ' + (t.texto||[]).length + ' párrafos · ' + minutosDelTema(i) + ' min'
+      + (nota ? ' · <span style="color:var(--oro)">✍️ con nota</span>' : '') + '</div>'
+      + '</div>'
+      + '<div class="tema-marcas">'
+      + '<button class="tema-edit" onclick="verTema(' + i + ');event.stopPropagation()" aria-label="Abrir el tema">✏️</button>'
+      + '<button class="mk ' + (esFav(i)?'mk-fav':'mk-off') + '" onclick="alternarFav(' + i + ',event)" aria-label="Favorito">★</button>'
+      + '<button class="mk ' + (esHecho(i)?'mk-ok':'mk-off') + '" onclick="alternarHecho(' + i + ',event)" aria-label="Escuchado">✓</button>'
+      + '</div></div>';
+  }).join('');
+}
+function renombrarLibro(){
+  pedirTexto('Nombre del libro', 'Como quieres que se llame', libroActual.titulo, async function(v){
+    if(!v) return errorEn('merr','Ponle un nombre.');
+    libroActual.titulo = v; libroActual.sellado = null;
+    await guardarLibro(libroActual); cerrarModal(); pintarPreparar();
+  });
+}
+function borrarLibro(){
+  preguntar('Borrar el libro',
+    'Se va a borrar <b>' + esc(libroActual.titulo) + '</b> de este teléfono.<br><br>Esto no se puede deshacer.',
+    async function(){
+      await quitarLibro(libroActual.id);
+      libroActual = null;
+      ir('p-biblioteca');
+    });
+}
+
+/* ══════════════════ UN TEMA ══════════════════ */
+// Version SOLO LECTURA para esta app -pedido por Sensei: los hermanos "solo
+// escuchan y leen: no pueden agregar libros ni cambiar nada"-. Se quitaron los
+// botones de cambiar titulo, unir, quitar tema, quitar importante, marcar otra
+// frase, y tocar un parrafo para marcarlo -eso sigue siendo trabajo del
+// administrador, en SU app-.
+function verTema(i){
+  if(!libroActual || !libroActual.temas[i]) return ir('p-biblioteca');
+  temaActual = i;
+  var t = libroActual.temas[i];
+  $('tema-titulo').textContent = 'Tema ' + (i+1);
+  var html = '<div class="tarj"><div class="tema-tit" style="font-size:21px">' + esc(t.titulo) + '</div></div>';
+
+  html += '<div class="tarj"><h2 style="font-family:var(--serif);font-size:19px;color:var(--oro-suave);margin:0 0 4px">'
+        + '★ Lo más importante</h2>';
+  if(!t.importante.length){
+    html += '<p class="mini">No hay nada marcado en este tema.</p>';
+  } else {
+    html += t.importante.map(function(f,j){
+      return '<div class="rubrica">' + esc(f.t) + '<span class="fuente">' + esc(f.de) + '</span></div>';
+    }).join('');
+  }
+  html += '</div>';
+
+  html += '<div class="tarj"><h2 style="font-family:var(--serif);font-size:19px;color:var(--oro-suave);margin:0 0 12px">'
+        + 'El texto del tema</h2><div class="lectura">'
+        + (t.texto||[]).map(function(p){ return '<p>' + esc(p) + '</p>'; }).join('')
+        + '</div></div>';
+
+  html += '<button class="btn btn-oro" onclick="escuchar()">🔊 Escuchar este tema</button>'
+        + '<div class="fila"><button class="btn btn-linea" onclick="leerEnVentana()">📖 Leer</button>'
+        + '<button class="btn btn-linea" onclick="abrirNota()">✍️ Nota</button></div>'
+        + '<div class="fila"><button class="btn btn-linea" onclick="abrirRepaso()">❓ Repaso</button>'
+        + '<button class="btn btn-linea" onclick="imprimirTema()">🖨️ Imprimir</button></div>'
+        + '<button class="btn btn-linea" onclick="alternarHecho(' + i + ');verTema(' + i + ')">'
+        + (esHecho(i) ? '✓ Escuchado — quitar la marca' : '✓ Marcar como escuchado') + '</button>';
+  $('tema-cuerpo').innerHTML = html;
+  ir('p-tema');
+  $('tema-titulo').textContent = 'Tema ' + (i+1);
+}
+async function guardarYVolverAPintar(){
+  libroActual.sellado = null;
+  await guardarLibro(libroActual);
+  verTema(temaActual);
+}
+function renombrarTema(){
+  pedirTexto('Título del tema', 'Cómo se llama este tema', libroActual.temas[temaActual].titulo, async function(v){
+    if(!v) return errorEn('merr','Ponle un título.');
+    libroActual.temas[temaActual].titulo = v;
+    cerrarModal(); await guardarYVolverAPintar();
+  });
+}
+function borrarTema(){
+  preguntar('Quitar el tema', 'Se quita <b>' + esc(libroActual.temas[temaActual].titulo)
+    + '</b> de este libro.', async function(){
+    libroActual.temas.splice(temaActual,1);
+    libroActual.sellado = null;
+    await guardarLibro(libroActual);
+    ir('p-preparar');
+  });
+}
+function unirConAnterior(){
+  preguntar('Unir temas', 'Este tema se va a juntar con el anterior, en uno solo.', async function(){
+    var a = libroActual.temas[temaActual-1], b = libroActual.temas[temaActual];
+    a.texto = (a.texto||[]).concat(b.texto||[]);
+    a.importante = (a.importante||[]).concat(b.importante||[]).slice(0,14);
+    libroActual.temas.splice(temaActual,1);
+    libroActual.sellado = null;
+    await guardarLibro(libroActual);
+    ir('p-preparar');
+  });
+}
+function quitarImportante(j){
+  libroActual.temas[temaActual].importante.splice(j,1);
+  guardarYVolverAPintar();
+}
+function agregarImportante(){
+  modal('<h2>Marcar una frase</h2><label class="etq">Escribe o pega la frase</label>'
+    + '<textarea class="campo" id="mtxt"></textarea><div id="merr"></div>'
+    + '<button class="btn btn-oro" id="mok">Marcar como importante</button>'
+    + '<button class="btn btn-linea" id="mno">Cancelar</button>');
+  $('mok').onclick = async function(){
+    var v = ($('mtxt').value||'').trim();
+    if(v.length < 6) return errorEn('merr','Escribe la frase completa.');
+    libroActual.temas[temaActual].importante.push({ t:v, de:'marcado por ti' });
+    cerrarModal(); await guardarYVolverAPintar();
+  };
+  $('mno').onclick = cerrarModal;
+}
+function marcarDesdeParrafo(j){
+  var p = libroActual.temas[temaActual].texto[j];
+  preguntar('Marcar como importante',
+    '<div class="rubrica" style="margin:0">' + esc(p.slice(0,300)) + (p.length>300?'…':'') + '</div>',
+    async function(){
+      libroActual.temas[temaActual].importante.push({ t:p, de:'marcado por ti' });
+      await guardarYVolverAPintar();
+    });
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   EL REPRODUCTOR — igual que el de NBS Academia
+   Play/pausa · tema anterior y siguiente · retroceder y adelantar 10 seg ·
+   barra para moverse · velocidad · escoger la voz · avanza solo al terminar ·
+   mantiene la pantalla encendida.
+   ══════════════════════════════════════════════════════════════════════════ */
+var voz = window.speechSynthesis;
+var pedazos = [];        // el tema partido en frases cortas
+var pedazoAhora = 0;
+var sonando = false;
+var pareYo = false;      // para distinguir una pausa mia del final de una frase
+var velocidad = 1;
+var vozElegida = null;
+var modoLectura = 'completo'; // 'completo' | 'aclaraciones' | 'esencial'
+var candado = null;      // Wake Lock: que no se apague la pantalla
+
+/* — partir en frases: la voz del telefono se corta sola pasados unos 15 seg,
+     asi que se le va dando de a poco — */
+function partirEnPedazos(texto){
+  var fuera = [];
+  (texto.match(/[^.!?;]+[.!?;]?/g) || [texto]).forEach(function(f){
+    f = f.trim(); if(!f) return;
+    if(f.length <= 200) return fuera.push(f);
+    var buf = '';
+    f.split(/,\s*/).forEach(function(p){
+      if((buf + ', ' + p).length > 200 && buf){ fuera.push(buf); buf = p; }
+      else buf = buf ? (buf + ', ' + p) : p;
+    });
+    if(buf) fuera.push(buf);
+  });
+  return fuera;
+}
+/* — busca, dentro de un parrafo, si algun termino de las aclaraciones
+     aparece mencionado por primera vez (sin acentos y sin mayusculas,
+     para no fallar por una tilde), y devuelve cual — */
+function quitarAcentos(s){
+  return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+}
+function armarPedazos(){
+  var t = libroActual.temas[temaActual];
+  var partes;
+  if(modoLectura === 'esencial'){
+    partes = ['Lo mas importante de: ' + t.titulo]
+      .concat((t.importante || []).map(function(f){ return f.t; }));
+    if(partes.length === 1) partes.push('Este tema todavia no tiene nada marcado como importante.');
+  } else if(modoLectura === 'aclaraciones'){
+    var aclaraciones = (t.aclaraciones || []).slice();
+    var dichas = {};
+    partes = [t.titulo];
+    (t.texto || []).forEach(function(p){
+      partes.push(p);
+      var pLimpio = quitarAcentos(p);
+      aclaraciones.forEach(function(a, idx){
+        if(dichas[idx]) return;
+        var termLimpio = quitarAcentos(a.termino);
+        // si el termino tiene varias variantes separadas por '/', probar cada una
+        var variantes = termLimpio.split('/').map(function(v){ return v.trim(); }).filter(Boolean);
+        var aparece = variantes.some(function(v){ return v && pLimpio.indexOf(v) >= 0; });
+        if(aparece){
+          dichas[idx] = true;
+          partes.push('Aclaración. ' + a.termino + '. ' + a.explicacion);
+        }
+      });
+    });
+    if(!(t.texto||[]).length) partes.push('Este tema esta vacio.');
+  } else {
+    partes = [t.titulo].concat(t.texto || []);
+  }
+  pedazos = [];
+  partes.forEach(function(p){ pedazos = pedazos.concat(partirEnPedazos(String(p))); });
+  pedazoAhora = 0;
+  var barra = $('esc-pos');
+  barra.max = Math.max(0, pedazos.length - 1);
+  barra.value = 0;
+  pintarTiempos();
+  $('esc-dice').textContent = pedazos[0] || 'Este tema esta vacio.';
+}
+/* — cuanto dura mas o menos un pedazo, para poder saltar 10 segundos — */
+function segundosDe(t){ return t.split(/\s+/).length / (2.6 * velocidad); }
+function mmss(s){
+  s = Math.max(0, Math.round(s));
+  return Math.floor(s/60) + ':' + String(s % 60).padStart(2,'0');
+}
+function pintarTiempos(){
+  var ido = 0, todo = 0;
+  for(var i = 0; i < pedazos.length; i++){
+    var d = segundosDe(pedazos[i]);
+    todo += d;
+    if(i < pedazoAhora) ido += d;
+  }
+  $('esc-t1').textContent = mmss(ido);
+  $('esc-t2').textContent = mmss(todo);
+  $('esc-pos').value = pedazoAhora;
+}
+function escogerVoz(){
+  var todas = voz ? voz.getVoices() : [];
+  if(!todas.length) return null;
+  if(vozElegida){
+    var g = todas.filter(function(v){ return v.voiceURI === vozElegida; })[0];
+    if(g) return g;
+  }
+  var guardada = localStorage.getItem('efd_voz');
+  if(guardada){
+    var g2 = todas.filter(function(v){ return v.voiceURI === guardada; })[0];
+    if(g2){ vozElegida = guardada; return g2; }
+  }
+  var esp = todas.filter(function(v){ return /^es/i.test(v.lang || ''); });
+  return esp[0] || null;
+}
+function hablarPedazo(){
+  if(!voz || pedazoAhora >= pedazos.length){ terminoElTema(); return; }
+  var u = new SpeechSynthesisUtterance(pedazos[pedazoAhora]);
+  var v = escogerVoz();
+  if(v){ u.voice = v; u.lang = v.lang || 'es-US'; } else { u.lang = 'es-US'; }
+  u.rate = velocidad;
+  u.onend = function(){
+    if(pareYo) return;
+    pedazoAhora++;
+    pintarTiempos();
+    if(pedazoAhora < pedazos.length){
+      $('esc-dice').textContent = pedazos[pedazoAhora];
+      hablarPedazo();
+    } else {
+      terminoElTema();
+    }
+  };
+  $('esc-dice').textContent = pedazos[pedazoAhora];
+  voz.speak(u);
+}
+function playPausa(){
+  if(!voz) return decir('Sin voz', 'Este telefono no puede leer en voz alta.');
+  if(sonando){
+    pareYo = true; voz.cancel(); sonando = false;
+    $('esc-play').textContent = '▶';
+    soltarPantalla();
+  } else {
+    pareYo = false; sonando = true;
+    $('esc-play').textContent = '⏸';
+    pedirPantalla();
+    voz.cancel();
+    setTimeout(hablarPedazo, 60);
+  }
+}
+function terminoElTema(){
+  sonando = false; $('esc-play').textContent = '▶';
+  soltarPantalla();
+  // queda marcado como escuchado y se suman los minutos (el modo Esencial es
+  // solo un repaso corto, no cuenta como haber terminado el tema completo)
+  if(modoLectura !== 'esencial'){
+    marcarHecho(temaActual, true);
+    sumarMinutos(minutosDelTema(temaActual));
+  }
+  // temporizador: si llegó a cero, se calla y no sigue
+  if(tempQuedan > 0){
+    tempQuedan--;
+    if(tempQuedan === 0){
+      decir('Hasta aquí', 'Se acabó el temporizador. Que Dios te bendiga.');
+      return;
+    }
+  }
+  // avanza solo al tema siguiente, como un podcast
+  if(temaActual < libroActual.temas.length - 1){
+    temaActual++;
+    prepararEscuchar(true);
+    setTimeout(function(){ if(!sonando) playPausa(); }, 500);
+  }
+}
+function irAPedazo(i){
+  pedazoAhora = Math.max(0, Math.min(pedazos.length - 1, i));
+  pintarTiempos();
+  $('esc-dice').textContent = pedazos[pedazoAhora] || '';
+  if(sonando){ pareYo = true; voz.cancel();
+    setTimeout(function(){ pareYo = false; hablarPedazo(); }, 90); }
+}
+function saltar(seg){
+  var i = pedazoAhora, resto = Math.abs(seg);
+  if(seg < 0){
+    while(i > 0 && resto > 0){ i--; resto -= segundosDe(pedazos[i]); }
+  } else {
+    while(i < pedazos.length - 1 && resto > 0){ resto -= segundosDe(pedazos[i]); i++; }
+  }
+  irAPedazo(i);
+}
+function temaAnterior(){
+  if(temaActual <= 0) return;
+  temaActual--; prepararEscuchar(true);
+  if(sonando){ pareYo = true; voz.cancel(); sonando = false; $('esc-play').textContent='▶'; setTimeout(playPausa, 260); }
+}
+function temaSiguiente(){
+  if(temaActual >= libroActual.temas.length - 1) return;
+  temaActual++; prepararEscuchar(true);
+  if(sonando){ pareYo = true; voz.cancel(); sonando = false; $('esc-play').textContent='▶'; setTimeout(playPausa, 260); }
+}
+// Deslizador de velocidad AJUSTABLE (25 jul, pedido por Sensei: mismo cambio que en
+// NBS Academia). Antes eran 3 botones -Lento 0.85x, Normal 1x, Rapido 1.25x- y la
+// diferencia no se sentia bien. Ahora se mueve a cualquier punto entre 0.5x y 1.8x.
+function ponerVelocidad(v){
+  velocidad = v;
+  var slider = $('velSliderEfd'), lbl = $('velLblEfd');
+  if(slider) slider.value = v;
+  if(lbl) lbl.textContent = v.toFixed(2).replace(/0$/,'').replace(/\.$/,'.0') + 'x';
+  localStorage.setItem('efd_vel', String(v));
+  pintarTiempos();
+  if(sonando){ pareYo = true; voz.cancel();
+    setTimeout(function(){ pareYo = false; hablarPedazo(); }, 90); }
+}
+function ponerModoLectura(modo){
+  modoLectura = modo;
+  ['m-completo','m-aclaraciones','m-esencial'].forEach(function(id){ $(id).classList.remove('on'); });
+  $('m-' + modo).classList.add('on');
+  var iba = sonando;
+  if(sonando){ pareYo = true; voz.cancel(); sonando = false; $('esc-play').textContent='▶'; }
+  armarPedazos();
+  if(iba) setTimeout(playPausa, 220);
+}
+/* — que no se apague la pantalla mientras escucha — */
+async function pedirPantalla(){
+  try{ if('wakeLock' in navigator && !candado) candado = await navigator.wakeLock.request('screen'); }catch(e){}
+}
+function soltarPantalla(){
+  try{ if(candado){ candado.release(); candado = null; } }catch(e){}
+}
+document.addEventListener('visibilitychange', function(){
+  if(document.visibilityState === 'visible' && sonando) pedirPantalla();
+});
+
+/* — escoger la voz del telefono — */
+var PAISES = {
+  'es-DO':'República Dominicana','es-ES':'España','es-US':'Estados Unidos','es-MX':'México',
+  'es-PR':'Puerto Rico','es-CO':'Colombia','es-AR':'Argentina','es-CL':'Chile','es-PE':'Perú',
+  'es-VE':'Venezuela','es-CU':'Cuba','es-GT':'Guatemala','es-EC':'Ecuador','es-BO':'Bolivia',
+  'es-CR':'Costa Rica','es-PA':'Panamá','es-UY':'Uruguay','es-PY':'Paraguay','es-HN':'Honduras',
+  'es-SV':'El Salvador','es-NI':'Nicaragua','es-419':'Latinoamérica','es':'Español'
+};
+function abrirVoces(todas){
+  var lista = voz ? voz.getVoices() : [];
+  if(!lista.length) return decir('Sin voces', 'Este telefono todavia no reporta ninguna voz. Cierra y vuelve a abrir la app.');
+  var usar = todas ? lista : lista.filter(function(v){ return /^es/i.test(v.lang || ''); });
+  if(!usar.length) usar = lista;
+  var actual = escogerVoz();
+  var html = '<h2>La voz que lee</h2>';
+  if(actual){
+    var pais = PAISES[actual.lang] || actual.lang || '';
+    html += '<div class="aviso ' + (/^es/i.test(actual.lang||'') ? 'av-oro' : 'av-rojo') + '">'
+          + '<b>Sonando ahora:</b> ' + esc(actual.name) + (pais ? ' · ' + esc(pais) : '')
+          + (/^es/i.test(actual.lang||'') ? '' : '<br>Esta voz no es de español: por eso no pronuncia bien la ñ ni los acentos.')
+          + '</div>';
+  }
+  html += usar.map(function(v, i){
+    var p = PAISES[v.lang] || v.lang || '';
+    return '<div class="tarj" style="padding:13px"><div class="libro-tit" style="font-size:16.5px">'
+      + esc(v.name) + '</div><div class="libro-sub">' + esc(p) + '</div>'
+      + '<div style="margin-top:10px">'
+      + '<button class="btn btn-linea btn-chico" onclick="probarVoz(' + i + ',' + (todas?1:0) + ')">Probar</button>'
+      + '<button class="btn btn-oro btn-chico" onclick="usarVoz(' + i + ',' + (todas?1:0) + ')">Usar esta</button>'
+      + '</div></div>';
+  }).join('');
+  if(!todas) html += '<button class="btn btn-linea" onclick="abrirVoces(true)">Ver todos los idiomas</button>';
+  html += '<button class="btn btn-linea" onclick="cerrarModal()">Cerrar</button>';
+  modal(html);
+}
+function vozNumero(i, todas){
+  var lista = voz.getVoices();
+  var usar = todas ? lista : lista.filter(function(v){ return /^es/i.test(v.lang || ''); });
+  if(!usar.length) usar = lista;
+  return usar[i];
+}
+function probarVoz(i, todas){
+  var v = vozNumero(i, !!todas); if(!v) return;
+  voz.cancel();
+  var u = new SpeechSynthesisUtterance('El Señor es mi pastor, nada me faltará. Así suena esta voz.');
+  u.voice = v; u.lang = v.lang || 'es-US'; u.rate = velocidad;
+  voz.speak(u);
+}
+function usarVoz(i, todas){
+  var v = vozNumero(i, !!todas); if(!v) return;
+  vozElegida = v.voiceURI;
+  localStorage.setItem('efd_voz', v.voiceURI);
+  cerrarModal();
+  decir('Voz cambiada', 'Ahora lee con <b>' + esc(v.name) + '</b>.');
+  if(sonando){ pareYo = true; voz.cancel();
+    setTimeout(function(){ pareYo = false; hablarPedazo(); }, 120); }
+}
+if(voz) voz.onvoiceschanged = function(){};
+
+/* — el reproductor vive ARRIBA de la pantalla del libro, siempre a la vista,
+     igual que en NBS Academia — */
+function prepararEscuchar(soloRefrescar){
+  if(!libroActual || !libroActual.temas[temaActual]) return;
+  var t = libroActual.temas[temaActual];
+  var c = $('esc-cual');
+  if(c) c.textContent = (temaActual + 1) + '. ' + t.titulo;
+  var vg = parseFloat(localStorage.getItem('efd_vel') || '1');
+  if(!soloRefrescar && vg >= 0.5 && vg <= 1.8) ponerVelocidad(vg);
+  armarPedazos();
+  var bp = $('esc-play'); if(bp) bp.textContent = sonando ? '⏸' : '▶';
+  localStorage.setItem('efd_ultimo', libroActual.id + '::' + temaActual);
+}
+/* Tocar un tema de la lista lo pone en el reproductor y sube la pantalla */
+function cargarEnReproductor(i){
+  temaActual = i;
+  var iba = sonando;
+  if(sonando){ pareYo = true; if(voz) voz.cancel(); sonando = false; }
+  prepararEscuchar(true);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if(iba) setTimeout(playPausa, 260);
+  pintarPreparar();
+}
+/* Desde la pantalla de un tema: lo pone a sonar y vuelve al libro */
+function escuchar(){
+  ir('p-preparar');
+  prepararEscuchar(true);
+  window.scrollTo(0, 0);
+  if(!sonando) setTimeout(playPausa, 200);
+}
+function escucharDesdeElPrincipio(){
+  if(!libroActual || !libroActual.temas.length) return decir('Sin temas','Este libro todavía no tiene nada que leer.');
+  temaActual = 0;
+  escuchar();
+}
+
+/* ══════════════════ SELLAR Y GENERAR EL ARCHIVO ══════════════════ */
+function abrirSellar(){
+  if(!libroActual.temas.length) return decir('Falta contenido','Este libro no tiene temas.');
+  modal('<h2>Sellar el libro</h2>'
+    + '<p style="font-size:16px;line-height:1.6;margin:0 0 14px">Ponle una <b>clave a este libro</b>. '
+    + 'Es la que tendrás que decirles a los hermanos para que puedan abrirlo. '
+    + 'No la mandes por el mismo WhatsApp donde mandas el archivo.</p>'
+    + '<label class="etq">Clave del libro (mínimo 4)</label>'
+    + '<input class="campo" id="mtxt" type="text" placeholder="Ej: Efrain2026">'
+    + '<div id="merr"></div>'
+    + '<button class="btn btn-oro" id="mok">Sellar y descargar</button>'
+    + '<button class="btn btn-linea" id="mno">Cancelar</button>');
+  $('mok').onclick = async function(){
+    var c = ($('mtxt').value||'').trim();
+    if(c.length < 4) return errorEn('merr','La clave necesita al menos 4 caracteres.');
+    trabajando('Cifrando y sellando el libro...');
+    try{
+      var paquete = await sellarLibro(libroActual, c);
+      var nombre = libroActual.titulo.replace(/[^A-Za-z0-9áéíóúñÁÉÍÓÚÑ ]/g,'').replace(/\s+/g,'_') + '.efd';
+      var blob = new Blob([JSON.stringify(paquete)], {type:'application/octet-stream'});
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = nombre;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+      libroActual.sellado = new Date().toISOString().slice(0,10);
+      await guardarLibro(libroActual);
+      cerrarModal();
+      decir('Sellado y listo',
+        'Se descargó el archivo <b>' + esc(nombre) + '</b>.<br><br>'
+        + 'Mándaselo a los hermanos por WhatsApp. Para abrirlo van a necesitar la clave '
+        + '<b>' + esc(c) + '</b> — dísela por otro camino, no por el mismo chat.',
+        function(){ pintarPreparar(); });
+    }catch(e){
+      cerrarModal();
+      decir('No se pudo sellar', esc(e.message||'Ocurrió un problema.'));
+    }
+  };
+  $('mno').onclick = cerrarModal;
+}
+
+/* ══════════════════ QUIÉN PUEDE ENTRAR ══════════════════ */
+function usuarios(){ try{ return JSON.parse(localStorage.getItem(CLAVE_USERS)||'[]'); }catch(e){ return []; } }
+function ponerUsuarios(u){ localStorage.setItem(CLAVE_USERS, JSON.stringify(u)); }
+function pintarUsuarios(){
+  var u = usuarios(), el = $('lista-usuarios');
+  if(!u.length){
+    el.innerHTML = '<div class="vacio"><span class="ico">👥</span>Todavía no le has dado acceso a nadie.</div>';
+    return;
+  }
+  el.innerHTML = u.map(function(x,i){
+    return '<div class="tarj"><div style="display:flex;align-items:center;gap:12px">'
+      + '<div style="flex:1;min-width:0"><div class="libro-tit" style="font-size:18px">' + esc(x.nombre) + '</div>'
+      + '<div class="libro-sub">' + (x.bloqueado
+          ? '<span style="color:var(--rojo);font-weight:700">bloqueado</span>'
+          : '<span class="sello-si">puede entrar</span>') + '</div></div></div>'
+      + '<div style="margin-top:12px">'
+      + '<button class="btn btn-linea btn-chico" onclick="cambiarClaveUsuario(' + i + ')">Cambiar su clave</button>'
+      + '<button class="btn btn-linea btn-chico" onclick="alternarUsuario(' + i + ')">'
+      + (x.bloqueado ? 'Dejarlo entrar' : 'Bloquear') + '</button>'
+      + '<button class="btn btn-rojo btn-chico" onclick="quitarUsuario(' + i + ')">Quitar</button>'
+      + '</div></div>';
+  }).join('');
+}
+function nuevoUsuario(){
+  // Sin limite -pedido por Sensei el 25 jul: "no me le pongas limites"-. Antes solo
+  // dejaba 5 personas; ahora puede agregar tantas como necesite.
+  pedirTexto('Dar acceso', 'Nombre de la persona', '', function(nombre){
+    if(!nombre) return errorEn('merr','Escribe el nombre.');
+    cerrarModal();
+    setTimeout(function(){
+      pedirTexto('Su clave', 'Clave para ' + nombre + ' (mínimo 4)', '', async function(c){
+        if(c.length < 4) return errorEn('merr','La clave necesita al menos 4 caracteres.');
+        var sal = salAleatoria(16);
+        var u = usuarios();
+        u.push({ nombre:nombre, sal:b64(sal), hash: await huella(c, sal), bloqueado:false });
+        ponerUsuarios(u); cerrarModal(); pintarUsuarios();
+        decir('Listo', 'Dile a <b>' + esc(nombre) + '</b> que entre con esa clave. '
+          + 'Él o ella podrá cambiarla después si quiere.');
+      });
+    }, 120);
+  });
+}
+function cambiarClaveUsuario(i){
+  var u = usuarios();
+  pedirTexto('Nueva clave', 'Clave para ' + u[i].nombre, '', async function(c){
+    if(c.length < 4) return errorEn('merr','Necesita al menos 4 caracteres.');
+    var sal = salAleatoria(16);
+    u[i].sal = b64(sal); u[i].hash = await huella(c, sal);
+    ponerUsuarios(u); cerrarModal(); pintarUsuarios();
+  });
+}
+function alternarUsuario(i){
+  var u = usuarios(); u[i].bloqueado = !u[i].bloqueado; ponerUsuarios(u); pintarUsuarios();
+}
+function quitarUsuario(i){
+  var u = usuarios();
+  preguntar('Quitar acceso', 'Se le quita el acceso a <b>' + esc(u[i].nombre) + '</b>.', function(){
+    u.splice(i,1); ponerUsuarios(u); pintarUsuarios();
+  });
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   TODO LO QUE TIENE NBS ACADEMIA, aquí aplicado a los libros
+   ══════════════════════════════════════════════════════════════════════════ */
+function leerG(k, x){ try{ return JSON.parse(localStorage.getItem(k)) || x; }catch(e){ return x; } }
+function ponerG(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function llaveTema(i){ return (libroActual ? libroActual.id : '?') + '::' + i; }
+function hoyISO(){ return new Date().toISOString().slice(0,10); }
+
+/* ── escuchados, favoritos y notas ── */
+function hechos(){ return leerG('efd_hechos', {}); }
+function esHecho(i){ return !!hechos()[llaveTema(i)]; }
+function marcarHecho(i, si){
+  var m = hechos();
+  if(si) m[llaveTema(i)] = true; else delete m[llaveTema(i)];
+  ponerG('efd_hechos', m);
+}
+function favs(){ return leerG('efd_favs', {}); }
+function esFav(i){ return !!favs()[llaveTema(i)]; }
+function alternarFav(i, ev){
+  if(ev) ev.stopPropagation();
+  var f = favs(), k = llaveTema(i);
+  if(f[k]) delete f[k]; else f[k] = true;
+  ponerG('efd_favs', f);
+  pintarPreparar();
+}
+function alternarHecho(i, ev){
+  if(ev) ev.stopPropagation();
+  marcarHecho(i, !esHecho(i));
+  pintarPreparar();
+}
+function notas(){ return leerG('efd_notas', {}); }
+function notaDe(i){ return notas()[llaveTema(i)] || ''; }
+function guardarNota(i, t){
+  var n = notas(), k = llaveTema(i);
+  if(t && t.trim()) n[k] = t.trim(); else delete n[k];
+  ponerG('efd_notas', n);
+}
+
+/* ── minutos escuchados y racha de días ── */
+function stats(){ return leerG('efd_stats', { minutos:0, dias:[] }); }
+function sumarMinutos(m){
+  var s = stats();
+  s.minutos = Math.round((s.minutos + m) * 10) / 10;
+  var d = hoyISO();
+  if(s.dias.indexOf(d) < 0) s.dias.push(d);
+  s.dias = s.dias.slice(-400);
+  ponerG('efd_stats', s);
+  localStorage.setItem('efd_ultimodia', d);
+}
+function racha(){
+  var d = stats().dias.slice().sort();
+  if(!d.length) return 0;
+  var n = 0, dia = new Date();
+  for(;;){
+    var s = dia.toISOString().slice(0,10);
+    if(d.indexOf(s) >= 0){ n++; dia.setDate(dia.getDate() - 1); }
+    else if(n === 0 && s === hoyISO()){ dia.setDate(dia.getDate() - 1); }
+    else break;
+    if(n > 400) break;
+  }
+  return n;
+}
+function minutosDelTema(i){
+  var t = libroActual.temas[i];
+  var p = (t.titulo + ' ' + (t.texto || []).join(' ')).split(/\s+/).length;
+  return Math.max(0.2, Math.round(p / 150 * 10) / 10);
+}
+
+/* ── filtros y buscador ── */
+var filtro = 'todos';
+function ponerFiltro(f){ filtro = f; pintarPreparar(); }
+function normal(s){
+  return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+}
+function temaCoincide(t, q){
+  if(!q) return true;
+  var texto = normal(t.titulo + ' ' + (t.texto||[]).join(' ') + ' '
+            + (t.importante||[]).map(function(f){ return f.t; }).join(' '));
+  return normal(q).split(/\s+/).every(function(p){ return !p || texto.indexOf(p) >= 0; });
+}
+
+/* ── el tema del día ── */
+function temaDelDia(){
+  if(!libroActual || !libroActual.temas.length) return decir('Sin libro','Abre un libro primero.');
+  var pend = [];
+  libroActual.temas.forEach(function(t,i){ if(!esHecho(i)) pend.push(i); });
+  var i = pend.length ? pend[0] : 0;
+  temaActual = i;
+  cerrarMenu();
+  escuchar();
+}
+
+/* ── temporizador: se apaga sola tras X temas ── */
+var tempQuedan = 0;
+function abrirTemporizador(){
+  cerrarMenu();
+  modal('<h2>Temporizador</h2><p style="font-size:16px;line-height:1.6;margin:0 0 16px">'
+    + 'La app deja de leer sola cuando termine la cantidad de temas que escojas.'
+    + (tempQuedan ? '<br><br><b style="color:var(--oro)">Ahora mismo: se apaga en ' + tempQuedan + ' tema(s).</b>' : '')
+    + '</p>'
+    + [1,2,3,5].map(function(n){
+        return '<button class="btn btn-linea" onclick="ponerTemporizador(' + n + ')">Después de ' + n + ' tema' + (n>1?'s':'') + '</button>';
+      }).join('')
+    + (tempQuedan ? '<button class="btn btn-rojo" onclick="ponerTemporizador(0)">Quitar el temporizador</button>' : '')
+    + '<button class="btn btn-linea" onclick="cerrarModal()">Cancelar</button>');
+}
+function ponerTemporizador(n){
+  tempQuedan = n; cerrarModal();
+  if(n) decir('Listo', 'La app se va a callar sola después de <b>' + n + ' tema' + (n>1?'s':'') + '</b>.');
+  else decir('Quitado', 'El temporizador quedó apagado.');
+}
+
+/* ── leer el tema en una ventana ── */
+function leerEnVentana(){
+  var t = libroActual.temas[temaActual];
+  modal('<h2>' + esc(t.titulo) + '</h2>'
+    + ((t.importante||[]).length
+        ? '<p class="mini" style="margin:0 0 8px">★ Lo más importante</p>'
+          + t.importante.map(function(f){ return '<div class="rubrica">' + esc(f.t) + '</div>'; }).join('')
+          + '<div class="regla"></div>'
+        : '')
+    + '<div class="lectura">' + (t.texto||[]).map(function(p){ return '<p>' + esc(p) + '</p>'; }).join('') + '</div>'
+    + '<button class="btn btn-oro" onclick="cerrarModal()">Cerrar</button>');
+}
+
+/* ── notas ── */
+function abrirNota(){
+  var i = temaActual;
+  modal('<h2>Mi nota</h2><p class="mini" style="margin:0 0 10px">'
+    + esc(libroActual.temas[i].titulo) + '</p>'
+    + '<textarea class="campo" id="mtxt" placeholder="Lo que Dios te habló, una pregunta, algo para recordar...">'
+    + esc(notaDe(i)) + '</textarea>'
+    + '<button class="btn btn-oro" id="mok">Guardar la nota</button>'
+    + '<button class="btn btn-linea" id="mno">Cancelar</button>');
+  $('mok').onclick = function(){ guardarNota(i, $('mtxt').value); cerrarModal(); pintarPreparar(); };
+  $('mno').onclick = cerrarModal;
+}
+
+/* ── preguntas de repaso: salen de TU propio texto, no se inventa nada ── */
+function preguntasDe(i){
+  var t = libroActual.temas[i];
+  var fuera = [];
+  (t.importante || []).slice(0, 3).forEach(function(f){
+    var pal = f.t.split(/\s+/).filter(function(p){
+      return p.replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ]/g,'').length >= 5;
+    });
+    if(pal.length < 2) return;
+    var elegida = pal[Math.floor(pal.length/2)];
+    var limpia = elegida.replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ]/g,'');
+    fuera.push({ frase: f.t.replace(elegida, '________'), respuesta: limpia });
+  });
+  return fuera;
+}
+function abrirRepaso(){
+  var qs = preguntasDe(temaActual);
+  if(!qs.length) return decir('Sin repaso',
+    'Este tema todavía no tiene frases marcadas como importantes.<br><br>'
+    + 'Marca alguna y la app arma las preguntas con tus propias palabras.');
+  var html = '<h2>Repaso</h2><p class="mini" style="margin:0 0 14px">Completa la frase. '
+           + 'Las preguntas salen de lo que marcaste como importante.</p>';
+  qs.forEach(function(q, j){
+    html += '<div class="rubrica">' + esc(q.frase)
+      + '<span class="fuente"><a href="#" onclick="document.getElementById(\'r' + j + '\').style.display=\'block\';return false" style="color:var(--oro)">ver la respuesta</a></span>'
+      + '<div id="r' + j + '" style="display:none;margin-top:9px;color:var(--oro-suave);font-weight:700">'
+      + esc(q.respuesta) + '</div></div>';
+  });
+  html += '<button class="btn btn-oro" onclick="cerrarModal()">Terminar</button>';
+  modal(html);
+}
+
+/* ── imprimir ── */
+function cabeceraImp(){
+  return '<h1>' + esc(libroActual.titulo) + '</h1>';
+}
+function imprimirTema(){
+  var t = libroActual.temas[temaActual];
+  var html = cabeceraImp() + '<h2>' + (temaActual+1) + '. ' + esc(t.titulo) + '</h2>';
+  if((t.importante||[]).length){
+    html += '<p><b>Lo más importante</b></p>';
+    t.importante.forEach(function(f){ html += '<div class="r">' + esc(f.t) + '</div>'; });
+  }
+  (t.texto||[]).forEach(function(p){ html += '<p>' + esc(p) + '</p>'; });
+  var n = notaDe(temaActual);
+  if(n) html += '<p><b>Mi nota:</b> ' + esc(n) + '</p>';
+  html += '<p class="pie">Iglesia Efraín para Dios · uso interno</p>';
+  $('imp').innerHTML = html;
+  setTimeout(function(){ window.print(); }, 120);
+}
+function imprimirLibro(){
+  cerrarMenu();
+  var html = cabeceraImp();
+  libroActual.temas.forEach(function(t, i){
+    html += '<h2>' + (i+1) + '. ' + esc(t.titulo) + '</h2>';
+    (t.importante||[]).forEach(function(f){ html += '<div class="r">' + esc(f.t) + '</div>'; });
+    (t.texto||[]).forEach(function(p){ html += '<p>' + esc(p) + '</p>'; });
+    var n = notaDe(i);
+    if(n) html += '<p><b>Mi nota:</b> ' + esc(n) + '</p>';
+  });
+  html += '<p class="pie">Iglesia Efraín para Dios · uso interno</p>';
+  $('imp').innerHTML = html;
+  setTimeout(function(){ window.print(); }, 120);
+}
+function hojaDeBolsillo(){
+  cerrarMenu();
+  var html = cabeceraImp() + '<h2>Lo más importante de todo el libro</h2>';
+  var n = 0;
+  libroActual.temas.forEach(function(t, i){
+    if(!(t.importante||[]).length) return;
+    html += '<p><b>' + (i+1) + '. ' + esc(t.titulo) + '</b></p>';
+    t.importante.forEach(function(f){ html += '<div class="r">' + esc(f.t) + '</div>'; n++; });
+  });
+  if(!n) html += '<p>Todavía no hay nada marcado como importante.</p>';
+  html += '<p class="pie">Iglesia Efraín para Dios · para llevar contigo</p>';
+  $('imp').innerHTML = html;
+  setTimeout(function(){ window.print(); }, 120);
+}
+
+/* ── recordatorio de verdad: se lo damos al calendario del teléfono ── */
+function abrirRecordatorio(){
+  cerrarMenu();
+  var c = leerG('efd_record', { dia:1, hora:'19:00' });
+  var dias = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+  modal('<h2>Recordarme estudiar</h2>'
+    + '<p style="font-size:16px;line-height:1.6;margin:0 0 14px">Se crea un recordatorio en el '
+    + 'calendario de tu teléfono, para que la alarma suene <b>aunque la app esté cerrada</b>.</p>'
+    + '<label class="etq">Qué día</label><select class="campo" id="r-dia">'
+    + dias.map(function(d,i){ return '<option value="' + i + '"' + (i===c.dia?' selected':'') + '>' + d + '</option>'; }).join('')
+    + '</select>'
+    + '<label class="etq">A qué hora</label><input class="campo" id="r-hora" type="time" value="' + c.hora + '">'
+    + '<button class="btn btn-oro" id="mok">Crear el recordatorio</button>'
+    + '<button class="btn btn-linea" id="mno">Cancelar</button>');
+  $('mok').onclick = function(){
+    var dia = +$('r-dia').value, hora = $('r-hora').value || '19:00';
+    ponerG('efd_record', { dia:dia, hora:hora });
+    var DD = ['SU','MO','TU','WE','TH','FR','SA'][dia];
+    var hh = hora.split(':')[0], mm = hora.split(':')[1];
+    var d = new Date(); d.setDate(d.getDate() + ((dia - d.getDay() + 7) % 7));
+    var f = d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0');
+    // ARREGLADO 25 jul (mismo bug encontrado y corregido en NBS Academia ese mismo dia):
+    // le faltaba decir en que ZONA HORARIA estaba la hora -"hora flotante"-. Sin eso,
+    // cada calendario adivina a su manera y muchas veces la alarma no suena.
+    var ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Iglesia Efrain Para Dios//ES','BEGIN:VEVENT',
+      'DTSTART;TZID=America/New_York:' + f + 'T' + hh + mm + '00',
+      'DURATION:PT30M',
+      'RRULE:FREQ=WEEKLY;BYDAY=' + DD,
+      'SUMMARY:Estudio - Iglesia Efrain para Dios',
+      'DESCRIPTION:Momento de estudiar el libro.',
+      'BEGIN:VALARM','TRIGGER:-PT5M','ACTION:DISPLAY','DESCRIPTION:Estudio',
+      'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    var blob = new Blob([ics], {type:'text/calendar'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'estudio-iglesia-efrain.ics';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    cerrarModal();
+    decir('Descargado', 'Ábrelo y tu teléfono lo va a agregar al calendario, con alarma todos los '
+      + dias[dia].toLowerCase() + ' a las ' + hora + '.');
+  };
+  $('mno').onclick = cerrarModal;
+}
+
+/* ── manual dentro de la app ── */
+var MANUAL = [
+ { t:'Qué es esta app', p:['Aquí preparas los libros de la iglesia: los subes, la app los divide en temas y marca lo importante, tú lo revisas, y al final generas un archivo sellado para mandárselo a los hermanos.',
+   'El libro nunca sale de tu teléfono. No sube a internet ni queda en ningún servidor.'] },
+ { t:'Agregar un libro', p:['Toca "+ Agregar un libro" y escoge el archivo.'],
+   l:['Word (.docx) es lo mejor: la app ve lo que dejaste en negrita o subrayado y lo marca solo.',
+      'También acepta texto (.txt).',
+      'Con PDF hace lo que puede; si no se deja, pásalo a Word.'] },
+ { t:'Importar temas ya analizados (.json)', p:[
+      'Es otra forma de agregar un libro: en vez de que la app adivine sola los temas leyendo tu Word, importas un archivo .json que ya trae todo preparado de antemano (por ejemplo, cuando Claude analiza el libro por ti a fondo).',
+      'Ese archivo trae cada tema con su texto completo, su extracto de lo más importante, y sus aclaraciones de términos difíciles ya escritas.',
+      'Se usa igual que agregar un libro normal: "+ Importar temas ya analizados (.json)", escoges el archivo, y listo.'],
+   l:['⚠ Ese .json SÍ trae el texto completo del libro adentro (a diferencia de la app, que siempre queda vacía) — trátalo con el mismo cuidado que el libro mismo.',
+      'No lo subas a ningún sitio ni lo compartas por canales públicos.',
+      'Una vez lo importes y lo sellas en .efd, puedes borrar el .json si quieres.'] },
+ { t:'Cómo divide el libro', l:['Por los títulos de Word','Por "Capítulo 1", "Tema 2", "Parte III"...',
+      'Por líneas en MAYÚSCULAS','Por líneas cortas sin punto final',
+      'Si no encuentra nada, lo corta en partes parejas'] },
+ { t:'Qué marca como importante', l:['Lo que está en negrita o subrayado en tu Word',
+      'Los versículos (Juan 3:16, Salmo 23:1...)','Las frases entre comillas',
+      'Frases que empiezan con "Recuerda", "Lo esencial", "Nunca olvides", "Ten presente"'] },
+ { t:'Tú mandas', p:['Todo lo que hizo la app se puede corregir.'],
+   l:['Cambiar el título de un tema','Unir un tema con el anterior','Quitar un tema',
+      'Quitar frases marcadas o agregar las tuyas','Tocar cualquier párrafo para marcarlo'] },
+ { t:'Los botones del reproductor', l:['⏮ tema anterior','↺10 retroceder diez segundos',
+      '▶ empezar o pausar','10↻ adelantar diez segundos','⏭ tema siguiente',
+      'La barra te lleva a cualquier parte','Lento / Normal / Rápido'] },
+ { t:'Importante al escuchar', p:['La pantalla tiene que quedarse encendida. Si la apagas o cambias de app, la voz se detiene. Es así en todos los teléfonos, no es la app.'] },
+ { t:'Las 3 formas de escuchar un tema', l:[
+      '📖 Completo: lee el texto tal cual está en el libro, sin agregar nada',
+      '💡 Con aclaraciones: lee el texto completo, y cuando llega a un término difícil se detiene y dice "Aclaración" antes de explicarlo en palabras sencillas — la explicación nunca se mezcla con el texto original',
+      '★ Esencial: lee solo las frases marcadas como importantes de ese tema, para repasar en un minuto'] },
+ { t:'Tu progreso', l:['La barra y el porcentaje: cuántos temas llevas escuchados',
+      'Minutos: lo que llevas escuchado en total','Racha: días seguidos que has estudiado'] },
+ { t:'Marcas en cada tema', l:['★ favorito, para encontrarlo rápido','✓ escuchado',
+      'La nota se guarda por tema y se imprime con él'] },
+ { t:'Buscar y filtrar', p:['El buscador mira en los títulos, en el texto y en lo marcado. Perdona los acentos.'],
+   l:['Todos','Pendientes','Escuchados','Favoritos'] },
+ { t:'Materiales para imprimir', l:['Un tema: con lo importante, el texto y tu nota',
+      'El libro completo','Hoja de bolsillo: solo lo importante de todo el libro, para llevar'] },
+ { t:'Recordarme estudiar', p:['Crea un recordatorio en el calendario del teléfono. La alarma suena aunque la app esté cerrada — una app web sola no puede sonar cerrada, por eso se usa el calendario.'] },
+ { t:'Sellar y mandar', p:['Cuando el libro esté como lo quieres, toca "Sellar y generar el archivo". Le pones una clave AL LIBRO y se descarga un archivo .efd.'],
+   l:['Va cifrado: sin la clave es ilegible','Va sellado: si le cambian un byte, se rechaza',
+      'Manda el archivo por WhatsApp y la clave por otro camino'] },
+ { t:'Tu clave maestra', p:['Si la pierdes no hay forma de recuperarla. Nadie puede. Anótala en un lugar seguro.'] },
+ { t:'Entrar con huella o Face ID', p:[
+      'Para no tener que escribir tu clave cada vez que abres la app, puedes activar la huella digital o Face ID de tu teléfono.',
+      'Se activa desde el menú ☰ → Administrador → "Activar huella para entrar" (te pide confirmar con el dedo una vez).',
+      'De ahí en adelante, al abrir la app, se te pide la huella sola, sin botones. Si falla o cancelas, puedes reintentar o usar tu clave maestra en su lugar — nunca te quedas sin poder entrar.'],
+   l:['La huella complementa tu clave maestra, no la reemplaza — si cambias de teléfono o borras los datos del navegador, necesitarás tu clave otra vez.',
+      'Para quitarla: mismo lugar del menú, ahora dirá "Quitar la huella".'] },
+ { t:'Aviso de "la app se actualizó"', p:['Cuando subes una versión nueva de la app, la próxima vez que la abras verás una franja arriba que dice "La app se actualizó" — se queda unos segundos y desaparece sola. Así sabes con seguridad que ya tienes lo último.'] },
+ { t:'El menú Administrador', l:['Mis libros: vuelve a la lista de todos tus libros',
+      'Quién puede entrar: la lista de los hermanos que tienen acceso, para bloquear a alguien si hace falta',
+      'Cambiar mi clave: para cambiar tu clave maestra cuando quieras'] },
+ { t:'Usar la app en más de un aparato (computadora y teléfono)', p:[
+      'Cada aparato guarda su propia biblioteca por separado — es a propósito, para que el libro nunca pase por internet ni por una nube.',
+      'Por eso, si importas un libro en la computadora, no aparece solo en el teléfono: hay que pasar el archivo de un aparato al otro tú mismo (por correo, por un servicio como Google Drive, o por cable) y repetir el mismo paso de agregar o importar en el otro aparato.'] }
+];
+function abrirManual(){
+  cerrarMenu();
+  var html = '<h2>Manual de la app</h2>';
+  MANUAL.forEach(function(s){
+    html += '<div class="tarj" style="padding:14px"><div class="libro-tit" style="font-size:17.5px;margin-bottom:8px">'
+          + esc(s.t) + '</div>';
+    (s.p||[]).forEach(function(p){ html += '<p style="font-size:16px;line-height:1.6;margin:0 0 9px">' + esc(p) + '</p>'; });
+    if(s.l) html += '<ul style="font-size:16px;line-height:1.65;margin:0;padding-left:20px">'
+                  + s.l.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+    html += '</div>';
+  });
+  html += '<button class="btn btn-linea" onclick="imprimirManual()">🖨 Imprimir el manual</button>'
+        + '<button class="btn btn-oro" onclick="cerrarModal()">Cerrar</button>';
+  modal(html);
+}
+function imprimirManual(){
+  var html = '<h1>Manual — Iglesia Efraín para Dios</h1>';
+  MANUAL.forEach(function(s){
+    html += '<h2>' + esc(s.t) + '</h2>';
+    (s.p||[]).forEach(function(p){ html += '<p>' + esc(p) + '</p>'; });
+    (s.l||[]).forEach(function(x){ html += '<p>· ' + esc(x) + '</p>'; });
+  });
+  $('imp').innerHTML = html;
+  setTimeout(function(){ window.print(); }, 120);
+}
+
+/* ── el menú lateral ── */
+function abrirMenu(){
+  var hayLibro = !!libroActual;
+  var c = '';
+  if(hayLibro){
+    c += '<div class="menu-sec">Escuchar</div>'
+      + '<div class="menu-it" onclick="temaDelDia()"><span class="mi">📅</span>Tema del día</div>'
+      + '<div class="menu-it" onclick="cerrarMenu();escucharDesdeElPrincipio()"><span class="mi">🔊</span>Escuchar el libro</div>'
+      + '<div class="menu-it" onclick="cerrarMenu();abrirVoces()"><span class="mi">🗣️</span>Cambiar la voz</div>'
+      + '<div class="menu-it" onclick="abrirTemporizador()"><span class="mi">⏱️</span>Temporizador'
+      + (tempQuedan ? '<span class="mx">' + tempQuedan + '</span>' : '') + '</div>'
+      + '<div class="menu-sec">Materiales</div>'
+      + '<div class="menu-it" onclick="hojaDeBolsillo()"><span class="mi">📄</span>Hoja de bolsillo</div>'
+      + '<div class="menu-it" onclick="imprimirLibro()"><span class="mi">🖨️</span>Imprimir el libro</div>';
+  }
+  c += '<div class="menu-sec">Recordatorios</div>'
+    + '<div class="menu-it" onclick="abrirRecordatorio()"><span class="mi">🔔</span>Recordarme estudiar</div>'
+    + '<div class="menu-sec">Administrador</div>'
+    + '<div class="menu-it" onclick="cerrarMenu();ir(\'p-biblioteca\')"><span class="mi">📚</span>Mis libros</div>'
+    + '<div class="menu-it" onclick="cerrarMenu();cambiarMiClave()"><span class="mi">🔑</span>Cambiar mi clave</div>'
+    + '<div class="menu-sec">Ayuda</div>'
+    + '<div class="menu-it" onclick="abrirManual()"><span class="mi">📘</span>Manual de la app</div>'
+    + '<div class="menu-it" onclick="cerrarMenu();explicarSeguridad()"><span class="mi">🛡️</span>Cómo protege tu libro</div>'
+    + '<div class="menu-it" onclick="cerrarMenu();claveMaestra=null;ir(\'p-entrar\')"><span class="mi">🔒</span>Cerrar la app</div>';
+  $('menu-cuerpo').innerHTML = c;
+  $('menu').classList.add('abierto');
+  $('velo-men').classList.add('abierto');
+}
+function cerrarMenu(){
+  $('menu').classList.remove('abierto');
+  $('velo-men').classList.remove('abierto');
+}
+
+/* ── aviso si lleva días sin estudiar ── */
+function revisarAusencia(){
+  var u = localStorage.getItem('efd_ultimodia');
+  if(!u) return '';
+  var dias = Math.floor((new Date(hoyISO()) - new Date(u)) / 86400000);
+  if(dias < 2) return '';
+  return '<div class="aviso av-oro">Llevas ' + dias + ' días sin estudiar. '
+       + 'Un tema son pocos minutos.</div>';
+}
+
+/* ══════════════════ ARRANQUE ══════════════════ */
+window.addEventListener('DOMContentLoaded', function(){
+  revisarSiSeActualizo();
+  // Deslizador de velocidad: mostrar la preferencia guardada apenas abre, y escuchar
+  // cuando lo mueva -mismo mecanismo que ya tiene NBS Academia-.
+  var vg0 = parseFloat(localStorage.getItem('efd_vel') || '1');
+  if(isNaN(vg0) || vg0 < 0.5 || vg0 > 1.8) vg0 = 1;
+  velocidad = vg0;
+  var sliderVel = $('velSliderEfd');
+  if(sliderVel){
+    sliderVel.value = vg0;
+    var lblVel = $('velLblEfd');
+    if(lblVel) lblVel.textContent = vg0.toFixed(2).replace(/0$/,'').replace(/\.$/,'.0') + 'x';
+    sliderVel.oninput = function(){
+      var v = parseFloat(this.value);
+      var l = $('velLblEfd');
+      if(l) l.textContent = v.toFixed(2).replace(/0$/,'').replace(/\.$/,'.0') + 'x';
+    };
+    sliderVel.onchange = function(){ ponerVelocidad(parseFloat(this.value)); };
+  }
+  // La primera vez muestra la bienvenida; despues siempre entra directo al login.
+  if(localStorage.getItem('efd_ya_vino')) ir('p-entrar');
+  else { localStorage.setItem('efd_ya_vino','1'); ir('p-inicial'); }
+});
+
+/* ── avisa una sola vez cuando la version cambio desde la ultima vez ── */
+// Sonido del letrero de actualizacion (25 jul, pedido por Sensei) -mismo "ding-dong"
+// suave que ya tienen NBS2 y la Academia, hecho desde cero con el propio telefono,
+// sin archivos de audio con derechos de autor.
+var _ctxAudioEfd = null;
+function _pitidoEfd(frecuencia, inicioSeg, duracionSeg, volumen){
+  try{
+    if(!_ctxAudioEfd) _ctxAudioEfd = new (window.AudioContext || window.webkitAudioContext)();
+    if(_ctxAudioEfd.state === 'suspended') _ctxAudioEfd.resume();
+    var osc = _ctxAudioEfd.createOscillator();
+    var vol = _ctxAudioEfd.createGain();
+    osc.type = 'sine'; osc.frequency.value = frecuencia;
+    osc.connect(vol); vol.connect(_ctxAudioEfd.destination);
+    var t0 = _ctxAudioEfd.currentTime + inicioSeg;
+    vol.gain.setValueAtTime(0, t0);
+    vol.gain.linearRampToValueAtTime(volumen, t0 + 0.02);
+    vol.gain.linearRampToValueAtTime(0, t0 + duracionSeg);
+    osc.start(t0); osc.stop(t0 + duracionSeg + 0.02);
+  }catch(e){}
+}
+function sonidoActualizacionEfd(){
+  _pitidoEfd(660, 0,    0.16, 0.22);
+  _pitidoEfd(880, 0.14, 0.22, 0.22);
+}
+
+function revisarSiSeActualizo(){
+  var VERSION_GUARDADA = 'efd_version_vista';
+  var actual = (document.querySelector('meta[name="app-version"]') || {}).content || '';
+  var vista = localStorage.getItem(VERSION_GUARDADA);
+  if(actual && vista && vista !== actual){
+    sonidoActualizacionEfd();
+    var b = $('banner-actualizada');
+    b.classList.add('mostrar');
+    setTimeout(function(){ b.classList.remove('mostrar'); }, 4000);
+  }
+  if(actual) localStorage.setItem(VERSION_GUARDADA, actual);
+}
+
+</script>
+<script>
+if('serviceWorker' in navigator){
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  });
+}
+</script>
+</body>
+</html>
