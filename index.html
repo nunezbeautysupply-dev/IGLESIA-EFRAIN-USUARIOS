@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
-<meta name="app-version" content="20260725a-EFD-USUARIO-V1.0">
+<meta name="app-version" content="20260725b-EFD-USUARIO-V1.1">
 <meta name="theme-color" content="#0B1026">
 <title>Iglesia Efraín para Dios</title>
 <style>
@@ -1228,7 +1228,7 @@ async function entrarUsuario(){
   var lista = await traerListaUsuarios();
   var yo = lista.find(function(u){ return u.nombre.trim().toLowerCase() === nombre.toLowerCase(); });
   if(!yo) return errorEn('ent-error','Ese nombre no está en la lista. Pídele acceso a quien administra la app.');
-  if(yo.bloqueado) return errorEn('ent-error','Tu acceso está bloqueado por ahora.');
+  if(yo.bloqueado) return errorEn('ent-error','Tu acceso está bloqueado por ahora. Contacta al Administrador por WhatsApp para que te lo habilite de nuevo.');
   var sal = deB64(yo.sal);
   var h = await huella(c, sal);
   if(h !== yo.hash) return errorEn('ent-error','Esa clave no es la correcta.');
