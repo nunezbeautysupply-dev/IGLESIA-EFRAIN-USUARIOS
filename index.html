@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
-<meta name="app-version" content="20260725b-EFD-USUARIO-V1.1">
+<meta name="app-version" content="20261117b-EFD-USUARIO-V1.8">
 <meta name="theme-color" content="#0B1026">
 <title>Iglesia Efraín para Dios</title>
 <style>
@@ -246,6 +246,44 @@ input[type=range]{width:100%;accent-color:var(--oro);height:26px;background:tran
   #imp .pie{font-size:9pt;color:#555;margin-top:3mm}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ── la voz nueva (v3.7): compacto ─────────────────── */
+.voz-estado{font-size:12.5px;color:var(--oro-suave);text-align:center;margin:-6px 0 9px;line-height:1.4}
+.voz-estado:empty{display:none}
+.voz-estado.malo{color:#E8A093}
+.voz-sec{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--oro-suave);
+  font-weight:700;margin:14px 0 7px}
+.vrow{display:flex;align-items:center;gap:7px;padding:8px 9px;margin-bottom:6px;
+  background:rgba(169,166,216,.07);border:1px solid transparent;border-radius:11px}
+.vrow.on{border-color:var(--oro)}
+.vrow .vtx{flex:1;min-width:0}
+.vrow .vtx b{display:block;font-size:15px;color:var(--perg);line-height:1.25}
+.vrow .vtx span{font-size:12px;color:var(--lavanda)}
+.vrow .btn-chico{margin:0;padding:7px 10px;font-size:13px}
+.diag-p{font-size:14.5px;line-height:1.45;padding:7px 9px;margin-bottom:5px;border-radius:9px;
+  background:rgba(169,166,216,.07)}
+.diag-p b{display:inline-block;width:18px}
+.diag-p.bien b{color:var(--verde)}
+.diag-p.mal{background:rgba(199,97,79,.12)}
+.diag-p.mal b{color:var(--rojo)}
+.diag-p span{display:block;font-size:12.5px;color:var(--lavanda);margin-left:18px}
+.diag-reg{font-family:monospace;font-size:10.5px;line-height:1.35;white-space:pre-wrap;
+  color:var(--lavanda);background:#0E1533;border-radius:8px;padding:7px;margin:6px 0 12px;
+  max-height:110px;overflow:auto}
+/* v4.2 el teleprompter continuo: el tema entero, corre solo al ritmo de la voz */
+.dice.tele{position:relative;height:14.5em;min-height:0;max-height:none;padding:0;overflow:hidden}
+.dice.tele::before,.dice.tele::after{content:"";position:absolute;left:0;right:0;height:13px;z-index:1;pointer-events:none}
+.dice.tele::before{top:0;background:linear-gradient(#242B51,rgba(36,43,81,0))}
+.dice.tele::after{bottom:0;background:linear-gradient(rgba(36,43,81,0),#242B51)}
+.tp-in{position:relative;padding:13px 14px;will-change:transform}
+.tp-f{border-left:3px solid transparent;padding:2px 0 2px 10px;margin:3px 0;overflow-wrap:anywhere;
+  color:var(--lavanda);opacity:.5;transition:opacity .3s,color .3s}
+.tp-f.tp-ya{opacity:.32}
+.tp-f.tp-suena{border-left-color:var(--oro);color:var(--perg);opacity:1}
+.tp-oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.tp-f{transition:none}}
+/* v4.2 la version a la vista, chiquita, debajo de "Para Dios" */
+.ver-app{font-size:11.5px;color:var(--lavanda);opacity:.75;margin-top:6px;letter-spacing:.06em}
+.ver-app:empty{display:none}
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -279,6 +317,7 @@ input[type=range]{width:100%;accent-color:var(--oro);height:26px;background:tran
     <div class="cab">
       <img class="emblema" src="icon-192.png" alt="Iglesia Efraín para Dios">
       <div class="marca">Iglesia Efraín<small>Para Dios</small></div>
+      <div class="ver-app"></div>
     </div>
     <div class="regla"></div>
     <div class="tarj">
@@ -296,6 +335,7 @@ input[type=range]{width:100%;accent-color:var(--oro);height:26px;background:tran
     <div class="cab">
       <img class="emblema" src="icon-192.png" alt="Iglesia Efraín para Dios">
       <div class="marca">Iglesia Efraín<small>Para Dios</small></div>
+      <div class="ver-app"></div>
     </div>
     <div class="regla"></div>
     <div class="tarj">
@@ -321,6 +361,7 @@ input[type=range]{width:100%;accent-color:var(--oro);height:26px;background:tran
     <div class="cab" style="padding-bottom:10px">
       <img class="emblema" src="icon-192.png" alt="Iglesia Efraín para Dios">
       <div class="marca">Iglesia Efraín<small>Para Dios</small></div>
+      <div class="ver-app"></div>
     </div>
     <div class="regla"></div>
     <div class="barra">
@@ -346,7 +387,9 @@ input[type=range]{width:100%;accent-color:var(--oro);height:26px;background:tran
     <div id="prep-resumen"></div>
     <div class="repro" id="repro">
       <div class="ahora" id="esc-cual">Toca un tema para empezar</div>
-      <div class="dice" id="esc-dice">Toca ▶ para escuchar.</div>
+      <div class="dice tele" id="esc-tele"><div class="tp-in" id="esc-tele-in"></div></div>
+      <div class="tp-oculto" id="esc-dice">Toca ▶ para escuchar.</div>
+      <div class="voz-estado" id="voz-estado"></div>
       <input type="range" id="esc-pos" min="0" max="0" value="0"
              oninput="irAPedazo(+this.value)" aria-label="Posición">
       <div class="linea-t"><span id="esc-t1">0:00</span><span id="esc-t2">0:00</span></div>
@@ -378,7 +421,7 @@ input[type=range]{width:100%;accent-color:var(--oro);height:26px;background:tran
         <button class="btn btn-linea" style="margin:0;padding:11px;font-size:14.5px"
                 onclick="abrirVoces()">🔊 La voz</button>
       </div>
-      <p class="voznota">Deja la pantalla encendida mientras escuchas.</p>
+      <p class="voznota" id="voznota">Deja la pantalla encendida mientras escuchas.</p>
     </div>
     <div class="tarj" id="prep-progreso"></div>
     <input class="campo" id="prep-buscar" type="search" placeholder="🔍 Buscar en este libro..."
@@ -1052,7 +1095,8 @@ function ir(p){
   window.scrollTo(0,0);
   // si se sale del libro, la voz se calla
   if(p !== 'p-preparar' && typeof sonando !== 'undefined' && sonando){
-    pareYo = true; if(voz) voz.cancel(); sonando = false;
+    detenerVoz(); sonando = false;   // calla las DOS voces (v3.7)
+    if(typeof estadoSesion === 'function') estadoSesion('paused');
     var bp = $('esc-play'); if(bp) bp.textContent = '▶';
     if(typeof soltarPantalla === 'function') soltarPantalla();
   }
@@ -1423,7 +1467,13 @@ function pintarPreparar(){
   if(!libroActual) return ir('p-biblioteca');
   var l = libroActual;
   if(temaActual < 0 || temaActual >= l.temas.length) temaActual = 0;
-  if(!pedazos.length && l.temas.length) prepararEscuchar(true);
+  // v4.3: si el reproductor tiene OTRO libro (se abrio otro, o se acaba de subir uno), se carga este,
+  // en el tema donde se quedo la ultima vez
+  if(l.temas.length && _libroEnRepro !== l.id){
+    if(sonando){ detenerVoz(); sonando = false; }
+    temaActual = temaGuardadoDe(l);
+    prepararEscuchar(true);
+  } else if(!pedazos.length && l.temas.length) prepararEscuchar(true);
   $('prep-titulo').textContent = l.titulo;
   var marcas = l.temas.reduce(function(s,t){ return s + t.importante.length; }, 0);
   var min = Math.round(contarPalabras(l) / 150);
@@ -1610,6 +1660,49 @@ function marcarDesdeParrafo(j){
    Play/pausa · tema anterior y siguiente · retroceder y adelantar 10 seg ·
    barra para moverse · velocidad · escoger la voz · avanza solo al terminar ·
    mantiene la pantalla encendida.
+   ──────────────────────────────────────────────────────────────────────────
+   v3.7 (10 nov 2026, pedido por Sensei): "que siga sonando aunque este en
+   cualquier otra ventana del celular". Ahora hay DOS VOCES:
+     · LA VOZ NUEVA: un motor de voz (Piper) que trabaja DENTRO del telefono
+       convierte cada pedazo del tema en AUDIO DE VERDAD y lo toca como musica.
+       Por eso sigue sonando con la pantalla apagada o en otra app, y salen los
+       botones en la pantalla bloqueada. EL TEXTO DEL LIBRO NUNCA SALE DEL
+       TELEFONO: lo unico que se baja de internet, una sola vez, es la voz.
+     · LA VOZ DEL TELEFONO: la de siempre, sin cambios. Se calla si sales de
+       la app. Queda de respaldo: si la voz nueva falla, la app lo DICE en el
+       reproductor y sigue con esta. Nunca se cambia a escondidas.
+   v3.8 (10-11 nov 2026, noche): la voz no bajaba porque Hugging Face contestaba
+   "no encontrado" cuando la peticion decia de que pagina venia. Ahora, solo
+   a Hugging Face, se le pide sin decirlo (ver pedirVocesSinDecirDeDonde).
+   Y los avisos de error dicen el error REAL, no "no hay internet".
+   v3.9 (11 nov 2026): con la pantalla apagada la voz se cortaba al minuto o dos.
+   Causa (documentada en reportes de Android de oct-nov 2026): si por un instante
+   NADA suena, Chrome suelta el permiso de sonar en segundo plano y, con la
+   pantalla apagada, Android ya no lo deja recuperarlo. Habia tres huecos:
+   entre pedazo y pedazo, al pasar de tema, y mientras se preparaba un pedazo
+   que no estaba listo. Ahora: dos elementos de audio que se turnan (el
+   siguiente arranca ANTES de parar el actual), silencio de relleno mientras
+   se prepara, 3 seg de silencio al final de cada pedazo como colchon, se
+   prepara por adelantado todo lo que cabe (unos 13 min), y queda un registro
+   guardado de lo que paso, que se ve en la prueba 🔧.
+   v4.0 (11-12 nov 2026): (1) las letras iban atrasadas/adelantadas: la app
+   CALCULABA que frase iba por la cantidad de letras. Ahora la voz se prepara
+   FRASE POR FRASE y se sabe exactamente en que segundo empieza cada una.
+   (2) Preparar de a una frase (no un pedazo entero de golpe) deja respirar al
+   telefono entre frase y frase: la pantalla no se traba y los cambios llegan a
+   tiempo. (3) Una voz guardada danada se borra y se baja otra vez sola; si
+   viene danada de origen queda marcada "no funciona". (4) La prueba 🔧 trae un
+   resumen de la ultima vez que se escucho, y el registro ya no se llena con lo
+   que dice el motor por dentro.
+   v4.2 (17 nov 2026, pedido por Sensei): el cuadro ya no salta de frase en
+   frase: tiene el tema entero y corre solo, poco a poco, al ritmo de la voz;
+   mas alto (unas 9 lineas); lo que sigue se ve opaco hasta que la voz llega.
+   v4.1 (12 nov 2026, pedido por Sensei): las frases largas quedaban TAPADAS en
+   el cuadrito. "Que el escrito vaya subiendo de acuerdo a como se va leyendo".
+   Ahora el cuadro es como un TELEPROMPTER: alto fijo (los botones no brincan),
+   arriba se ve apagada la frase anterior, en el medio la que suena (con la raya
+   dorada) y abajo la que sigue. Si la frase no cabe, el texto va SUBIENDO
+   despacito al ritmo de la voz, hasta que se ve su ultima linea.
    ══════════════════════════════════════════════════════════════════════════ */
 var voz = window.speechSynthesis;
 var pedazos = [];        // el tema partido en frases cortas
@@ -1619,11 +1712,14 @@ var pareYo = false;      // para distinguir una pausa mia del final de una frase
 var velocidad = 1;
 var vozElegida = null;
 var modoLectura = 'completo'; // 'completo' | 'aclaraciones' | 'esencial'
-var candado = null;      // Wake Lock: que no se apague la pantalla
+var candado = null;      // Wake Lock: que no se apague la pantalla (solo voz del telefono)
 
 /* — partir en frases: la voz del telefono se corta sola pasados unos 15 seg,
      asi que se le va dando de a poco — */
 function partirEnPedazos(texto){
+  /* v4.3: el punto o la coma ENTRE numeros (35.5 · 3.16 · 1,500) no corta la frase:
+     se esconden un momento y se devuelven al final. Todo lo demas se parte igual que antes. */
+  texto = texto.replace(/(\d)\.(?=\d)/g, '$1\uE000').replace(/(\d),(?=\d)/g, '$1\uE001');
   var fuera = [];
   (texto.match(/[^.!?;]+[.!?;]?/g) || [texto]).forEach(function(f){
     f = f.trim(); if(!f) return;
@@ -1635,22 +1731,24 @@ function partirEnPedazos(texto){
     });
     if(buf) fuera.push(buf);
   });
-  return fuera;
+  return fuera.map(function(f){ return f.replace(/\uE000/g, '.').replace(/\uE001/g, ','); });
 }
 /* — busca, dentro de un parrafo, si algun termino de las aclaraciones
      aparece mencionado por primera vez (sin acentos y sin mayusculas,
      para no fallar por una tilde), y devuelve cual — */
 function quitarAcentos(s){
-  return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 }
-function armarPedazos(){
-  var t = libroActual.temas[temaActual];
+/* Los pedazos de CUALQUIER tema, sin tocar el reproductor. La voz nueva lo
+   usa para ir preparando el tema siguiente mientras suena el actual. */
+function pedazosDelTema(i, modo){
+  var t = libroActual.temas[i];
   var partes;
-  if(modoLectura === 'esencial'){
+  if(modo === 'esencial'){
     partes = ['Lo mas importante de: ' + t.titulo]
       .concat((t.importante || []).map(function(f){ return f.t; }));
     if(partes.length === 1) partes.push('Este tema todavia no tiene nada marcado como importante.');
-  } else if(modoLectura === 'aclaraciones'){
+  } else if(modo === 'aclaraciones'){
     var aclaraciones = (t.aclaraciones || []).slice();
     var dichas = {};
     partes = [t.titulo];
@@ -1673,15 +1771,106 @@ function armarPedazos(){
   } else {
     partes = [t.titulo].concat(t.texto || []);
   }
-  pedazos = [];
-  partes.forEach(function(p){ pedazos = pedazos.concat(partirEnPedazos(String(p))); });
+  var fuera = [];
+  partes.forEach(function(p){ fuera = fuera.concat(partirEnPedazos(String(p))); });
+  return fuera;
+}
+function armarPedazos(){
+  pedazos = pedazosDelTema(temaActual, modoLectura);
   pedazoAhora = 0;
+  bloques = juntarEnBloques(pedazos);
+  bloqueAhora = 0;
+  nuevaPosMovida = true;
+  limpiarAudiosViejos();
   var barra = $('esc-pos');
   barra.max = Math.max(0, pedazos.length - 1);
   barra.value = 0;
   pintarTiempos();
-  $('esc-dice').textContent = pedazos[0] || 'Este tema esta vacio.';
+  ponerFrase(0, 'Este tema esta vacio.');
 }
+/* ── v4.2 EL TELEPROMPTER CONTINUO ───────────────────────────────────────────
+   Pedido por Sensei el 17 nov 2026: "que vaya subiendo poco a poco, sin ese
+   efecto de salto", "un poco mas alto" y "que se vea opaco lo que sigue".
+   El cuadro tiene TODO el tema: lo ya leido queda apagado arriba, lo que suena
+   va claro con la raya dorada y lo que sigue se ve opaco. El texto corre solo,
+   al ritmo de la voz: la linea que se esta oyendo va siempre a un tercio del
+   cuadro. Todo se pinta en el cuadro de la pantalla (requestAnimationFrame):
+   con la pantalla apagada no hace nada y nunca le quita tiempo al audio.
+   #esc-dice queda escondido con la frase que suena (lectores de pantalla). */
+var _fraseIdx = -1, _inicioFrase = 0, _letraFrase = -1, _teleP = 0;
+var _teleLista = null, _teleNodos = [], _telePintada = -1, _teleY = null, _teleYvisto = null, _teleCuadro = 0;
+var TELE_LECTURA = 0.30;            // a que alto del cuadro va la linea que se oye
+function ponerFrase(i, siVacio){
+  var d = $('esc-dice'); if(!d) return;
+  var t = pedazos[i]; if(t == null) t = siVacio || '';
+  d.textContent = t;                 // siempre, como antes (la prueba de letras exactas lo vigila)
+  _fraseIdx = i; _inicioFrase = Date.now(); _letraFrase = -1; _teleP = 0;
+  pedirCuadroTele();
+}
+function pedirCuadroTele(){
+  if(_teleCuadro || !window.requestAnimationFrame) return;
+  _teleCuadro = requestAnimationFrame(cuadroTele);
+}
+/* el tema entero dentro del cuadro: cada frase con textContent (nunca HTML del libro) */
+function armarListaTele(inn){
+  inn.textContent = '';
+  _teleNodos = [];
+  var lista = pedazos.length ? pedazos : [$('esc-dice').textContent || ''];
+  for(var k = 0; k < lista.length; k++){
+    var e = document.createElement('div');
+    e.className = 'tp-f';
+    e.textContent = lista[k];
+    inn.appendChild(e); _teleNodos.push(e);
+  }
+  _teleLista = pedazos; _telePintada = -1; _teleYvisto = null;
+}
+function cuadroTele(){
+  _teleCuadro = 0;
+  if(document.hidden) return;                       // pantalla apagada: nada
+  var c = $('esc-tele'), inn = $('esc-tele-in');
+  if(!c || !inn) return;
+  var H = c.clientHeight; if(!H) return;            // el cuadro no se ve (otra pantalla)
+  if(_teleLista !== pedazos || !_teleNodos.length) armarListaTele(inn);
+  var i = Math.max(0, Math.min(_teleNodos.length - 1, _fraseIdx));
+  if(_telePintada !== i){                           // leido / sonando / lo que sigue
+    for(var k = 0; k < _teleNodos.length; k++){
+      var cl = k < i ? 'tp-f tp-ya' : (k === i ? 'tp-f tp-suena' : 'tp-f');   // (no 'ahora': ese nombre ya lo usa el titulo del tema)
+      if(_teleNodos[k].className !== cl) _teleNodos[k].className = cl;
+    }
+    _telePintada = i;
+  }
+  if(sonando){ var p = progresoFrase(); _teleP = Math.max(0, Math.min(1, isFinite(p) ? p : 0)); }
+  var e = _teleNodos[i], sig = _teleNodos[i + 1];
+  var t0 = e.offsetTop, t1 = sig ? sig.offsetTop : t0 + e.offsetHeight;
+  var y = Math.max(0, t0 + _teleP * (t1 - t0) - H * TELE_LECTURA);
+  if(_teleYvisto === null) _teleYvisto = y;
+  var falta = y - _teleYvisto;
+  _teleYvisto = Math.abs(falta) < 0.5 ? y : _teleYvisto + falta * 0.2;   // corre suave, sin brincos
+  var yy = Math.round(_teleYvisto * 10) / 10;
+  if(yy !== _teleY){ _teleY = yy; inn.style.transform = 'translateY(' + (-yy) + 'px)'; }
+  if(sonando || Math.abs(y - _teleYvisto) > 0.5) pedirCuadroTele();
+}
+/* cuanto de la frase que suena ya se dijo (0 al empezar, 1 al terminar) */
+function progresoFrase(){
+  if(!sonando) return _teleP;
+  if(usandoNueva()){
+    var a = _audio, b = bloques[bloqueAhora];
+    if(!a || _relleno || a.src !== _urlSonando || !b) return _teleP;
+    var r = resueltoDe(_claveSonando);
+    if(!r || !r.marcas) return _teleP;
+    var j = pedazoAhora - b.a, m0 = r.marcas[j], m1 = r.marcas[j + 1];
+    if(m1 == null) m1 = r.durVoz;
+    if(m0 == null || !(m1 > m0)) return _teleP;
+    return (a.currentTime - m0) / (m1 - m0);
+  }
+  var t = pedazos[_fraseIdx] || '';
+  if(_letraFrase >= 0 && t.length) return _letraFrase / t.length;
+  var est = segundosDe(t) * 1000 * 0.85;          // la cuenta es aproximada: mejor un poco antes que tarde
+  return est > 0 ? (Date.now() - _inicioFrase) / est : 0;
+}
+/* por si la voz arranca sin cambiar de frase (pausa y play): un toque cada medio segundo */
+setInterval(function(){ if(!document.hidden) pedirCuadroTele(); }, 500);
+document.addEventListener('visibilitychange', function(){ if(!document.hidden){ _teleYvisto = null; pedirCuadroTele(); } });
 /* — cuanto dura mas o menos un pedazo, para poder saltar 10 segundos — */
 function segundosDe(t){ return t.split(/\s+/).length / (2.6 * velocidad); }
 function mmss(s){
@@ -1725,16 +1914,24 @@ function hablarPedazo(){
     pedazoAhora++;
     pintarTiempos();
     if(pedazoAhora < pedazos.length){
-      $('esc-dice').textContent = pedazos[pedazoAhora];
+      ponerFrase(pedazoAhora);
       hablarPedazo();
     } else {
       terminoElTema();
     }
   };
-  $('esc-dice').textContent = pedazos[pedazoAhora];
+  // v4.1: el teleprompter sigue a la voz del telefono por el tiempo, o por las
+  // palabras si el telefono avisa en que palabra va
+  u.onstart = function(){ if(_fraseIdx === pedazoAhora) _inicioFrase = Date.now(); };
+  u.onboundary = function(e){ if(e && e.charIndex >= 0 && (!e.name || e.name === 'word')) _letraFrase = e.charIndex; };
+  ponerFrase(pedazoAhora);
   voz.speak(u);
 }
 function playPausa(){
+  // la voz nueva, si esta escogida y funcionando
+  if(usandoNueva()) return playPausaNueva();
+  // la primera vez que toca ▶ se le ofrece la voz nueva (una sola vez)
+  if(motorGuardado() === null && nuevaPosible() && !nuevaFallo) return ofrecerVozNueva();
   if(!voz) return decir('Sin voz', 'Este telefono no puede leer en voz alta.');
   if(sonando){
     pareYo = true; voz.cancel(); sonando = false;
@@ -1749,8 +1946,13 @@ function playPausa(){
   }
 }
 function terminoElTema(){
-  sonando = false; $('esc-play').textContent = '▶';
-  soltarPantalla();
+  var seguir = usandoNueva() && sonando;    // v3.9: con la voz nueva no se calla entre tema y tema
+  function parar(){ sonando = false; $('esc-play').textContent = '▶'; if(seguir){ detenerAudio(); estadoSesion('paused'); } }
+  if(!seguir){
+    sonando = false; $('esc-play').textContent = '▶';
+    soltarPantalla();
+    if(_audio) estadoSesion('paused');
+  }
   // queda marcado como escuchado y se suman los minutos (el modo Esencial es
   // solo un repaso corto, no cuenta como haber terminado el tema completo)
   if(modoLectura !== 'esencial'){
@@ -1761,6 +1963,7 @@ function terminoElTema(){
   if(tempQuedan > 0){
     tempQuedan--;
     if(tempQuedan === 0){
+      if(seguir){ parar(); anotarVoz('se acabó el temporizador'); }
       decir('Hasta aquí', 'Se acabó el temporizador. Que Dios te bendiga.');
       return;
     }
@@ -1769,17 +1972,25 @@ function terminoElTema(){
   if(temaActual < libroActual.temas.length - 1){
     temaActual++;
     prepararEscuchar(true);
+    if(seguir){ anotarVoz('pasa solo al tema ' + (temaActual + 1)); reproducirBloque(0, null); return; }
     setTimeout(function(){ if(!sonando) playPausa(); }, 500);
-  }
+  } else if(seguir){ parar(); anotarVoz('terminó el libro'); }
 }
 function irAPedazo(i){
   pedazoAhora = Math.max(0, Math.min(pedazos.length - 1, i));
   pintarTiempos();
-  $('esc-dice').textContent = pedazos[pedazoAhora] || '';
+  ponerFrase(pedazoAhora);
+  if(usandoNueva()){
+    nuevaPosMovida = true;
+    if(sonando) reproducirBloque(bloqueDePedazo(pedazoAhora), { pedazo: pedazoAhora }, true);
+    return;
+  }
   if(sonando){ pareYo = true; voz.cancel();
     setTimeout(function(){ pareYo = false; hablarPedazo(); }, 90); }
 }
 function saltar(seg){
+  // con la voz nueva sonando, el salto es de 10 segundos DE VERDAD
+  if(usandoNueva() && sonando && _audio && _urlSonando) return saltarNueva(seg);
   var i = pedazoAhora, resto = Math.abs(seg);
   if(seg < 0){
     while(i > 0 && resto > 0){ i--; resto -= segundosDe(pedazos[i]); }
@@ -1791,12 +2002,14 @@ function saltar(seg){
 function temaAnterior(){
   if(temaActual <= 0) return;
   temaActual--; prepararEscuchar(true);
-  if(sonando){ pareYo = true; voz.cancel(); sonando = false; $('esc-play').textContent='▶'; setTimeout(playPausa, 260); }
+  if(sonando && usandoNueva()) return reproducirBloque(0, null, true);   // v3.9: sin dejar de sonar
+  if(sonando){ detenerVoz(); sonando = false; $('esc-play').textContent='▶'; setTimeout(playPausa, 260); }
 }
 function temaSiguiente(){
   if(temaActual >= libroActual.temas.length - 1) return;
   temaActual++; prepararEscuchar(true);
-  if(sonando){ pareYo = true; voz.cancel(); sonando = false; $('esc-play').textContent='▶'; setTimeout(playPausa, 260); }
+  if(sonando && usandoNueva()) return reproducirBloque(0, null, true);   // v3.9: sin dejar de sonar
+  if(sonando){ detenerVoz(); sonando = false; $('esc-play').textContent='▶'; setTimeout(playPausa, 260); }
 }
 // Deslizador de velocidad AJUSTABLE (25 jul, pedido por Sensei: mismo cambio que en
 // NBS Academia). Antes eran 3 botones -Lento 0.85x, Normal 1x, Rapido 1.25x- y la
@@ -1808,6 +2021,12 @@ function ponerVelocidad(v){
   if(lbl) lbl.textContent = v.toFixed(2).replace(/0$/,'').replace(/\.$/,'.0') + 'x';
   localStorage.setItem('efd_vel', String(v));
   pintarTiempos();
+  if(usandoNueva()){
+    // la voz nueva cambia de velocidad al momento, sin volver a empezar la frase
+    [_audA, _audB].forEach(function(x){ if(x) x.defaultPlaybackRate = v; });
+    if(_audio && !_relleno) _audio.playbackRate = v;
+    return;
+  }
   if(sonando){ pareYo = true; voz.cancel();
     setTimeout(function(){ pareYo = false; hablarPedazo(); }, 90); }
 }
@@ -1816,11 +2035,12 @@ function ponerModoLectura(modo){
   ['m-completo','m-aclaraciones','m-esencial'].forEach(function(id){ $(id).classList.remove('on'); });
   $('m-' + modo).classList.add('on');
   var iba = sonando;
-  if(sonando){ pareYo = true; voz.cancel(); sonando = false; $('esc-play').textContent='▶'; }
+  if(sonando){ detenerVoz(); sonando = false; $('esc-play').textContent='▶'; }
   armarPedazos();
   if(iba) setTimeout(playPausa, 220);
 }
-/* — que no se apague la pantalla mientras escucha — */
+/* — que no se apague la pantalla mientras escucha (solo hace falta con la
+     voz del telefono: la voz nueva sigue sonando con la pantalla apagada) — */
 async function pedirPantalla(){
   try{ if('wakeLock' in navigator && !candado) candado = await navigator.wakeLock.request('screen'); }catch(e){}
 }
@@ -1828,10 +2048,1082 @@ function soltarPantalla(){
   try{ if(candado){ candado.release(); candado = null; } }catch(e){}
 }
 document.addEventListener('visibilitychange', function(){
-  if(document.visibilityState === 'visible' && sonando) pedirPantalla();
+  if(document.visibilityState === 'visible' && sonando && !usandoNueva()) pedirPantalla();
 });
 
-/* — escoger la voz del telefono — */
+/* ══════════════════════════════════════════════════════════════════════════
+   LA VOZ NUEVA (v3.7)
+   ══════════════════════════════════════════════════════════════════════════ */
+/* El motor, con la version EXACTA fija (no cambia sola). Se usa el armado
+   "+esm" de jsdelivr porque el archivo crudo del paquete no carga en un
+   navegador (pide piezas por un nombre que el navegador no entiende). */
+var PIPER_URL = 'https://cdn.jsdelivr.net/npm/@mintplex-labs/piper-tts-web@1.0.5/+esm';
+/* ⚠ Trampa conocida de ese armado (la documento otro proyecto en sep 2026): trae
+   escrita una direccion vieja para las piezas del motor que ya no existe, y la voz
+   nunca suena. Aqui se lee del propio motor que version usa de verdad y se le
+   da la direccion correcta. Si no se puede leer, se usa esta. */
+var ORT_VERSION_RESPALDO = '1.27.0';
+var VOZ_NUEVA_DEFECTO = 'es_MX-ald-medium';
+var BLOQUE_MIN = 110, BLOQUE_MAX = 420;   // letras por pedazo de audio (≈ 7 a 28 segundos)
+/* v3.9 — que NUNCA haya un instante sin nada sonando */
+var COLA_SEG = 3;            // silencio que se le pega al final de cada pedazo (colchon)
+var ANTES_DEL_FIN = 0.12;    // el siguiente arranca cuando a este le quedan 0.12 seg de voz
+var ADELANTE_LETRAS = 12000; // cuanto texto se prepara por adelantado: unas 12.000 letras ≈ 13 minutos
+var _audA = null, _audB = null, _relleno = false, _avanceDe = null, _urlRelleno = null;
+var _msPorLetra = null, _alCambiar = [], _genCambio = 0, _cambiando = false, _cambiandoDesde = 0;
+/* v4.0 — la voz se prepara frase por frase: entre una y otra va esta pausa */
+var PAUSA_FRASE = 0.2;       // despues de punto, signo de pregunta, etc.
+var PAUSA_COMA  = 0.08;      // cuando una frase larga se partio en una coma
+var _esperaDesde = 0;
+
+var bloques = [], bloqueAhora = 0, nuevaPosMovida = true;
+var nuevaFallo = null;                    // si fallo en esta sesion: el motivo
+var _audio = null, _turno = 0, _pausaMia = false, _urlSonando = null, _claveSonando = null;
+var _cacheAudio = {}, _cola = [], _generando = false, _urgente = null;
+var _piper = null, _piperProm = null, _ortWasm = null;
+var _sesion = null, _sesionVoz = null, _sesionProm = null, _sesionPromVoz = null;
+var _registroVoz = [], _manejadores = false, _desbloqueado = false;
+
+function motorGuardado(){
+  var m = null; try{ m = localStorage.getItem('efd_motor'); }catch(e){}
+  return (m === 'nueva' || m === 'telefono') ? m : null;
+}
+function ponerMotor(m){ try{ localStorage.setItem('efd_motor', m); }catch(e){} pintarNotaVoz(); }
+function vozNuevaId(){
+  var v = null; try{ v = localStorage.getItem('efd_voz_nueva'); }catch(e){}
+  return v || VOZ_NUEVA_DEFECTO;
+}
+function nuevaPosible(){
+  try{
+    return typeof WebAssembly === 'object' && !!(navigator.storage && navigator.storage.getDirectory)
+        && typeof Audio !== 'undefined' && typeof fetch === 'function' && typeof Promise === 'function';
+  }catch(e){ return false; }
+}
+function usandoNueva(){ return motorGuardado() === 'nueva' && !nuevaFallo && nuevaPosible(); }
+
+function anotarVoz(t, soloMemoria){
+  var l = new Date().toTimeString().slice(0, 8) + ' ' + String(t).slice(0, 160);
+  _registroVoz.push(l); if(_registroVoz.length > 60) _registroVoz.shift();
+  try{ console.log('[voz] ' + l); }catch(e){}
+  if(!soloMemoria) guardarEnRegistro(l);
+}
+/* v4.0: un RESUMEN de la ultima vez que se escucho, para la prueba 🔧 */
+var _stats = null;
+function statsVoz(){
+  if(!_stats){
+    try{ _stats = JSON.parse(localStorage.getItem('efd_voz_stats') || 'null'); }catch(e){ _stats = null; }
+    if(!_stats || typeof _stats !== 'object') _stats = statsNuevos();
+  }
+  return _stats;
+}
+function statsNuevos(){
+  var d = new Date();
+  return { desde: (d.getMonth() + 1) + '/' + d.getDate() + ' ' + d.toTimeString().slice(0, 5), pedazos: 0, esperas: 0,
+           esperaSeg: 0, esperaMax: 0, rapPrendida: [], rapApagada: [], ocupadoMax: 0, tarde: 0, atras: 0 };
+}
+function reiniciarStats(){ _stats = statsNuevos(); guardarStats(); }
+function guardarStats(){ try{ localStorage.setItem('efd_voz_stats', JSON.stringify(_stats)); }catch(e){} }
+function mediana(l){ if(!l || !l.length) return 0; var c = l.slice().sort(function(a, b){ return a - b; }); return c[Math.floor(c.length / 2)]; }
+function resumenStats(){
+  var st = statsVoz(), h = [];
+  if(!st.pedazos) return 'Todavía no hay datos de la última vez que escuchaste.';
+  h.push('sonaron ' + st.pedazos + ' pedazos de audio');
+  h.push(st.esperas ? ('esperó a que el audio estuviera listo ' + st.esperas + ' ' + (st.esperas === 1 ? 'vez' : 'veces')
+           + ' (en total ' + st.esperaSeg.toFixed(1) + ' s; la más larga ' + st.esperaMax.toFixed(1) + ' s)')
+         : 'nunca tuvo que esperar a que el audio estuviera listo');
+  var p = mediana(st.rapPrendida), a = mediana(st.rapApagada);
+  h.push('preparaba la voz ' + (p ? p.toFixed(1) + ' veces más rápido que hablarla con la pantalla prendida' : '(sin datos con la pantalla prendida)')
+         + (a ? ', y ' + a.toFixed(1) + ' veces con la pantalla apagada' : ''));
+  h.push('el teléfono se quedó ocupado preparando hasta ' + st.ocupadoMax.toFixed(1) + ' s seguidos');
+  h.push('la app pasó atrás ' + st.atras + ' ' + (st.atras === 1 ? 'vez' : 'veces') + ' · arranques tarde: ' + st.tarde);
+  return 'La última vez que escuchaste (desde ' + st.desde + '):\n· ' + h.join('\n· ');
+}
+/* v3.9: el registro queda GUARDADO en el telefono (los ultimos 250 sucesos),
+   para que la prueba 🔧 muestre que paso la ultima vez que se corto la voz. */
+var _regGuardado = null;
+function registroGuardado(){
+  if(!_regGuardado){
+    try{ _regGuardado = JSON.parse(localStorage.getItem('efd_voz_registro') || '[]'); }catch(e){ _regGuardado = null; }
+    if(!Array.isArray(_regGuardado)) _regGuardado = [];
+  }
+  return _regGuardado;
+}
+function guardarEnRegistro(l){
+  try{
+    var r = registroGuardado(), d = new Date();
+    r.push((d.getMonth() + 1) + '/' + d.getDate() + ' ' + l);
+    if(r.length > 250) r.splice(0, r.length - 250);
+    localStorage.setItem('efd_voz_registro', JSON.stringify(r));
+  }catch(e){}
+}
+function conTiempo(prom, ms, msg){
+  return new Promise(function(ok, mal){
+    var r = setTimeout(function(){ mal(new Error(msg)); }, ms);
+    Promise.resolve(prom).then(function(v){ clearTimeout(r); ok(v); }, function(e){ clearTimeout(r); mal(e); });
+  });
+}
+/* El aviso dice el error REAL, tal como lo dio el telefono (v3.8). Antes decia
+   "no hay internet" para cualquier fallo de descarga, y el 10 nov resulto falso:
+   habia internet, era Hugging Face el que contestaba "no encontrado".
+   Ahora solo dice "sin internet" cuando el telefono de verdad no tiene. */
+function mensajeDe(e){
+  var det = (e && e.message) ? ((e.name && e.name !== 'Error' ? e.name + ': ' : '') + e.message)
+          : (e && e.name) ? String(e.name) : String(e || 'error desconocido');
+  det = det.slice(0, 160);
+  var sinRed = false; try{ sinRed = navigator.onLine === false; }catch(x){}
+  if(sinRed) return 'el teléfono está sin internet (detalle: ' + det + ')';
+  if(/failed to fetch|networkerror|load failed|importing a module script failed|dynamically imported/i.test(det))
+    return 'no se pudo bajar (detalle: ' + det + ')';
+  return det;
+}
+function mb(n){ return (Math.round((n || 0) / 100000) / 10).toFixed(1); }   // MB como los cuenta la pagina de la voz (63.2 MB)
+
+/* ── LA CAUSA DEL 10 NOV 2026 (v3.8) ──────────────────────────────────────
+   Comprobado en el Chrome de Sensei: Hugging Face (donde viven las voces)
+   contesta 404 "no encontrado" cuando la peticion dice que viene de la
+   direccion de esta app, y entrega la voz normal cuando no lo dice.
+   Por eso, SOLO a Hugging Face, la app le pide sin decir de donde viene.
+   Firebase, el motor y la propia app siguen pidiendo igual que siempre. */
+var HF_SITIO = 'https://huggingface.co/';
+var _sinDeDonde = false;
+function pedirVocesSinDecirDeDonde(){
+  if(_sinDeDonde || typeof window.fetch !== 'function') return;
+  var original = window.fetch;
+  window.fetch = function(u, o){
+    try{
+      var s = (typeof u === 'string') ? u : ((u && u.url) || String(u));
+      if(s.indexOf(HF_SITIO) === 0) o = Object.assign({}, o || {}, { referrerPolicy: 'no-referrer' });
+    }catch(x){}
+    return original.call(this, u, o);
+  };
+  _sinDeDonde = true;
+}
+
+/* ── cargar el motor de voz (una sola vez) ── */
+function cargarPiper(){
+  if(_piper) return Promise.resolve(_piper);
+  if(_piperProm) return _piperProm;
+  pedirVocesSinDecirDeDonde();
+  _piperProm = (async function(){
+    anotarVoz('cargando el motor de voz');
+    var ver = ORT_VERSION_RESPALDO;
+    try{
+      var r = await conTiempo(fetch(PIPER_URL), 25000, 'el motor de voz no respondio');
+      if(r && r.ok){
+        var txt = await r.text();
+        var m = txt.match(/onnxruntime-web@(\d+\.\d+\.\d+)/);
+        if(m) ver = m[1];
+      }
+    }catch(e){ anotarVoz('no se pudo leer la version: ' + mensajeDe(e)); }
+    var mod = await conTiempo(import(PIPER_URL), 40000, 'el motor de voz tardo demasiado en cargar');
+    if(!mod || !mod.TtsSession) throw new Error('el motor de voz llego incompleto');
+    _ortWasm = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@' + ver + '/dist/';
+    _piper = mod;
+    anotarVoz('motor cargado (piezas ' + ver + ')');
+    return mod;
+  })();
+  _piperProm.catch(function(){ _piperProm = null; });   // si fallo, se puede volver a intentar
+  return _piperProm;
+}
+
+/* ── la lista de voces nuevas en espanol ── */
+var PAIS_VOZ = { MX:'México', ES:'España', AR:'Argentina', CO:'Colombia', US:'Estados Unidos' };
+var CALIDAD_VOZ = { x_low:'muy liviana', low:'liviana', medium:'calidad media', high:'calidad alta' };
+var ORDEN_VOZ = ['es_MX-ald-medium','es_MX-claude-high','es_ES-davefx-medium','es_ES-sharvard-medium'];
+async function vocesNuevas(){
+  var m = await cargarPiper();
+  var todas = {}, guardadas = [];
+  try{ todas = await m.voices(); }catch(e){ todas = {}; }
+  try{ guardadas = await m.stored(); }catch(e){ guardadas = []; }
+  var lista = [];
+  function meter(id, v){
+    if(!/^es_/.test(id)) return;
+    v = v || {};
+    var tam = 0;
+    try{ Object.keys(v.files || {}).forEach(function(f){
+      if(/\.onnx$/.test(f)) tam += (v.files[f].size_bytes || 0); }); }catch(e){}
+    var reg = id.split('-')[0].split('_')[1] || '';
+    var cal = id.split('-').pop();
+    lista.push({ id:id, pais: PAIS_VOZ[reg] || reg, nombre: v.name || id.split('-')[1] || id,
+                 calidad: CALIDAD_VOZ[cal] || cal, tam: tam, bajada: guardadas.indexOf(id) >= 0 });
+  }
+  if(Array.isArray(todas)) todas.forEach(function(v){ meter(v.key || v.id || v.voiceId || '', v); });
+  else Object.keys(todas || {}).forEach(function(k){ meter(k, todas[k]); });
+  lista.sort(function(a, b){
+    var x = ORDEN_VOZ.indexOf(a.id), y = ORDEN_VOZ.indexOf(b.id);
+    if(x < 0) x = 99; if(y < 0) y = 99;
+    return x - y || a.id.localeCompare(b.id);
+  });
+  /* numerar las de cada pais: "México 1", "México 2"... */
+  var cuenta = {};
+  lista.forEach(function(v){ cuenta[v.pais] = (cuenta[v.pais] || 0) + 1; v.etiqueta = v.pais + ' ' + cuenta[v.pais]; });
+  return lista;
+}
+function etiquetaVozNueva(id){
+  var reg = (id.split('-')[0].split('_')[1]) || '';
+  return (PAIS_VOZ[reg] || 'Español') + ' · ' + (id.split('-')[1] || id);
+}
+
+/* ── bajar la voz (si hace falta) y dejarla lista para hablar ── */
+var VOZ_DANADA = /No graph was found|protobuf|invalid model|Load model.*fail/i;
+function vocesMalas(){
+  try{ var l = JSON.parse(localStorage.getItem('efd_voces_malas') || '[]'); return Array.isArray(l) ? l : []; }catch(e){ return []; }
+}
+function marcarMala(id){
+  var l = vocesMalas();
+  if(l.indexOf(id) < 0){ l.push(id); try{ localStorage.setItem('efd_voces_malas', JSON.stringify(l)); }catch(e){} }
+}
+function errorVozMala(){ return new Error('esta voz no funciona: su archivo viene dañado desde el sitio de las voces. Escoge otra'); }
+function prepararVozNueva(vozId, alProgreso){
+  if(_sesion && _sesionVoz === vozId) return Promise.resolve(_sesion);
+  if(_sesionProm && _sesionPromVoz === vozId) return _sesionProm;
+  _sesionPromVoz = vozId;
+  _sesionProm = (async function(){
+    if(vocesMalas().indexOf(vozId) >= 0) throw errorVozMala();
+    var m = await cargarPiper();
+    try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
+    var ya = [];
+    try{ ya = await m.stored(); }catch(e){ ya = []; }
+    if(ya.indexOf(vozId) < 0){
+      anotarVoz('bajando la voz ' + vozId);
+      await m.download(vozId, function(p){ if(alProgreso) alProgreso(p); });
+      anotarVoz('voz bajada');
+    }
+    var s;
+    try{ s = await abrirSesion(m, vozId, alProgreso); }
+    catch(e){
+      if(!VOZ_DANADA.test((e && e.message) || String(e))) throw e;
+      // el archivo guardado de esta voz esta danado: se borra y se baja otra vez
+      anotarVoz('la voz guardada está dañada (' + vozId + '): se borra y se baja otra vez');
+      try{ if(typeof m.remove === 'function') await m.remove(vozId); }catch(x){}
+      await m.download(vozId, function(p){ if(alProgreso) alProgreso(p); });
+      try{ s = await abrirSesion(m, vozId, alProgreso); }
+      catch(e2){
+        if(!VOZ_DANADA.test((e2 && e2.message) || String(e2))) throw e2;
+        marcarMala(vozId);
+        anotarVoz('la voz ' + vozId + ' sigue dañada: queda marcada "no funciona"');
+        try{ if(typeof m.remove === 'function') await m.remove(vozId); }catch(x){}
+        throw errorVozMala();
+      }
+    }
+    _sesion = s; _sesionVoz = vozId;
+    anotarVoz('voz lista');
+    return s;
+  })();
+  _sesionProm.then(function(){ _sesionProm = null; }, function(){ _sesionProm = null; });
+  return _sesionProm;
+}
+
+async function abrirSesion(m, vozId, alProgreso){
+  var TS = m.TtsSession;
+  var lugares = {};
+  try{ Object.keys(TS.WASM_LOCATIONS || {}).forEach(function(k){ lugares[k] = TS.WASM_LOCATIONS[k]; }); }catch(e){}
+  lugares.onnxWasm = _ortWasm;
+  try{ TS._instance = null; }catch(e){}
+  anotarVoz('abriendo la voz ' + vozId);
+  return await TS.create({ voiceId: vozId, wasmPaths: lugares,
+    progress: function(p){ if(alProgreso) alProgreso(p); },
+    logger: function(t){ anotarVoz(t, true); } });       // lo del motor por dentro: solo en la memoria
+}
+
+/* ── convertir texto en audio ── */
+async function duracionWav(b){
+  try{
+    var buf = await b.slice(0, Math.min(b.size, 65536)).arrayBuffer();
+    var d = new DataView(buf);
+    function id4(p){ return String.fromCharCode(d.getUint8(p), d.getUint8(p+1), d.getUint8(p+2), d.getUint8(p+3)); }
+    if(id4(0) !== 'RIFF') throw 0;
+    var p = 12, porSeg = 0, largo = 0;
+    while(p + 8 <= buf.byteLength){
+      var id = id4(p), len = d.getUint32(p + 4, true);
+      if(id === 'fmt ') porSeg = d.getUint32(p + 16, true);
+      if(id === 'data'){ largo = (len && len !== 0xFFFFFFFF) ? len : (b.size - p - 8); break; }
+      p += 8 + len + (len % 2);
+    }
+    if(porSeg > 0 && largo > 0) return largo / porSeg;
+  }catch(e){}
+  return Math.max(0.5, b.size / 44100);
+}
+async function generarAudio(texto){
+  var s = await prepararVozNueva(vozNuevaId());
+  var t0 = Date.now(), atras = !!document.hidden;
+  var wav = await s.predict(texto);
+  var ms = Date.now() - t0;
+  if(!wav || !wav.size) throw new Error('la voz no devolvio audio');
+  var durVoz = await duracionWav(wav);
+  var largo = await alargarConSilencio(wav, COLA_SEG);
+  var dur = largo ? await duracionWav(largo) : durVoz;
+  if(texto && texto.length > 20){
+    var porLetra = ms / texto.length;
+    _msPorLetra = _msPorLetra ? (_msPorLetra * 0.6 + porLetra * 0.4) : porLetra;
+  }
+  return { url: URL.createObjectURL(largo || wav), dur: dur, durVoz: durVoz, ms: ms, atras: atras };
+}
+/* v3.9: le pega silencio al final del audio. Si el telefono se tarda en arrancar
+   el pedazo siguiente, este sigue "sonando" (en silencio) y Android no le quita
+   a la app el permiso de sonar con la pantalla apagada. */
+async function alargarConSilencio(b, seg){
+  var w = await leerWav(b);
+  return w ? armarWav(w, [w.pcm], seg) : null;
+}
+function bytesDeSilencio(f, seg){ return Math.max(0, Math.round(f.porSeg * seg / f.bloque) * f.bloque); }
+/* junta trozos de audio (o silencios, dados en segundos) en un solo WAV, con colchon al final */
+function armarWav(w0, trozos, colaSeg){
+  var f = w0.fmt, total = 0;
+  trozos.forEach(function(t){ total += (typeof t === 'number') ? bytesDeSilencio(f, t) : t.length; });
+  total += bytesDeSilencio(f, colaSeg);
+  var nuevo = new ArrayBuffer(44 + total), o = new DataView(nuevo), u8 = new Uint8Array(nuevo);
+  function e4(q, t){ for(var i = 0; i < 4; i++) o.setUint8(q + i, t.charCodeAt(i)); }
+  e4(0, 'RIFF'); o.setUint32(4, 36 + total, true); e4(8, 'WAVE');
+  e4(12, 'fmt '); o.setUint32(16, 16, true); o.setUint16(20, w0.formato, true); o.setUint16(22, f.canales, true);
+  o.setUint32(24, f.hz, true); o.setUint32(28, f.porSeg, true); o.setUint16(32, f.bloque, true); o.setUint16(34, f.bits, true);
+  e4(36, 'data'); o.setUint32(40, total, true);
+  var cero = (w0.formato === 1 && f.bits === 8) ? 0x80 : 0;    // en 8 bits el silencio es 128
+  if(cero) u8.fill(cero, 44);
+  var p = 44;
+  trozos.forEach(function(t){
+    if(typeof t === 'number'){ p += bytesDeSilencio(f, t); return; }
+    u8.set(t, p); p += t.length;
+  });
+  return new Blob([nuevo], { type: 'audio/wav' });
+}
+/* lee un WAV: su formato y el sonido en crudo */
+async function leerWav(b){
+  try{
+    var buf = await b.arrayBuffer(), d = new DataView(buf);
+    function id4(q){ return String.fromCharCode(d.getUint8(q), d.getUint8(q+1), d.getUint8(q+2), d.getUint8(q+3)); }
+    if(buf.byteLength < 44 || id4(0) !== 'RIFF' || id4(8) !== 'WAVE') return null;
+    var p = 12, f = null, ini = -1, largo = 0;
+    while(p + 8 <= buf.byteLength){
+      var id = id4(p), len = d.getUint32(p + 4, true);
+      if(id === 'fmt ') f = { formato: d.getUint16(p + 8, true), canales: d.getUint16(p + 10, true), hz: d.getUint32(p + 12, true),
+                              porSeg: d.getUint32(p + 16, true), bloque: d.getUint16(p + 20, true), bits: d.getUint16(p + 22, true) };
+      if(id === 'data'){ ini = p + 8; largo = (len && len !== 0xFFFFFFFF && ini + len <= buf.byteLength) ? len : (buf.byteLength - ini); break; }
+      p += 8 + len + (len % 2);
+    }
+    if(!f || ini < 0 || !f.porSeg || !f.bloque) return null;
+    var formato = f.formato === 0xFFFE ? (f.bits === 32 ? 3 : 1) : f.formato;
+    return { fmt: f, formato: formato, pcm: new Uint8Array(buf, ini, largo) };
+  }catch(e){ return null; }
+}
+
+/* ── la fila de trabajo: un pedazo a la vez, lo que hace falta YA primero ── */
+function pedirAudio(clave, partes, prio){
+  var e = _cacheAudio[clave];
+  if(e){ if(e.pend && prio < e.prio) e.prio = prio; return e.prom; }
+  if(!Array.isArray(partes)) partes = [String(partes || '')];
+  e = { prio: prio, pend: true, partes: partes, texto: partes.join(' '), hechas: [], res: null };
+  e.prom = new Promise(function(ok, mal){ e.ok = ok; e.mal = mal; });
+  e.prom.catch(function(){});
+  _cacheAudio[clave] = e;
+  _cola.push(clave);
+  correrCola();
+  if(prio === 0 || clave === _urgente) despertarCola();
+  return e.prom;
+}
+function estaListo(clave){ var e = _cacheAudio[clave]; return !!(e && e.res); }
+function resueltoDe(clave){ var e = _cacheAudio[clave]; return e && e.res; }
+async function correrCola(){
+  if(_generando) return;
+  _generando = true;
+  try{
+    while(_cola.length){
+      _cola = _cola.filter(function(c){ return _cacheAudio[c] && _cacheAudio[c].pend; });
+      if(!_cola.length) break;
+      _cola.sort(function(x, y){
+        if(x === _urgente) return -1; if(y === _urgente) return 1;
+        return _cacheAudio[x].prio - _cacheAudio[y].prio;
+      });
+      var clave = _cola[0], e = _cacheAudio[clave];
+      if(cambioAMedias()){ await esperarCambio(); continue; }
+      if(clave !== _urgente && !hayTiempoPara(e.partes[e.hechas.length] || '')){ await esperarCambio(); continue; }
+      try{
+        await generarParte(e);                                   // UNA frase
+        if(_cacheAudio[clave] !== e) continue;                   // ya no hacia falta
+        if(e.hechas.length >= e.partes.length){
+          var r = armarBloque(e);
+          e.hechas = null; e.res = r; e.pend = false; e.ok(r);
+          contarListo(r);
+          anotarVoz('listo ' + nombreClave(clave) + ': ' + r.durVoz.toFixed(1) + ' s de voz en '
+            + (r.ms / 1000).toFixed(1) + ' s' + (r.atras ? ' [app atrás]' : ''));
+        }
+      }catch(err){
+        e.pend = false;
+        if(_cacheAudio[clave] === e) delete _cacheAudio[clave];
+        e.mal(err);
+      }
+      await ceder();                                             // deja respirar al telefono
+      if(!document.hidden) await new Promise(function(ok){ setTimeout(ok, 40); });   // y que la pantalla se pinte
+    }
+  } finally { _generando = false; }
+}
+/* prepara UNA frase del pedazo y la guarda aparte */
+async function generarParte(e){
+  var s = await prepararVozNueva(vozNuevaId());
+  var tx = e.partes[e.hechas.length];
+  var t0 = Date.now(), atras = !!document.hidden, vig = vigiaEmpezar();
+  var wav;
+  try{ wav = await s.predict(tx); } finally { var ocupado = vigiaTerminar(vig); }
+  var ms = Date.now() - t0;
+  if(!wav || !wav.size) throw new Error('la voz no devolvio audio');
+  var w = await leerWav(wav);
+  if(!w) throw new Error('la voz devolvio un audio que no se entiende');
+  if(e.hechas.length && w.fmt.porSeg !== e.hechas[0].fmt.porSeg) throw new Error('la voz cambio a medio pedazo');
+  e.hechas.push(w);
+  e.ms = (e.ms || 0) + ms; e.atras = e.atras || atras;
+  if(!atras) e.ocupado = Math.max(e.ocupado || 0, ocupado);
+  if(tx && tx.length > 15){
+    var pl = ms / tx.length;
+    _msPorLetra = _msPorLetra ? (_msPorLetra * 0.7 + pl * 0.3) : pl;
+  }
+}
+function pausaTrasFrase(t){ return /[.!?…:;]["»”')]*\s*$/.test(t || '') ? PAUSA_FRASE : PAUSA_COMA; }
+/* junta las frases en un solo audio y anota en que segundo EXACTO empieza cada una */
+function armarBloque(e){
+  var w0 = e.hechas[0], f = w0.fmt, trozos = [], marcas = [], t = 0;
+  for(var i = 0; i < e.hechas.length; i++){
+    marcas.push(t);
+    trozos.push(e.hechas[i].pcm); t += e.hechas[i].pcm.length / f.porSeg;
+    var pausa = pausaTrasFrase(e.partes[i]);
+    trozos.push(pausa); t += bytesDeSilencio(f, pausa) / f.porSeg;
+  }
+  var blob = armarWav(w0, trozos, COLA_SEG);
+  return { url: URL.createObjectURL(blob), durVoz: t, dur: t + bytesDeSilencio(f, COLA_SEG) / f.porSeg,
+           marcas: marcas, ms: e.ms || 0, atras: !!e.atras, ocupado: e.ocupado || 0 };
+}
+/* vigia: mide si el telefono se queda trabado mientras prepara (si se traba, no pinta la pantalla) */
+function vigiaEmpezar(){
+  var v = { ult: performance.now(), max: 0 };
+  v.id = setInterval(function(){ var a = performance.now(); v.max = Math.max(v.max, a - v.ult); v.ult = a; }, 50);
+  return v;
+}
+function vigiaTerminar(v){ clearInterval(v.id); var a = performance.now(); return Math.max(v.max, a - v.ult) / 1000; }
+function contarListo(r){
+  var st = statsVoz(), rap = r.ms ? r.durVoz * 1000 / r.ms : 0;
+  if(rap){ var l = r.atras ? st.rapApagada : st.rapPrendida; l.push(+rap.toFixed(2)); if(l.length > 40) l.shift(); }
+  if(!r.atras) st.ocupadoMax = Math.max(st.ocupadoMax, +r.ocupado.toFixed(2));
+  guardarStats();
+}
+function nombreClave(c){
+  var p = c.split('|'), t = p[0].split('::');
+  return 'T' + ((+t[1]) + 1) + '·P' + ((+p[1]) + 1);
+}
+/* cuantos segundos de VOZ le quedan al pedazo que suena (Infinity si no suena nada) */
+function tiempoQuedaVoz(){
+  var a = _audio;
+  if(!sonando || !a || a.paused || _relleno || a.src !== _urlSonando) return Infinity;
+  var r = resueltoDe(_claveSonando), d = (r && r.durVoz) || a.duration;
+  if(!d || !isFinite(d)) return Infinity;
+  return Math.max(0, (d - a.currentTime) / (a.playbackRate || 1));
+}
+/* v3.9: preparar audio puede ocupar al telefono unos segundos. Si justo en ese
+   rato tocaba arrancar el pedazo siguiente, arrancaria tarde. Por eso no se
+   empieza a preparar algo que no alcanza a terminar antes del cambio: se espera
+   a que arranque el pedazo siguiente. Lo que hace falta YA no espera nunca. */
+/* un cambio de audio a medias (el nuevo todavia no suena): mientras tanto no se
+   prepara nada, porque ocuparia al telefono justo cuando tiene que arrancarlo */
+function cambioAMedias(){ return _cambiando && sonando && (Date.now() - _cambiandoDesde) < 3000; }
+function ceder(){ return new Promise(function(ok){ try{ var c = new MessageChannel(); c.port1.onmessage = function(){ ok(); }; c.port2.postMessage(0); }catch(e){ setTimeout(ok, 0); } }); }
+function hayTiempoPara(texto){
+  var estima = (texto || '').length * (_msPorLetra || 45) / 1000;
+  return estima * 1.25 + 0.5 <= tiempoQuedaVoz();
+}
+function esperarCambio(){
+  return new Promise(function(ok){
+    var listo = false;
+    function fin(){ if(listo) return; listo = true; ok(); }
+    _alCambiar.push(fin);
+    var q = tiempoQuedaVoz();
+    setTimeout(fin, Math.min(isFinite(q) ? q * 1000 + 400 : 1000, 30000));
+  });
+}
+function avisarCambio(){ var l = _alCambiar; _alCambiar = []; l.forEach(function(f){ try{ f(); }catch(e){} }); }
+function despertarCola(){ avisarCambio(); }
+function soltarAudio(clave){
+  var e = _cacheAudio[clave]; if(!e) return;
+  delete _cacheAudio[clave];
+  if(e.res){ if(e.res.url !== _urlSonando) try{ URL.revokeObjectURL(e.res.url); }catch(x){} }
+  else if(e.pend){ e.pend = false; var err = new Error('descartado'); err.descartado = true; e.mal(err); }
+}
+
+/* ── los pedazos de audio: frases juntas hasta unos 7-28 segundos.
+     Chrome solo pone los botones en la pantalla bloqueada si lo que suena
+     dura 5 segundos o mas; por eso no se toca frase por frase. ── */
+function juntarEnBloques(lista){
+  var fuera = [], cur = null;
+  lista.forEach(function(p, i){
+    var n = p.length + 1;
+    if(cur && cur.letras >= BLOQUE_MIN && cur.letras + n > BLOQUE_MAX){ fuera.push(cur); cur = null; }
+    if(!cur) cur = { a:i, b:i, letras:0 };
+    cur.b = i; cur.letras += n;
+  });
+  if(cur){
+    var ult = fuera[fuera.length - 1];
+    if(ult && cur.letras < BLOQUE_MIN && ult.letras + cur.letras <= BLOQUE_MAX + BLOQUE_MIN){
+      ult.b = cur.b; ult.letras += cur.letras;
+    } else fuera.push(cur);
+  }
+  return fuera;
+}
+function textoDeBloque(lista, b){ return lista.slice(b.a, b.b + 1).join(' '); }
+function partesDeBloque(lista, b){ return lista.slice(b.a, b.b + 1); }
+/* v4.0: en que segundo EXACTO empieza la frase i del pedazo k (si el audio trae sus marcas) */
+function segundoDePedazo(k, i, r){
+  if(r && r.marcas){ var m = r.marcas[i - bloques[k].a]; if(m != null) return m; }
+  return fraccionDe(k, i) * ((r && (r.durVoz || r.dur)) || 0);
+}
+/* que frase se esta oyendo en el segundo t del pedazo k */
+function pedazoEnTiempo(k, t, r){
+  var b = bloques[k];
+  if(r && r.marcas){
+    var j = 0;
+    for(var x = 0; x < r.marcas.length; x++){ if(r.marcas[x] <= t + 0.05) j = x; else break; }
+    return Math.min(b.b, b.a + j);
+  }
+  var d = (r && r.durVoz) || 0;
+  return d ? pedazoEnFraccion(k, Math.min(0.999, t / d)) : b.a;
+}
+function bloqueDePedazo(i){
+  for(var k = 0; k < bloques.length; k++) if(i >= bloques[k].a && i <= bloques[k].b) return k;
+  return Math.max(0, bloques.length - 1);
+}
+function fraccionDe(k, i){                 // donde empieza el pedazo i dentro del bloque k (0 a 1)
+  var b = bloques[k], antes = 0, total = 0;
+  for(var j = b.a; j <= b.b; j++){ var n = pedazos[j].length + 1; if(j < i) antes += n; total += n; }
+  return total ? antes / total : 0;
+}
+function pedazoEnFraccion(k, f){
+  var b = bloques[k], total = 0, j;
+  for(j = b.a; j <= b.b; j++) total += pedazos[j].length + 1;
+  var va = 0;
+  for(j = b.a; j <= b.b; j++){ va += pedazos[j].length + 1; if(va / total > f) return j; }
+  return b.b;
+}
+function huellaTexto(s){                    // para que el audio guardado SIEMPRE sea del texto exacto
+  var h = 5381; for(var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+  return h.toString(36);
+}
+function claveDeTema(i){
+  return (libroActual ? libroActual.id : '?') + '::' + i + '::' + modoLectura + '::' + vozNuevaId();
+}
+function claveBloque(i, lista, bl, k){ return claveDeTema(i) + '|' + k + '|' + huellaTexto(textoDeBloque(lista, bl[k])); }
+/* Se guarda solo lo necesario (el actual, 2 de atras y hasta unos 13 minutos
+   por adelantado), para no llenar la memoria: si se llena, Android cierra la app. */
+function limpiarAudiosViejos(){
+  var cerca = {}; cerca[claveDeTema(temaActual)] = 1; cerca[claveDeTema(temaActual + 1)] = 1;
+  Object.keys(_cacheAudio).forEach(function(c){ if(!cerca[c.split('|')[0]]) soltarAudio(c); });
+}
+function limpiarDentroDelTema(k){
+  var yo = claveDeTema(temaActual);
+  Object.keys(_cacheAudio).forEach(function(c){
+    var p = c.split('|');
+    if(p[0] !== yo) return;
+    var n = +p[1];
+    if(n < k - 2 || n > limiteAdelante(k)) soltarAudio(c);
+  });
+}
+/* hasta que pedazo llega el tope de lo que se prepara por adelantado */
+function limiteAdelante(k){
+  var letras = 0, j = k + 1;
+  for(; j < bloques.length; j++){
+    letras += textoDeBloque(pedazos, bloques[j]).length;
+    if(letras >= ADELANTE_LETRAS) break;
+  }
+  return Math.min(j, bloques.length - 1);
+}
+
+/* ── los elementos de audio: DOS, que se turnan (v3.9) ──
+   Antes habia uno solo y, al pasar de un pedazo al otro, quedaba un instante
+   sin nada sonando. En Android, en ese instante Chrome suelta el permiso de
+   sonar en segundo plano y, con la pantalla apagada, ya no lo puede recuperar:
+   la voz se corta. Ahora el siguiente arranca en el OTRO elemento, y el que
+   sonaba se para solo cuando el nuevo YA esta sonando. ── */
+var SILENCIO = 'data:audio/wav;base64,UklGRgQCAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YeABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIA=';
+function crearAudio(id){
+  var a = document.createElement('audio');
+  a.id = id; a.preload = 'auto';
+  a.setAttribute('playsinline', ''); a.style.display = 'none';
+  document.body.appendChild(a);
+  a._pausaMia = false;
+  a.addEventListener('ended', function(){
+    if(a !== _audio || _relleno || a.src !== _urlSonando || _avanceDe === _claveSonando) return;
+    anotarVoz('el pedazo se acabó antes de arrancar el siguiente' + (document.hidden ? ' [app atrás]' : ''));
+    statsVoz().tarde++; guardarStats();
+    _avanceDe = _claveSonando;
+    alTerminarBloque();
+  });
+  a.addEventListener('timeupdate', function(){ if(a === _audio){ alAvanzarAudio(); finCerca(a); } });
+  a.addEventListener('pause', function(){
+    if(a._pausaMia){ a._pausaMia = false; return; }
+    if(a !== _audio || a.ended) return;
+    if(!_relleno && a.src !== _urlSonando) return;
+    // lo pauso el telefono: una llamada, otro audio, se desconectaron los audifonos
+    if(sonando && usandoNueva()){ sonando = false; marcarBoton(); estadoSesion('paused'); anotarVoz('pausado por el telefono' + (document.hidden ? ' [app atrás]' : '')); }
+  });
+  a.addEventListener('play', function(){
+    if(a === _audio && !_relleno && a.src === _urlSonando && !sonando && usandoNueva()){ sonando = true; marcarBoton(); estadoSesion('playing'); }
+  });
+  a.addEventListener('error', function(){
+    if(a === _audio && sonando) anotarVoz('error del audio: ' + ((a.error && a.error.code) || '?'));
+  });
+  return a;
+}
+function audioEl(){
+  if(!_audA){ _audA = crearAudio('efd-audio'); _audB = crearAudio('efd-audio-2'); }
+  if(!_audio) _audio = _audA;
+  return _audio;
+}
+function otroAudio(){ audioEl(); return _audio === _audA ? _audB : _audA; }
+function pausarMio(a){ if(a && !a.paused){ a._pausaMia = true; a.pause(); } }
+/* 6 segundos de silencio de verdad, que se repiten mientras se prepara el audio */
+function urlRelleno(){
+  if(_urlRelleno) return _urlRelleno;
+  var hz = 8000, n = hz * 6, b = new ArrayBuffer(44 + n), d = new DataView(b);
+  function e4(q, t){ for(var i = 0; i < 4; i++) d.setUint8(q + i, t.charCodeAt(i)); }
+  e4(0, 'RIFF'); d.setUint32(4, 36 + n, true); e4(8, 'WAVE'); e4(12, 'fmt '); d.setUint32(16, 16, true);
+  d.setUint16(20, 1, true); d.setUint16(22, 1, true); d.setUint32(24, hz, true); d.setUint32(28, hz, true);
+  d.setUint16(32, 1, true); d.setUint16(34, 8, true); e4(36, 'data'); d.setUint32(40, n, true);
+  new Uint8Array(b, 44).fill(0x80);
+  _urlRelleno = URL.createObjectURL(new Blob([b], { type: 'audio/wav' }));
+  return _urlRelleno;
+}
+function urlEnUso(url){
+  if(!url || url === _urlSonando || url === _urlRelleno || url === SILENCIO) return true;
+  for(var c in _cacheAudio){ var e = _cacheAudio[c]; if(e && e.res && e.res.url === url) return true; }
+  return false;
+}
+/* Pone a sonar un audio en el OTRO elemento y SOLO cuando ya suena para el
+   anterior. cortar = el usuario se movio (salto, otro tema): el anterior se
+   silencia al instante, pero sigue "sonando" hasta que arranque el nuevo. */
+function suenaDeVerdad(a){ return !!a && !a.paused && !a.ended && a.readyState >= 2; }
+function cambiarA(url, seg, esRelleno, cortar){
+  audioEl();
+  var gen = ++_genCambio;
+  // el que se queda sonando mientras arranca el nuevo: el que suena DE VERDAD
+  // (si habia otro cambio a medias, el que todavia suena es el de antes)
+  var viejo = suenaDeVerdad(_audio) ? _audio : (suenaDeVerdad(otroAudio()) ? otroAudio() : _audio);
+  var nuevo = (viejo === _audA) ? _audB : _audA;
+  if(cortar && viejo && !viejo.paused){ try{ viejo.volume = 0; }catch(e){} }
+  _cambiando = true; _cambiandoDesde = Date.now();
+  pausarMio(nuevo);
+  nuevo.loop = !!esRelleno;
+  try{ nuevo.volume = 1; }catch(e){}
+  nuevo.src = url;
+  var vel = esRelleno ? 1 : velocidad;
+  nuevo.defaultPlaybackRate = vel; nuevo.playbackRate = vel;
+  try{ nuevo.preservesPitch = true; }catch(e){}
+  if(seg > 0){ try{ nuevo.currentTime = seg; }catch(e){} }
+  _audio = nuevo; _relleno = !!esRelleno;
+  var pr; try{ pr = nuevo.play(); }catch(e){ pr = Promise.reject(e); }
+  function soltarViejos(){
+    if(gen !== _genCambio) return;       // hubo otro cambio despues: ese se encarga
+    [_audA, _audB].forEach(function(x){
+      if(x === nuevo) return;
+      pausarMio(x);
+      try{ x.volume = 1; }catch(e){}
+      var vu = x.src;
+      if(vu && vu.indexOf('blob:') === 0 && !urlEnUso(vu)){ try{ URL.revokeObjectURL(vu); }catch(e){} }
+    });
+    _cambiando = false;
+    avisarCambio();
+  }
+  return Promise.resolve(pr).then(soltarViejos, function(e){ soltarViejos(); throw e; });
+}
+/* mientras se prepara un pedazo que no esta listo: silencio, para no perder el permiso */
+function ponerRelleno(cortar){
+  if(_relleno && _audio && !_audio.paused) return;
+  anotarVoz('esperando el audio: suena silencio para no perder el permiso' + (document.hidden ? ' [app atrás]' : ''));
+  var st = statsVoz(); if(st.pedazos > 0 && !_esperaDesde){ st.esperas++; _esperaDesde = Date.now(); guardarStats(); }
+  cambiarA(urlRelleno(), 0, true, cortar).catch(function(e){ anotarVoz('el silencio no arrancó: ' + mensajeDe(e)); });
+}
+/* En el iPhone el audio tiene que "despertarse" con el dedo; en Android no hace daño. */
+function desbloquearAudio(){
+  if(_desbloqueado) return;
+  _desbloqueado = true;
+  try{
+    audioEl();
+    if(_urlSonando) return;
+    [_audA, _audB].forEach(function(a){
+      if(!a.paused) return;
+      a.src = SILENCIO;
+      var p = a.play();
+      if(p && p.then) p.then(function(){ if(a.src === SILENCIO) pausarMio(a); }).catch(function(){});
+    });
+  }catch(e){}
+}
+function detenerAudio(){
+  _turno++; _genCambio++;
+  pausarMio(_audA); pausarMio(_audB);
+  _relleno = false; _cambiando = false;
+  avisarCambio();
+}
+function detenerVoz(){
+  pareYo = true;
+  try{ if(voz) voz.cancel(); }catch(e){}
+  detenerAudio();
+}
+function marcarBoton(){ var b = $('esc-play'); if(b) b.textContent = sonando ? '⏸' : '▶'; }
+function estadoVoz(txt, malo){
+  var e = $('voz-estado'); if(!e) return;
+  e.textContent = txt || '';
+  e.className = 'voz-estado' + (malo ? ' malo' : '');
+}
+function pintarNotaVoz(){
+  var n = $('voznota'); if(!n) return;
+  if(usandoNueva()) n.textContent = '🔊 Voz nueva: puedes apagar la pantalla o usar otra app.';
+  else if(!nuevaPosible()) n.textContent = 'Deja la pantalla encendida mientras escuchas.';
+  else if(motorGuardado() === null) n.textContent = 'Toca ▶ y escoge la voz nueva: sigue sonando con la pantalla apagada.';
+  else n.textContent = 'Con la voz del teléfono deja la pantalla encendida. En 🔊 La voz está la voz nueva, que sigue con la pantalla apagada.';
+}
+
+document.addEventListener('visibilitychange', function(){
+  if(usandoNueva() && sonando){
+    anotarVoz(document.hidden ? 'la app pasó atrás (pantalla apagada u otra app)' : 'volvió a la app');
+    if(document.hidden){ statsVoz().atras++; guardarStats(); }
+  }
+});
+
+/* ── la pantalla bloqueada y la barra de notificaciones ── */
+function estadoSesion(s){ try{ if('mediaSession' in navigator) navigator.mediaSession.playbackState = s; }catch(e){} }
+function ponerMetadatos(){
+  if(!('mediaSession' in navigator) || !libroActual) return;
+  var t = libroActual.temas[temaActual];
+  try{
+    if(typeof MediaMetadata !== 'undefined'){
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: (temaActual + 1) + '. ' + (t ? t.titulo : ''),
+        artist: 'Iglesia Efraín para Dios',
+        album: libroActual.titulo,
+        artwork: [{ src:'icon-192.png', sizes:'192x192', type:'image/png' },
+                  { src:'icon-512.png', sizes:'512x512', type:'image/png' }]
+      });
+    }
+  }catch(e){}
+  if(_manejadores) return;
+  _manejadores = true;
+  function h(n, f){ try{ navigator.mediaSession.setActionHandler(n, f); }catch(e){} }
+  h('play',          function(){ if(!sonando) playPausa(); });
+  h('pause',         function(){ if(sonando) playPausa(); });
+  h('stop',          function(){ if(sonando) playPausa(); });
+  h('previoustrack', function(){ temaAnterior(); });
+  h('nexttrack',     function(){ temaSiguiente(); });
+  h('seekbackward',  function(){ saltar(-10); });
+  h('seekforward',   function(){ saltar(10); });
+}
+
+/* ── tocar con la voz nueva ── */
+function playPausaNueva(){
+  if(!sonando) reiniciarStats();
+  var a = audioEl();
+  if(sonando){
+    sonando = false; marcarBoton();
+    detenerAudio();
+    estadoSesion('paused'); estadoVoz('');
+    return;
+  }
+  sonando = true; marcarBoton();
+  desbloquearAudio();
+  var k = bloqueDePedazo(pedazoAhora);
+  var clave = claveBloque(temaActual, pedazos, bloques, k);
+  // si se pauso a mitad y no se movio nada, sigue EXACTO donde iba
+  if(!nuevaPosMovida && _claveSonando === clave && a.src === _urlSonando && !a.ended && a.currentTime > 0){
+    _turno++;
+    ponerMetadatos();
+    a.playbackRate = velocidad;
+    var p = a.play();
+    if(p && p.then) p.then(function(){ estadoSesion('playing'); }).catch(noDejoSonar);
+    return;
+  }
+  reproducirBloque(k, { pedazo: pedazoAhora });
+}
+async function reproducirBloque(k, desde, cortar){
+  var mio = ++_turno;
+  if(k < 0 || k >= bloques.length) return;
+  audioEl();
+  bloqueAhora = k;
+  var b = bloques[k];
+  pedazoAhora = (desde && desde.pedazo != null) ? desde.pedazo : b.a;
+  ponerFrase(pedazoAhora);
+  pintarTiempos();
+  var clave = claveBloque(temaActual, pedazos, bloques, k);
+  _urgente = clave;
+  if(!estaListo(clave)){
+    estadoVoz('⏳ Preparando la voz…');
+    if(sonando) ponerRelleno(cortar);       // v3.9: mientras, suena silencio (nunca "nada")
+    despertarCola();
+  }
+  var r;
+  try{ r = await pedirAudio(clave, partesDeBloque(pedazos, b), 0); }
+  catch(e){
+    if(mio !== _turno || (e && e.descartado)) return;
+    return fallaVozNueva(e);
+  }
+  if(mio !== _turno || !sonando) return;
+  estadoVoz('');
+  var dv = r.durVoz || r.dur, seg = 0;
+  if(desde && desde.seg != null) seg = desde.seg;
+  else if(desde && desde.pedazo != null) seg = segundoDePedazo(k, desde.pedazo, r);
+  if(seg > 0) seg = Math.min(seg, Math.max(0, dv - 0.3));
+  var anterior = _urlSonando;
+  _urlSonando = r.url; _claveSonando = clave; _avanceDe = null;
+  nuevaPosMovida = false;
+  ponerMetadatos();
+  anotarVoz('suena ' + nombreClave(clave) + ' de ' + bloques.length + (document.hidden ? ' [app atrás]' : ''));
+  var st = statsVoz(); st.pedazos++;
+  if(_esperaDesde){ var es = (Date.now() - _esperaDesde) / 1000; st.esperaSeg += es; st.esperaMax = Math.max(st.esperaMax, es); _esperaDesde = 0; }
+  guardarStats();
+  cambiarA(r.url, seg, false, cortar && !_relleno)
+    .then(function(){
+      if(anterior && anterior !== r.url && anterior.indexOf('blob:') === 0 && !urlEnUso(anterior)){ try{ URL.revokeObjectURL(anterior); }catch(x){} }
+      if(mio === _turno) estadoSesion('playing');
+    })
+    .catch(function(e){ if(mio === _turno) noDejoSonar(e); });
+  limpiarDentroDelTema(k);
+  adelantarBloques(k);
+}
+/* mientras suena un pedazo, se prepara por adelantado TODO lo que cabe en el
+   tope (unos 13 minutos), y despues el tema siguiente: con la pantalla apagada
+   el telefono puede preparar mas despacio, y asi tiene de donde tirar. */
+function adelantarBloques(k){
+  var letras = 0, j;
+  for(j = k + 1; j < bloques.length && letras < ADELANTE_LETRAS; j++){
+    letras += textoDeBloque(pedazos, bloques[j]).length;
+    pedirAudio(claveBloque(temaActual, pedazos, bloques, j), partesDeBloque(pedazos, bloques[j]), j - k);
+  }
+  if(j >= bloques.length && libroActual && temaActual < libroActual.temas.length - 1){
+    try{
+      var sig = temaActual + 1, ps = pedazosDelTema(sig, modoLectura), bl = juntarEnBloques(ps);
+      for(var m = 0; m < bl.length && (m < 2 || letras < ADELANTE_LETRAS); m++){
+        letras += textoDeBloque(ps, bl[m]).length;
+        pedirAudio(claveBloque(sig, ps, bl, m), partesDeBloque(ps, bl[m]), (bloques.length - k) + m + 1);
+      }
+    }catch(e){}
+  }
+}
+/* v3.9: el siguiente pedazo arranca cuando a este le quedan 0.12 seg de voz
+   (todavia suena su colchon de silencio): asi nunca hay un hueco. */
+function finCerca(a){
+  if(!sonando || _relleno || a.src !== _urlSonando || _avanceDe === _claveSonando || !usandoNueva()) return;
+  var r = resueltoDe(_claveSonando), dv = r && r.durVoz;
+  if(!dv) return;
+  if((dv - a.currentTime) / (a.playbackRate || 1) > ANTES_DEL_FIN) return;
+  _avanceDe = _claveSonando;
+  alTerminarBloque();
+}
+function alTerminarBloque(){
+  if(!sonando || !usandoNueva()) return;
+  var k = bloqueAhora + 1;
+  if(k < bloques.length){ reproducirBloque(k, null); return; }
+  pedazoAhora = Math.max(0, pedazos.length - 1);
+  pintarTiempos();
+  terminoElTema();
+}
+function alAvanzarAudio(){
+  var a = _audio;
+  if(!a || _relleno || a.src !== _urlSonando || !bloques[bloqueAhora]) return;
+  var r = resueltoDe(_claveSonando), d = (r && r.durVoz) || a.duration;
+  if(!d || !isFinite(d)) return;
+  var p = pedazoEnTiempo(bloqueAhora, a.currentTime, r && r.durVoz ? r : { durVoz: d });
+  if(p !== pedazoAhora){
+    pedazoAhora = p;
+    ponerFrase(p);
+    pintarTiempos();
+  }
+}
+function saltarNueva(seg){
+  var a = audioEl(), k = bloqueAhora;
+  if(_relleno) return;                          // todavia preparando: no hay donde saltar
+  var r = resueltoDe(claveBloque(temaActual, pedazos, bloques, k));
+  var dur = (r && (r.durVoz || r.dur)) || a.duration || 0;
+  var t = (a.currentTime || 0) + seg;
+  if(t < 0){
+    if(k === 0){ a.currentTime = 0; return; }
+    var rp = resueltoDe(claveBloque(temaActual, pedazos, bloques, k - 1));
+    return reproducirBloque(k - 1, { seg: rp ? Math.max(0, (rp.durVoz || rp.dur) + t) : 0 }, true);
+  }
+  if(dur && t >= dur - 0.2){
+    if(k + 1 >= bloques.length){ a.currentTime = Math.max(0, dur - 0.3); return; }
+    return reproducirBloque(k + 1, { seg: Math.max(0, t - dur) }, true);
+  }
+  a.currentTime = t;
+}
+function noDejoSonar(e){
+  if(e && e.name === 'AbortError') return;     // se cambio de pedazo a proposito
+  if(e && e.name === 'NotAllowedError'){
+    _genCambio++; pausarMio(_audA); pausarMio(_audB); _relleno = false; _cambiando = false;
+    sonando = false; marcarBoton(); estadoSesion('paused');
+    estadoVoz('▶ Toca play para seguir escuchando.');
+    anotarVoz('el telefono no dejo arrancar el audio solo');
+    return;
+  }
+  fallaVozNueva(e);
+}
+/* Si la voz nueva falla: se DICE en el reproductor y sigue la voz del telefono
+   desde el mismo pedazo. Nunca se cambia a escondidas. */
+function fallaVozNueva(e){
+  var motivo = mensajeDe(e);
+  nuevaFallo = motivo;
+  anotarVoz('FALLO: ' + motivo);
+  try{ localStorage.setItem('efd_voz_error', new Date().toISOString().slice(0, 16).replace('T', ' ') + ' · ' + motivo); }catch(x){}
+  detenerAudio();
+  estadoVoz('⚠ La voz nueva no funcionó (' + motivo + '). Sigue la voz del teléfono: deja la pantalla encendida.', true);
+  pintarNotaVoz();
+  if(sonando){ sonando = false; playPausa(); }
+}
+
+/* ── la primera vez que toca ▶: se le ofrece la voz nueva ── */
+function ofrecerVozNueva(){
+  modal('<h2>🔊 Voz nueva para escuchar</h2>'
+    + '<p style="font-size:16px;line-height:1.55;margin:0 0 12px">Con la voz nueva puedes <b>apagar la pantalla</b> '
+    + 'o usar otra app, y <b>sigue sonando</b>. Los botones salen en la pantalla bloqueada.</p>'
+    + '<div class="aviso av-oro">Se baja <b>una sola vez</b>: unos 63 MB. Mejor con wifi.<br>'
+    + 'Es solo la voz: <b>tu libro no sale del teléfono</b>.</div>'
+    + '<button class="btn btn-oro" id="voz-si">⬇ Bajar la voz nueva</button>'
+    + '<button class="btn btn-linea" id="voz-no">Por ahora, la voz del teléfono</button>');
+  $('voz-si').onclick = function(){ desbloquearAudio(); usarVozNueva(vozNuevaId(), true); };
+  $('voz-no').onclick = function(){ ponerMotor('telefono'); cerrarModal(); playPausa(); };
+}
+function conProgreso(titulo, fn){
+  modal('<h2>' + esc(titulo) + '</h2>'
+    + '<p id="prog-txt" style="font-size:15.5px;margin:0 0 6px">Conectando…</p>'
+    + '<div class="progreso"><i id="prog-bar" style="width:3%"></i></div>'
+    + '<p class="mini" style="margin:0">Es solo la voz: tu libro no sale del teléfono. Se baja una sola vez.</p>');
+  return fn(function(p){
+    var t = $('prog-txt'), b = $('prog-bar');
+    if(!t || !b || !p) return;
+    if(p.total){
+      b.style.width = Math.max(3, Math.min(100, Math.round(p.loaded / p.total * 100))) + '%';
+      t.textContent = 'Bajando la voz… ' + mb(p.loaded) + ' de ' + mb(p.total) + ' MB';
+    }
+  });
+}
+/* Escoger una voz nueva: la baja si hace falta, la deja lista y la pone. */
+async function usarVozNueva(id, tocarAlFinal){
+  if(!nuevaPosible()) return decir('No se puede', 'Este teléfono no puede usar la voz nueva. Sigue con la voz del teléfono.');
+  var iba = sonando || tocarAlFinal;
+  if(sonando){ detenerVoz(); sonando = false; marcarBoton(); }
+  try{
+    await conProgreso('Preparando la voz nueva', function(cb){ return prepararVozNueva(id, cb); });
+  }catch(e){
+    var motivo = mensajeDe(e);
+    anotarVoz('FALLO al preparar: ' + motivo);
+    try{ localStorage.setItem('efd_voz_error', new Date().toISOString().slice(0, 16).replace('T', ' ') + ' · ' + motivo); }catch(x){}
+    if(motorGuardado() === null) ponerMotor('telefono');
+    return decir('La voz nueva no se pudo preparar',
+      'Motivo: <b>' + esc(motivo) + '</b>.<br><br>Sigue la voz del teléfono. Puedes volver a intentarlo en '
+      + '<b>🔊 La voz</b>, o tocar <b>🔧 Probar si funciona</b> para ver dónde falla.',
+      function(){ if(iba) playPausa(); });
+  }
+  try{ localStorage.setItem('efd_voz_nueva', id); }catch(e){}
+  nuevaFallo = null;
+  ponerMotor('nueva');
+  limpiarAudiosViejos();
+  nuevaPosMovida = true;
+  estadoVoz('');
+  cerrarModal();
+  if(iba) playPausa();
+  else decir('Voz nueva lista', 'Ahora lee con la <b>voz nueva</b> (' + esc(etiquetaVozNueva(id)) + ').<br><br>'
+    + 'Puedes apagar la pantalla o usar otra app: sigue sonando.');
+}
+/* Oir como suena una voz nueva antes de escogerla */
+var _audioPrueba = null;
+async function probarVozNueva(id, bajada){
+  if(!bajada){
+    return preguntar('Para oírla hay que bajarla',
+      'Esta voz se baja una sola vez (unos ' + (id.indexOf('-high') > 0 ? '110' : (id.indexOf('x_low') > 0 ? '28' : '63')) + ' MB). Mejor con wifi.',
+      function(){ probarVozNueva(id, true); });
+  }
+  if(sonando) playPausa();
+  try{
+    await conProgreso('Preparando la voz', function(cb){ return prepararVozNueva(id, cb); });
+    var s = await prepararVozNueva(id);
+    var wav = await s.predict('El Señor es mi pastor, nada me faltará. Así suena esta voz.');
+    if(!_audioPrueba){ _audioPrueba = new Audio(); }
+    _audioPrueba.src = URL.createObjectURL(wav);
+    _audioPrueba.playbackRate = velocidad;
+    await _audioPrueba.play();
+    cerrarModal();
+    abrirVoces();
+  }catch(e){
+    decir('No se pudo probar', 'Motivo: <b>' + esc(mensajeDe(e)) + '</b>.');
+  }
+}
+
+/* ── 🔧 PROBAR SI LA VOZ NUEVA FUNCIONA EN ESTE TELEFONO ──
+   Revisa paso por paso y dice EXACTAMENTE donde falla. Pensado para mandarle
+   una foto a quien arregla la app. */
+async function diagnosticoVozNueva(){
+  if(sonando) playPausa();
+  var antes = registroGuardado().slice(-60).reverse();     // v3.9: lo que paso antes de esta prueba
+  var resumen = resumenStats();                            // v4.0: el resumen de la ultima vez
+  var pasos = [];
+  function pintar(fin){
+    var h = '<h2>🔧 Prueba de la voz nueva</h2><div class="diag">'
+      + pasos.map(function(p){
+          return '<div class="diag-p ' + (p.ok === true ? 'bien' : (p.ok === false ? 'mal' : 'va')) + '">'
+            + '<b>' + (p.ok === true ? '✓' : (p.ok === false ? '✗' : '…')) + '</b> ' + esc(p.t)
+            + (p.d ? '<span>' + esc(p.d) + '</span>' : '') + '</div>';
+        }).join('') + '</div>';
+    if(fin){
+      var err = ''; try{ err = localStorage.getItem('efd_voz_error') || ''; }catch(e){}
+      h += '<p class="mini" style="margin:10px 0 4px">Versión: ' + esc(versionDeEstaApp()) + ' · voz: ' + esc(vozNuevaId()) + '</p>'
+        + (err ? '<p class="mini" style="margin:0 0 4px">Último fallo guardado: ' + esc(err) + '</p>' : '')
+        + '<div class="diag-reg" style="max-height:none;white-space:pre-wrap;margin-top:8px">' + esc(resumen) + '</div>'
+        + '<p class="mini" style="margin:8px 0 2px">Lo último que pasó con la voz (lo más nuevo arriba):</p>'
+        + '<div class="diag-reg" style="max-height:200px">' + esc(antes.length ? antes.join('\n') : 'nada guardado todavía') + '</div>'
+        + '<p class="mini" style="margin:4px 0 2px">Esta prueba:</p>'
+        + '<div class="diag-reg">' + esc(_registroVoz.slice(-8).join('\n')) + '</div>'
+        + (fin === 'bien' ? '<button class="btn btn-oro" id="diag-usar">Usar la voz nueva</button>' : '')
+        + '<button class="btn btn-linea" onclick="cerrarModal()">Cerrar</button>';
+    }
+    modal(h);
+    var u = $('diag-usar');
+    if(u) u.onclick = function(){ nuevaFallo = null; ponerMotor('nueva'); limpiarAudiosViejos(); nuevaPosMovida = true; estadoVoz(''); cerrarModal();
+      decir('Listo', 'Quedó puesta la <b>voz nueva</b>. Toca ▶ para escuchar.'); };
+  }
+  function paso(t){ var p = { t:t, ok:null, d:'' }; pasos.push(p); pintar(); return p; }
+  var p1 = paso('El teléfono puede usar la voz nueva');
+  if(!nuevaPosible()){
+    p1.ok = false;
+    p1.d = 'Falta: ' + [typeof WebAssembly !== 'object' ? 'WebAssembly' : '',
+      !(navigator.storage && navigator.storage.getDirectory) ? 'almacén de archivos' : ''].filter(Boolean).join(', ');
+    return pintar('mal');
+  }
+  p1.ok = true;
+  var p2 = paso('Cargar el motor de voz'), t0 = Date.now();
+  try{ await cargarPiper(); p2.ok = true; p2.d = ((Date.now() - t0) / 1000).toFixed(1) + ' seg'; }
+  catch(e){ p2.ok = false; p2.d = mensajeDe(e); return pintar('mal'); }
+  var p3 = paso('La voz en el teléfono (' + etiquetaVozNueva(vozNuevaId()) + ')');
+  try{
+    await prepararVozNueva(vozNuevaId(), function(pr){
+      if(pr && pr.total){ p3.d = 'bajando ' + mb(pr.loaded) + ' de ' + mb(pr.total) + ' MB'; pintar(); }
+    });
+    p3.ok = true; p3.d = 'lista';
+  }catch(e){ p3.ok = false; p3.d = mensajeDe(e); return pintar('mal'); }
+  var p4 = paso('Convertir una frase en audio'), r;
+  try{
+    r = await generarAudio('El Señor es mi pastor, nada me faltará. Así suena esta voz.');
+    var dvz = r.durVoz || r.dur, veces = r.ms ? (dvz * 1000 / r.ms) : 0;
+    p4.ok = true;
+    p4.d = dvz.toFixed(1) + ' seg de audio en ' + (r.ms / 1000).toFixed(1) + ' seg'
+      + (veces ? ' · ' + veces.toFixed(1) + ' veces más rápido que hablarla' : '')
+      + (veces && veces < 1.2 ? ' · ⚠ despacio: puede haber pausas' : '');
+  }catch(e){ p4.ok = false; p4.d = mensajeDe(e); return pintar('mal'); }
+  var p5 = paso('Que suene');
+  try{
+    if(!_audioPrueba) _audioPrueba = new Audio();
+    _audioPrueba.src = r.url;
+    await conTiempo(_audioPrueba.play(), 8000, 'no arrancó');
+    p5.ok = true; p5.d = 'debió oírse la frase';
+  }catch(e){ p5.ok = false; p5.d = mensajeDe(e); return pintar('mal'); }
+  anotarVoz('prueba completa: todo bien');
+  pintar('bien');
+}
+function versionDeEstaApp(){
+  return (document.querySelector('meta[name="app-version"]') || {}).content || '';
+}
+
+/* — escoger la voz: la nueva (sigue con la pantalla apagada) o la del telefono — */
 var PAISES = {
   'es-DO':'República Dominicana','es-ES':'España','es-US':'Estados Unidos','es-MX':'México',
   'es-PR':'Puerto Rico','es-CO':'Colombia','es-AR':'Argentina','es-CL':'Chile','es-PE':'Perú',
@@ -1841,18 +3133,28 @@ var PAISES = {
 };
 function abrirVoces(todas){
   var lista = voz ? voz.getVoices() : [];
-  if(!lista.length) return decir('Sin voces', 'Este telefono todavia no reporta ninguna voz. Cierra y vuelve a abrir la app.');
   var usar = todas ? lista : lista.filter(function(v){ return /^es/i.test(v.lang || ''); });
   if(!usar.length) usar = lista;
   var actual = escogerVoz();
   var html = '<h2>La voz que lee</h2>';
-  if(actual){
+  if(usandoNueva()){
+    html += '<div class="aviso av-verde"><b>Sonando ahora:</b> voz nueva · ' + esc(etiquetaVozNueva(vozNuevaId()))
+          + '<br>Sigue sonando con la pantalla apagada.</div>';
+  } else if(actual){
     var pais = PAISES[actual.lang] || actual.lang || '';
     html += '<div class="aviso ' + (/^es/i.test(actual.lang||'') ? 'av-oro' : 'av-rojo') + '">'
-          + '<b>Sonando ahora:</b> ' + esc(actual.name) + (pais ? ' · ' + esc(pais) : '')
+          + '<b>Sonando ahora:</b> ' + esc(actual.name) + (pais ? ' · ' + esc(pais) : '') + ' (voz del teléfono)'
           + (/^es/i.test(actual.lang||'') ? '' : '<br>Esta voz no es de español: por eso no pronuncia bien la ñ ni los acentos.')
           + '</div>';
   }
+  if(nuevaFallo) html += '<div class="aviso av-rojo">La voz nueva falló: ' + esc(nuevaFallo) + '</div>';
+  html += '<div class="voz-sec">🔊 Voz nueva · sigue con la pantalla apagada</div>'
+        + '<div id="voces-nuevas">' + (nuevaPosible()
+            ? '<p class="mini" style="margin:0 0 8px">Buscando las voces nuevas…</p>'
+            : '<p class="mini" style="margin:0 0 8px">Este teléfono no puede usar la voz nueva.</p>') + '</div>'
+        + (nuevaPosible() ? '<button class="btn btn-linea btn-chico" style="margin:2px 0 4px" onclick="diagnosticoVozNueva()">🔧 Probar si funciona en este teléfono</button>' : '');
+  html += '<div class="voz-sec">📱 Voz del teléfono · se calla si sales de la app</div>';
+  if(!lista.length) html += '<p class="mini" style="margin:0 0 8px">Este teléfono todavía no reporta ninguna voz. Cierra y vuelve a abrir la app.</p>';
   html += usar.map(function(v, i){
     var p = PAISES[v.lang] || v.lang || '';
     return '<div class="tarj" style="padding:13px"><div class="libro-tit" style="font-size:16.5px">'
@@ -1862,9 +3164,32 @@ function abrirVoces(todas){
       + '<button class="btn btn-oro btn-chico" onclick="usarVoz(' + i + ',' + (todas?1:0) + ')">Usar esta</button>'
       + '</div></div>';
   }).join('');
-  if(!todas) html += '<button class="btn btn-linea" onclick="abrirVoces(true)">Ver todos los idiomas</button>';
+  if(!todas && lista.length) html += '<button class="btn btn-linea" onclick="abrirVoces(true)">Ver todos los idiomas</button>';
   html += '<button class="btn btn-linea" onclick="cerrarModal()">Cerrar</button>';
   modal(html);
+  if(nuevaPosible()) llenarVocesNuevas();
+}
+async function llenarVocesNuevas(){
+  var caja = $('voces-nuevas');
+  try{
+    var lista = await conTiempo(vocesNuevas(), 30000, 'tardó demasiado');
+    caja = $('voces-nuevas'); if(!caja) return;      // ya cerro la ventana
+    if(!lista.length){ caja.innerHTML = '<p class="mini" style="margin:0 0 8px">No llegó ninguna voz en español.</p>'; return; }
+    var yo = usandoNueva() ? vozNuevaId() : '', malas = vocesMalas();
+    caja.innerHTML = lista.map(function(v){
+      var mala = malas.indexOf(v.id) >= 0;
+      return '<div class="vrow' + (v.id === yo ? ' on' : '') + '"><div class="vtx"><b>' + esc(v.etiqueta)
+        + (v.id === yo ? ' ✓' : '') + '</b><span>' + esc(v.calidad) + (v.tam ? ' · ' + mb(v.tam) + ' MB' : '')
+        + (mala ? ' · ⚠ no funciona' : (v.bajada ? ' · en el teléfono' : '')) + '</span></div>'
+        + '<button class="btn btn-linea btn-chico" onclick="probarVozNueva(\'' + v.id + '\',' + (v.bajada ? 1 : 0) + ')">Probar</button>'
+        + '<button class="btn btn-oro btn-chico" onclick="usarVozNueva(\'' + v.id + '\')">Usar</button></div>';
+    }).join('');
+  }catch(e){
+    caja = $('voces-nuevas'); if(!caja) return;
+    var err = ''; try{ err = localStorage.getItem('efd_voz_error') || ''; }catch(x){}
+    caja.innerHTML = '<p class="mini" style="margin:0 0 8px">No se pudo cargar la lista (' + esc(mensajeDe(e))
+      + '). La primera vez hace falta internet.' + (err ? '<br>Último fallo: ' + esc(err) : '') + '</p>';
+  }
 }
 function vozNumero(i, todas){
   var lista = voz.getVoices();
@@ -1874,6 +3199,7 @@ function vozNumero(i, todas){
 }
 function probarVoz(i, todas){
   var v = vozNumero(i, !!todas); if(!v) return;
+  if(sonando && usandoNueva()) playPausa();
   voz.cancel();
   var u = new SpeechSynthesisUtterance('El Señor es mi pastor, nada me faltará. Así suena esta voz.');
   u.voice = v; u.lang = v.lang || 'es-US'; u.rate = velocidad;
@@ -1881,20 +3207,36 @@ function probarVoz(i, todas){
 }
 function usarVoz(i, todas){
   var v = vozNumero(i, !!todas); if(!v) return;
+  var eraNueva = usandoNueva();
   vozElegida = v.voiceURI;
   localStorage.setItem('efd_voz', v.voiceURI);
+  ponerMotor('telefono');
   cerrarModal();
-  decir('Voz cambiada', 'Ahora lee con <b>' + esc(v.name) + '</b>.');
-  if(sonando){ pareYo = true; voz.cancel();
-    setTimeout(function(){ pareYo = false; hablarPedazo(); }, 120); }
+  decir('Voz cambiada', 'Ahora lee con <b>' + esc(v.name) + '</b>.'
+    + (eraNueva ? '<br><br>Con la voz del teléfono hay que dejar la pantalla encendida.' : ''));
+  if(sonando){
+    if(eraNueva){ detenerAudio(); sonando = false; setTimeout(playPausa, 120); }
+    else { pareYo = true; voz.cancel();
+      setTimeout(function(){ pareYo = false; hablarPedazo(); }, 120); }
+  }
 }
 if(voz) voz.onvoiceschanged = function(){};
 
 /* — el reproductor vive ARRIBA de la pantalla del libro, siempre a la vista,
      igual que en NBS Academia — */
+/* v4.3: que libro tiene cargado el reproductor, y en que tema se quedo cada libro */
+var _libroEnRepro = null;
+function temaGuardadoDe(l){
+  var m = {}; try{ m = JSON.parse(localStorage.getItem('efd_tema_de') || '{}') || {}; }catch(e){}
+  var n = +m[l.id];
+  return (n >= 0 && n < l.temas.length) ? n : 0;
+}
 function prepararEscuchar(soloRefrescar){
   if(!libroActual || !libroActual.temas[temaActual]) return;
   var t = libroActual.temas[temaActual];
+  _libroEnRepro = libroActual.id;
+  try{ var m = JSON.parse(localStorage.getItem('efd_tema_de') || '{}') || {}; m[libroActual.id] = temaActual;
+       localStorage.setItem('efd_tema_de', JSON.stringify(m)); }catch(e){}
   var c = $('esc-cual');
   if(c) c.textContent = (temaActual + 1) + '. ' + t.titulo;
   var vg = parseFloat(localStorage.getItem('efd_vel') || '1');
@@ -1902,12 +3244,13 @@ function prepararEscuchar(soloRefrescar){
   armarPedazos();
   var bp = $('esc-play'); if(bp) bp.textContent = sonando ? '⏸' : '▶';
   localStorage.setItem('efd_ultimo', libroActual.id + '::' + temaActual);
+  pintarNotaVoz();
 }
 /* Tocar un tema de la lista lo pone en el reproductor y sube la pantalla */
 function cargarEnReproductor(i){
   temaActual = i;
   var iba = sonando;
-  if(sonando){ pareYo = true; if(voz) voz.cancel(); sonando = false; }
+  if(sonando){ detenerVoz(); sonando = false; }
   prepararEscuchar(true);
   window.scrollTo({ top: 0, behavior: 'smooth' });
   if(iba) setTimeout(playPausa, 260);
@@ -2314,7 +3657,16 @@ var MANUAL = [
  { t:'Los botones del reproductor', l:['⏮ tema anterior','↺10 retroceder diez segundos',
       '▶ empezar o pausar','10↻ adelantar diez segundos','⏭ tema siguiente',
       'La barra te lleva a cualquier parte','Lento / Normal / Rápido'] },
- { t:'Importante al escuchar', p:['La pantalla tiene que quedarse encendida. Si la apagas o cambias de app, la voz se detiene. Es así en todos los teléfonos, no es la app.'] },
+ { t:'Importante al escuchar', p:['Con la VOZ NUEVA puedes apagar la pantalla, bloquear el teléfono o usar otra app: sigue sonando. Los botones (pausa, tema anterior y siguiente, adelantar y retroceder) salen en la pantalla bloqueada y en la barra de notificaciones.',
+   'Con la VOZ DEL TELÉFONO la pantalla tiene que quedarse encendida: si la apagas o cambias de app, se calla.'] },
+ { t:'La voz nueva', p:['La primera vez que tocas ▶ la app te ofrece bajarla. Se baja una sola vez (unos 63 MB, mejor con wifi) y después funciona sin internet.',
+   'Es un motor de voz que trabaja dentro del teléfono: convierte el texto en audio de verdad, como una grabación. El texto del libro no sale del teléfono; lo único que se baja de internet es la voz.'],
+   l:['Para cambiarla: 🔊 La voz → Voz nueva → Usar',
+      'Para volver a la de antes: 🔊 La voz → Voz del teléfono → Usar esta',
+      'Si la voz nueva falla, la app lo dice arriba de los botones y sigue con la voz del teléfono',
+      '🔧 Probar si funciona en este teléfono: revisa paso por paso y dice dónde falla',
+      'Al tocar ▶ puede tardar unos segundos en arrancar mientras prepara el audio',
+      'En la pantalla bloqueada se ve el nombre del tema que está sonando'] },
  { t:'Las 3 formas de escuchar un tema', l:[
       '📖 Completo: lee el texto tal cual está en el libro, sin agregar nada',
       '💡 Con aclaraciones: lee el texto completo, y cuando llega a un término difícil se detiene y dice "Aclaración" antes de explicarlo en palabras sencillas — la explicación nunca se mezcla con el texto original',
@@ -2485,6 +3837,16 @@ if('serviceWorker' in navigator){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   });
 }
+</script>
+<script>
+/* v4.2: la version a la vista debajo de "Para Dios". Sale sola del app-version: nadie la escribe a mano. */
+(function(){
+  var v = (document.querySelector('meta[name="app-version"]') || {}).content || '';
+  var m = v.match(/V\d+(?:\.\d+)*$/);
+  var t = m ? 'Versión ' + m[0] : '';
+  var l = document.querySelectorAll('.ver-app');
+  for(var i = 0; i < l.length; i++) l[i].textContent = t;
+})();
 </script>
 </body>
 </html>
