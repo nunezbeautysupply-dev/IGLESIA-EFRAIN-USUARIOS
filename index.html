@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
-<meta name="app-version" content="20261130a-EFD-USUARIO-V2.3">
+<meta name="app-version" content="20261130b-EFD-USUARIO-V2.4">
 <meta name="theme-color" content="#0B1026">
 <title>Iglesia Efraín para Dios</title>
 <style>
@@ -405,6 +405,9 @@ input[type=range]{width:100%;accent-color:var(--oro);height:26px;background:tran
     </div>
     <div class="regla"></div>
     <div class="tarj">
+      <p class="mini" id="ent-msg-huella" style="text-align:center;font-size:16px;color:var(--oro-suave);margin:0 0 16px;display:none">
+        🔒 Pon tu huella para entrar...
+      </p>
       <div id="ent-campos">
         <label class="etq" for="ent-nombre">Tu nombre</label>
         <input class="campo" id="ent-nombre" type="text" autocomplete="name"
@@ -418,6 +421,11 @@ input[type=range]{width:100%;accent-color:var(--oro);height:26px;background:tran
           ¿No tienes acceso todavía? Pídele a quien administra la app que
           te dé tu nombre y tu clave.
         </p>
+      </div>
+      <div id="ent-opciones-huella" style="display:none">
+        <div id="ent-error-huella"></div>
+        <button class="btn btn-oro" onclick="intentarHuellaDigital()">🔒 Reintentar huella</button>
+        <button class="btn btn-linea" onclick="mostrarCamposClave()">Usar mi nombre y clave</button>
       </div>
     </div>
   </section>
@@ -1351,9 +1359,9 @@ function ir(p){
   if(p === 'p-usuarios')   pintarUsuarios();
   if(p === 'p-preparar')   pintarPreparar();
   if(p === 'p-entrar'){
-    // Sin huella en esta version -solo nombre y clave-. Se deja el campo listo
-    // y con el foco puesto, para que pueda escribir de una vez.
-    setTimeout(function(){ var n = $('ent-nombre'); if(n) n.focus(); }, 60);
+    // V2.4: si este teléfono tiene la huella activada, la pide sola; si no, nombre y clave
+    if(localStorage.getItem(CRED_HUELLA) && huellaDigitalDisponible()) intentarHuellaDigital();
+    else setTimeout(function(){ var n = $('ent-nombre'); if(n) n.focus(); }, 60);
   }
 }
 
@@ -1409,19 +1417,29 @@ function idDeUsuario(){
   localStorage.setItem(USER_ID_HUELLA, b64(nuevo));
   return nuevo;
 }
+/* V2.4 (30 nov 2026) · 👆 ENTRAR CON HUELLA, la MISMA pieza de ADMIN para los hermanos.
+   La huella es de UN hermano en SU teléfono: se guarda su nombre y la huella (hash) de su clave, nunca la clave.
+   Al entrar con la huella se mira la lista otra vez: bloqueado → no entra; clave cambiada → entra con la nueva;
+   fuera de la lista → no entra. */
+var HUELLA_YO = 'efd_huella_yo';
+function huellaYo(){ try{ var h = JSON.parse(localStorage.getItem(HUELLA_YO) || 'null'); return (h && h.nombre && h.hash) ? h : null; }catch(e){ return null; } }
+function quitarHuellaDeEsteTelefono(){ localStorage.removeItem(CRED_HUELLA); localStorage.removeItem(HUELLA_YO); }
 async function activarHuellaDigital(){
   if(!huellaDigitalDisponible()){
     return decir('No disponible', 'Este navegador o teléfono no tiene lector de huella o Face ID disponible para apps web.');
   }
-  if(!claveMaestra){
-    return decir('Primero entra con tu clave', 'Activa la huella desde dentro de la app, después de haber entrado con tu clave maestra.');
+  if(!claveMaestra || !usuarioActual){
+    return decir('Primero entra con tu clave', 'Activa la huella desde dentro de la app, después de haber entrado con tu nombre y tu clave.');
   }
+  var lista = await traerListaUsuarios();
+  var yo = lista.find(function(u){ return u.nombre.trim().toLowerCase() === String(usuarioActual).trim().toLowerCase(); });
+  if(!yo) return decir('No se pudo activar', 'Tu nombre ya no está en la lista. Pídele acceso a quien administra la app.');
   try{
     var cred = await navigator.credentials.create({
       publicKey: {
         challenge: salAleatoria(32),
         rp: { name: 'Iglesia Efraín para Dios' },
-        user: { id: idDeUsuario(), name: 'administrador', displayName: 'Administrador' },
+        user: { id: idDeUsuario(), name: yo.nombre, displayName: yo.nombre },
         pubKeyCredParams: [{ type:'public-key', alg:-7 }, { type:'public-key', alg:-257 }],
         authenticatorSelection: { authenticatorAttachment:'platform', userVerification:'required' },
         timeout: 60000
@@ -1429,28 +1447,32 @@ async function activarHuellaDigital(){
     });
     if(!cred) throw new Error('cancelado');
     localStorage.setItem(CRED_HUELLA, b64(new Uint8Array(cred.rawId)));
-    decir('Huella activada', 'De ahora en adelante puedes entrar solo con tu huella o Face ID. Tu clave maestra sigue funcionando como respaldo si algún día la huella no funciona.');
+    localStorage.setItem(HUELLA_YO, JSON.stringify({ nombre: yo.nombre, hash: yo.hash }));
+    decir('Huella activada', 'De ahora en adelante puedes entrar solo con tu huella o Face ID. Tu clave sigue funcionando como respaldo si algún día la huella no funciona.');
   }catch(e){
-    decir('No se pudo activar', 'No se pudo registrar la huella. Puedes seguir usando tu clave maestra normalmente, o intentarlo de nuevo más tarde.');
+    decir('No se pudo activar', 'No se pudo registrar la huella. Puedes seguir usando tu clave normalmente, o intentarlo de nuevo más tarde.');
   }
 }
 function desactivarHuellaDigital(){
   preguntar('Quitar la huella',
-    '¿Quitar la entrada por huella? Volverás a necesitar tu clave maestra cada vez que abras la app.',
-    function(){ localStorage.removeItem(CRED_HUELLA); decir('Quitada', 'Ya no vas a poder entrar con huella. Usa tu clave maestra.'); });
+    '¿Quitar la entrada por huella? Volverás a necesitar tu nombre y tu clave cada vez que abras la app.',
+    function(){ quitarHuellaDeEsteTelefono(); decir('Quitada', 'Ya no vas a poder entrar con huella. Usa tu nombre y tu clave.'); });
 }
 function mostrarCamposClave(){
   $('ent-msg-huella').style.display = 'none';
   $('ent-campos').style.display = 'block';
   $('ent-opciones-huella').style.display = 'none';
-  setTimeout(function(){ var c = $('ent-c'); if(c) c.focus(); }, 60);
+  var h = huellaYo(), n = $('ent-nombre');
+  if(n && !n.value && (h || localStorage.getItem('efd_yo'))) n.value = h ? h.nombre : localStorage.getItem('efd_yo');
+  setTimeout(function(){ var c = (n && n.value) ? $('ent-c') : n; if(c) c.focus(); }, 60);
 }
 async function intentarHuellaDigital(){
-  var credId = localStorage.getItem(CRED_HUELLA);
-  if(!credId || !huellaDigitalDisponible()) return mostrarCamposClave();
+  var credId = localStorage.getItem(CRED_HUELLA), h = huellaYo();
+  if(!credId || !h || !huellaDigitalDisponible()) return mostrarCamposClave();
   $('ent-msg-huella').style.display = 'block';
   $('ent-campos').style.display = 'none';
   $('ent-opciones-huella').style.display = 'none';
+  errorEn('ent-error-huella', '');
   try{
     var raw = Uint8Array.from(atob(credId), function(c){ return c.charCodeAt(0); });
     var res = await navigator.credentials.get({
@@ -1462,14 +1484,31 @@ async function intentarHuellaDigital(){
       }
     });
     if(!res) throw new Error('cancelado');
-    // La huella solo abre la puerta; no hace falta la clave real porque
-    // esta app no la usa para cifrar nada en reposo, solo como PIN de entrada.
-    claveMaestra = '(entrada por huella)';
-    ir('p-biblioteca');
   }catch(e){
     $('ent-msg-huella').style.display = 'none';
     $('ent-opciones-huella').style.display = 'block';
+    return;
   }
+  // la huella está bien: ahora la lista manda (bloqueado, clave cambiada, fuera de la lista)
+  var lista = await traerListaUsuarios();
+  var yo = lista.find(function(u){ return u.nombre.trim().toLowerCase() === h.nombre.trim().toLowerCase(); });
+  if(!yo){
+    quitarHuellaDeEsteTelefono(); mostrarCamposClave();
+    return errorEn('ent-error', 'Ese nombre no está en la lista. Pídele acceso a quien administra la app.');
+  }
+  if(yo.bloqueado){
+    mostrarCamposClave();
+    return errorEn('ent-error', 'Tu acceso está bloqueado por ahora. Contacta al Administrador por WhatsApp para que te lo habilite de nuevo.');
+  }
+  if(yo.hash !== h.hash){
+    quitarHuellaDeEsteTelefono(); mostrarCamposClave();
+    return errorEn('ent-error', 'Tu clave cambió: entra con tu clave nueva, y si quieres vuelve a activar la huella en ☰.');
+  }
+  // La huella solo abre la puerta (como en ADMIN): esta app no usa la clave para cifrar nada guardado.
+  claveMaestra = '(entrada por huella)';
+  usuarioActual = yo.nombre;
+  localStorage.setItem('efd_yo', yo.nombre);
+  ir('p-biblioteca');
 }
 
 /* ══════════════════ ENTRAR ══════════════════ */
@@ -4111,8 +4150,8 @@ var MANUAL = [
  { t:'Tu clave maestra', p:['Si la pierdes no hay forma de recuperarla. Nadie puede. Anótala en un lugar seguro.'] },
  { t:'Entrar con huella o Face ID', p:[
       'Para no tener que escribir tu clave cada vez que abres la app, puedes activar la huella digital o Face ID de tu teléfono.',
-      'Se activa desde el menú ☰ → Administrador → "Activar huella para entrar" (te pide confirmar con el dedo una vez).',
-      'De ahí en adelante, al abrir la app, se te pide la huella sola, sin botones. Si falla o cancelas, puedes reintentar o usar tu clave maestra en su lugar — nunca te quedas sin poder entrar.'],
+      'Se activa desde el menú ☰ → «👆 Activar huella para entrar», después de entrar con tu nombre y tu clave (te pide confirmar con el dedo una vez).',
+      'De ahí en adelante, al abrir la app, se te pide la huella sola, sin botones. Si falla o cancelas, puedes reintentar o usar tu nombre y tu clave en su lugar — nunca te quedas sin poder entrar.'],
    l:['La huella complementa tu clave maestra, no la reemplaza — si cambias de teléfono o borras los datos del navegador, necesitarás tu clave otra vez.',
       'Para quitarla: mismo lugar del menú, ahora dirá "Quitar la huella".'] },
  { t:'Aviso de "la app se actualizó"', p:['Cuando subes una versión nueva de la app, la próxima vez que la abras verás una franja arriba que dice "La app se actualizó" — se queda unos segundos y desaparece sola. Así sabes con seguridad que ya tienes lo último.'] },
@@ -5948,6 +5987,8 @@ function abrirMenu(){
     + '<div class="menu-sec">Administrador</div>'
     + '<div class="menu-it" onclick="cerrarMenu();ir(\'p-biblioteca\')"><span class="mi">📚</span>Mis libros</div>'
     + '<div class="menu-it" onclick="cerrarMenu();cambiarMiClave()"><span class="mi">🔑</span>Cambiar mi clave</div>'
+    + '<div class="menu-it" onclick="cerrarMenu();' + (localStorage.getItem(CRED_HUELLA) ? 'desactivarHuellaDigital()' : 'activarHuellaDigital()') + '"><span class="mi">👆</span>'
+    + (localStorage.getItem(CRED_HUELLA) ? 'Quitar la huella' : 'Activar huella para entrar') + '</div>'
     + '<div class="menu-sec">Ayuda</div>'
     + '<div class="menu-it" onclick="abrirManual()"><span class="mi">📘</span>Manual de la app</div>'
     + '<div class="menu-it" onclick="cerrarMenu();explicarSeguridad()"><span class="mi">🛡️</span>Cómo protege tu libro</div>'
